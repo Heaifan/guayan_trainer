@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:guayan_trainer/presentation/review/review_demo_data.dart';
 import 'package:guayan_trainer/presentation/review/review_page.dart';
+import 'package:guayan_trainer/presentation/review/widgets/board_column_layout.dart';
 
 void main() {
   Future<void> pumpReview(WidgetTester tester) async {
@@ -29,9 +30,14 @@ void main() {
     final changedText = tester.getRect(
       find.byKey(const Key('changed_text_slot_6')),
     );
+    final mainGap = mainYao.left - mainText.right;
+    final changedGap = changedText.left - changedYao.right;
+    final scale = changedYao.width / 24;
+    expect(changedGap - mainGap, closeTo(8 * scale, 0.5));
+    final row = tester.getRect(find.byKey(const Key('review_line_6')));
     expect(
-      mainYao.left - mainText.right,
-      closeTo(changedText.left - changedYao.right, 0.5),
+      changedText.right,
+      lessThanOrEqualTo(row.left + BoardColumnLayout.width * scale + 0.5),
     );
   });
 
@@ -44,6 +50,14 @@ void main() {
     final shiYing = tester.getRect(find.byKey(const Key('changed_shi_ying_4')));
     expect(shiYing.left, greaterThanOrEqualTo(cell.left));
     expect(shiYing.right, lessThanOrEqualTo(cell.right));
+    final changedYao = tester.getRect(
+      find.byKey(const Key('changed_yao_slot_4')),
+    );
+    final scale = changedYao.width / 24;
+    expect(
+      shiYing.left - changedYao.right,
+      closeTo(BoardColumnLayout.changedYaoShiGap * scale, 0.5),
+    );
   });
 
   testWidgets('main and changed rows keep the same position mapping', (

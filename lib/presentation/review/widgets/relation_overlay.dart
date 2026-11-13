@@ -33,6 +33,7 @@ class RelationOverlay extends StatefulWidget {
   final RelationEndpoint? focus;
   final String? selectedId;
   final ValueChanged<String>? onRelationTap;
+
   /// 普通生克锚在主卦正文；回头生克锚在真实爻象，二者禁止共用。
   final Map<String, GlobalKey> anchorKeys;
   final Map<String, GlobalKey> returnAnchorKeys;
@@ -46,14 +47,18 @@ class RelationOverlay extends StatefulWidget {
     RelationEndpoint? focus,
     String? category,
   }) {
-    return drawableRecords(filterReviewRelationRecords(
-      records,
-      focus: focus,
-      category: category ?? '全部',
-    ));
+    return drawableRecords(
+      filterReviewRelationRecords(
+        records,
+        focus: focus,
+        category: category ?? '全部',
+      ),
+    );
   }
 
-  static List<RelationRecord> drawableRecords(Iterable<RelationRecord> records) {
+  static List<RelationRecord> drawableRecords(
+    Iterable<RelationRecord> records,
+  ) {
     final result = records.where((record) {
       final type = record.relationType;
       return record.kind == RelationKind.relation &&
@@ -145,19 +150,23 @@ class _RelationPainter extends CustomPainter {
         'yao_glyph:${entry.key}': entry.value,
       ..._collect(obstacleKeys),
     };
-    final key = RelationRouteCacheKey(_fingerprint(
-      records,
-      obstacleBounds,
-      anchorBounds,
-      returnAnchorBounds,
-      size,
-    ));
-    final plan = cache.resolve(key, () => RelationOverlay.planForBounds(
-      records: records,
-      bounds: obstacleBounds,
-      anchorBounds: anchorBounds,
-      viewportSize: size,
-      )
+    final key = RelationRouteCacheKey(
+      _fingerprint(
+        records,
+        obstacleBounds,
+        anchorBounds,
+        returnAnchorBounds,
+        size,
+      ),
+    );
+    final plan = cache.resolve(
+      key,
+      () => RelationOverlay.planForBounds(
+        records: records,
+        bounds: obstacleBounds,
+        anchorBounds: anchorBounds,
+        viewportSize: size,
+      ),
     );
     final protectedBounds = <Rect>[
       ...obstacleBounds.values,
@@ -176,24 +185,14 @@ class _RelationPainter extends CustomPainter {
             : RelationVisualTokens.strokeNormal
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;
-      _drawSoftPath(
-        canvas,
-        plan.routes[i].path,
-        paint,
-        protectedBounds,
-      );
+      _drawSoftPath(canvas, plan.routes[i].path, paint, protectedBounds);
       // 标签保留文字但不再绘制胶囊；箭头最后画并保持完整语义色。
       final label = plan.labels[i];
       if (label != null) _drawLabel(canvas, label, color);
       _drawArrow(canvas, plan.routes[i].path, color);
     }
     for (final record in records.where(_isReturn)) {
-      _drawReturn(
-        canvas,
-        record,
-        returnAnchorBounds,
-        protectedBounds,
-      );
+      _drawReturn(canvas, record, returnAnchorBounds);
     }
     if (debugMode) _drawDebug(canvas, size, anchorBounds, obstacleBounds, plan);
   }
@@ -231,11 +230,7 @@ class _RelationPainter extends CustomPainter {
     return topLeft & box.size;
   }
 
-  void _drawArrow(
-    Canvas canvas,
-    Path path,
-    Color color,
-  ) {
+  void _drawArrow(Canvas canvas, Path path, Color color) {
     final metrics = path.computeMetrics().toList();
     if (metrics.isEmpty) return;
     final metric = metrics.last;
@@ -255,10 +250,7 @@ class _RelationPainter extends CustomPainter {
         tip.dy - math.sin(angle + .55) * arrowSize,
       )
       ..close();
-    canvas.drawPath(
-      arrow,
-      Paint()..color = color.withValues(alpha: .98),
-    );
+    canvas.drawPath(arrow, Paint()..color = color.withValues(alpha: .98));
   }
 
   /// 关系线允许穿过卦盘元素。遮挡区只降低线自身 Alpha，不叠白色遮罩；
@@ -316,10 +308,7 @@ class _RelationPainter extends CustomPainter {
     );
   }
 
-  Path _sampleVisiblePath(
-    Path path,
-    bool Function(Offset point) visible,
-  ) {
+  Path _sampleVisiblePath(Path path, bool Function(Offset point) visible) {
     final result = Path();
     const step = 1.5;
     for (final metric in path.computeMetrics()) {
@@ -366,14 +355,14 @@ class _RelationPainter extends CustomPainter {
     Canvas canvas,
     RelationRecord record,
     Map<String, Rect> bounds,
-    Iterable<Rect> protectedBounds,
   ) {
     final source = bounds[record.fromRef!.semanticId];
     final target = bounds[record.toRef!.semanticId];
     final position = _position(record);
     final row = position == null ? null : _rect(rowKeys[position]!);
     if (source == null || target == null || row == null) return;
-    final original = record.fromRef is YaoEndpoint &&
+    final original =
+        record.fromRef is YaoEndpoint &&
             (record.fromRef! as YaoEndpoint).scope == LineScope.original
         ? source
         : target;
@@ -385,26 +374,44 @@ class _RelationPainter extends CustomPainter {
       type: record.relationType!,
     );
     final color = RelationVisualTokens.colorFor(record.relationType!);
-    _drawSoftPath(
-      canvas,
+    // Draw the return route as an outlined ribbon so the full semicircle reads
+    // as one continuous arrow at the compact row height.
+    canvas.drawPath(
       geometry.path,
       Paint()
-        ..color = color.withValues(alpha: .88)
+        ..color = color.withValues(alpha: .68)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = RelationVisualTokens.strokeNormal
-        ..strokeCap = StrokeCap.round,
-      protectedBounds,
+        ..strokeWidth = geometry.ribbonWidth
+        ..strokeCap = StrokeCap.butt
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPath(
+      geometry.path,
+      Paint()
+        ..color = color.withValues(alpha: .2)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = geometry.ribbonWidth - 1.4
+        ..strokeCap = StrokeCap.butt
+        ..strokeJoin = StrokeJoin.round,
     );
     RelationLabelVisual.paint(
       canvas,
       text: geometry.label,
       center: geometry.labelCenter,
       color: color,
+      fontSize: 6.0,
     );
-    // 箭头承担生/克快速识别，不受正文透明避让影响，只保持原语义色。
     canvas.drawPath(
       geometry.arrow,
-      Paint()..color = color.withValues(alpha: .98),
+      Paint()..color = color.withValues(alpha: .22),
+    );
+    canvas.drawPath(
+      geometry.arrow,
+      Paint()
+        ..color = color.withValues(alpha: .72)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.9
+        ..strokeJoin = StrokeJoin.round,
     );
   }
 
@@ -420,16 +427,14 @@ class _RelationPainter extends CustomPainter {
       nodeBounds: anchors,
       anchorBounds: {
         for (final entry in anchors.entries)
-          entry.key: RelationAnchors.fromRect(entry.value).all
-              .map((anchor) => anchor.point)
-              .toList(),
+          entry.key: RelationAnchors.fromRect(
+            entry.value,
+          ).all.map((anchor) => anchor.point).toList(),
       },
       obstacleBounds: obstacles,
       selectedAnchors: [
-        for (final route in plan.routes)
-          route.sourceAnchor.point,
-        for (final route in plan.routes)
-          route.targetAnchor.point,
+        for (final route in plan.routes) route.sourceAnchor.point,
+        for (final route in plan.routes) route.targetAnchor.point,
       ],
       routeSegments: [for (final route in plan.routes) route.points],
       labelBounds: [
@@ -447,7 +452,10 @@ class _RelationPainter extends CustomPainter {
       canvas.drawRect(rect, nodePaint);
     }
     for (final rect in data.obstacleBounds.values) {
-      canvas.drawRect(rect.inflate(RelationVisualTokens.safePadding), obstaclePaint);
+      canvas.drawRect(
+        rect.inflate(RelationVisualTokens.safePadding),
+        obstaclePaint,
+      );
     }
     for (final points in data.routeSegments) {
       final path = Path()..moveTo(points.first.dx, points.first.dy);
@@ -457,7 +465,11 @@ class _RelationPainter extends CustomPainter {
       canvas.drawPath(path, nodePaint);
     }
     for (final point in data.selectedAnchors) {
-      canvas.drawCircle(point, RelationVisualTokens.anchorRadius, obstaclePaint);
+      canvas.drawCircle(
+        point,
+        RelationVisualTokens.anchorRadius,
+        obstaclePaint,
+      );
     }
     for (final rect in data.labelBounds) {
       canvas.drawRect(rect, obstaclePaint);

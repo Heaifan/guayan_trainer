@@ -187,6 +187,7 @@ class ReviewHexagramLineRow extends StatelessWidget {
                 onNaYinTap: onTap,
                 textContentKey: Key('changed_text_${line.position}'),
                 shiYing: line.changedShiYing,
+                yaoShiGap: BoardColumnLayout.changedYaoShiGap,
                 shiYingKey: Key('changed_shi_ying_${line.position}'),
                 shiYingObstacleKey:
                     obstacleKeys['changed_shi_ying_obstacle_${line.position}'],

@@ -12,6 +12,7 @@ class ReturnRelationGlyphGeometry {
     required this.labelCenter,
     required this.pathBounds,
     required this.bounds,
+    required this.ribbonWidth,
   });
 
   final Path path;
@@ -22,6 +23,7 @@ class ReturnRelationGlyphGeometry {
   final Offset labelCenter;
   final Rect pathBounds;
   final Set<Rect> bounds;
+  final double ribbonWidth;
 }
 
 abstract final class ReturnRelationGlyph {
@@ -31,73 +33,68 @@ abstract final class ReturnRelationGlyph {
     required Rect changedRect,
     required RelationType type,
   }) {
-    // 语义方向永久冻结：变爻 -> 原动爻。
-    //
-    // V2 不再让箭头从下方“向上扎进”原爻，而是最后一段沿水平方向
-    // 指向原爻，让视觉方向与“变 -> 原”完全一致。
-    final originalIsLeft = originalRect.center.dx < changedRect.center.dx;
-    final direction = originalIsLeft ? -1.0 : 1.0;
-
-    final start = Offset(
-      originalIsLeft ? changedRect.left : changedRect.right,
-      changedRect.center.dy,
+    final left = originalRect.left < changedRect.left
+        ? originalRect.left
+        : changedRect.left;
+    final right = originalRect.right > changedRect.right
+        ? originalRect.right
+        : changedRect.right;
+    final isSheng = type == RelationType.huiTouSheng;
+    const ribbonWidth = 4.0;
+    const arrowShaftLength = 10.0;
+    const arrowHeadLength = 14.0;
+    const arrowHeadWidth = 14.0;
+    final lineY = _clamp(
+      isSheng ? originalRect.bottom + 7 : originalRect.top - 7,
+      rowRect.top + 5,
+      rowRect.bottom - 5,
     );
-    final end = Offset(
-      originalIsLeft ? originalRect.right : originalRect.left,
-      originalRect.center.dy,
+    final hookY = _clamp(
+      isSheng ? originalRect.top - 6 : originalRect.bottom + 6,
+      rowRect.top + 4,
+      rowRect.bottom - 4,
     );
-
-    final preferredHookY =
-        (start.dy > end.dy ? start.dy : end.dy) + 11.0;
-    final maxHookY = rowRect.bottom - 8.0;
-    final hookY = preferredHookY.clamp(
-      rowRect.top + 8.0,
-      maxHookY,
-    ).toDouble();
-
-    // 箭头前保留 8dp 水平进场，确保箭头尖明确朝向原爻。
-    final preEnd = Offset(end.dx - direction * 8.0, end.dy);
-    const radius = 4.0;
-
+    final hookRadius = (hookY - lineY).abs() / 2;
+    // The changed yao cell reserves a wider shi/ying gap for this semicircle.
+    final turnX = right + 8;
+    final hookCenterX = turnX - hookRadius;
+    final hookExit = Offset(hookCenterX, hookY);
+    final arrowBase = Offset(hookCenterX - arrowShaftLength, hookY);
+    final arrowTip = Offset(arrowBase.dx - arrowHeadLength, hookY);
     final path = Path()
-      ..moveTo(start.dx, start.dy)
-      ..lineTo(start.dx, hookY - radius)
-      ..quadraticBezierTo(
-        start.dx,
-        hookY,
-        start.dx + direction * radius,
-        hookY,
+      ..moveTo(left, lineY)
+      ..lineTo(hookCenterX, lineY)
+      ..arcToPoint(
+        hookExit,
+        radius: Radius.circular(hookRadius),
+        clockwise: !isSheng,
       )
-      ..lineTo(preEnd.dx - direction * radius, hookY)
-      ..quadraticBezierTo(
-        preEnd.dx,
-        hookY,
-        preEnd.dx,
-        hookY - radius,
-      )
-      ..lineTo(preEnd.dx, preEnd.dy)
-      ..lineTo(end.dx, end.dy);
-
-    final arrowTip = end;
-    final arrowBase = Offset(end.dx - direction * 8.0, end.dy);
+      ..lineTo(arrowBase.dx, arrowBase.dy);
     final arrow = Path()
       ..moveTo(arrowTip.dx, arrowTip.dy)
-      ..lineTo(arrowBase.dx, arrowBase.dy - 4.0)
-      ..lineTo(arrowBase.dx, arrowBase.dy + 4.0)
+      ..lineTo(arrowBase.dx, arrowBase.dy - arrowHeadWidth / 2)
+      ..lineTo(arrowBase.dx, arrowBase.dy + arrowHeadWidth / 2)
       ..close();
-
     final pathBounds = path.getBounds();
-    final horizontalMidX = (start.dx + preEnd.dx) / 2;
+    final labelY = _clamp(
+      lineY + (isSheng ? 4.5 : -4.5),
+      rowRect.top + 4,
+      rowRect.bottom - 4,
+    );
 
     return ReturnRelationGlyphGeometry(
       path: path,
       arrow: arrow,
       arrowTip: arrowTip,
       arrowBase: arrowBase,
-      label: type == RelationType.huiTouSheng ? '回头生' : '回头克',
-      labelCenter: Offset(horizontalMidX, hookY),
+      label: isSheng ? '回头生' : '回头克',
+      labelCenter: Offset((left + turnX) / 2, labelY),
       pathBounds: pathBounds,
-      bounds: {pathBounds, arrow.getBounds()},
+      bounds: {pathBounds.inflate(ribbonWidth / 2), arrow.getBounds()},
+      ribbonWidth: ribbonWidth,
     );
   }
+
+  static double _clamp(double value, double min, double max) =>
+      value.clamp(min, max).toDouble();
 }

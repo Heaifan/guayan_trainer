@@ -76,40 +76,40 @@ void main() {
     );
   });
 
-test('real line 5 丑土 <- 午火 reaches Review Relation State', () {
-  final case_ = HexagramCase(
-    id: 'line-5-back-generate',
-    question: '官鬼己丑土变妻财丙午火',
-    createdAt: DateTime(2026, 9, 18),
-    lines: [
-      LineState(position: 1, movementType: MovementType.shaoYin, branch: '子'),
-      LineState(position: 2, movementType: MovementType.shaoYin, branch: '寅'),
-      LineState(position: 3, movementType: MovementType.shaoYin, branch: '辰'),
-      LineState(position: 4, movementType: MovementType.shaoYin, branch: '巳'),
-      LineState(
-        position: 5,
-        movementType: MovementType.laoYang,
-        branch: '丑',
-        changedBranch: '午',
-      ),
-      LineState(position: 6, movementType: MovementType.shaoYin, branch: '未'),
-    ],
-  );
+  test(
+    'canonical moving line with Earth -> Fire reaches Review Relation State',
+    () {
+      final fixture = _findEarthToFireCast();
+      final case_ = HexagramCase(
+        id: 'canonical-back-generate',
+        question: '真实排盘回头生',
+        createdAt: DateTime(2026, 9, 18),
+        lines: [
+          for (final line in fixture.chart.lines)
+            LineState(
+              position: line.position,
+              movementType: fixture.movements[line.position - 1],
+              branch: line.branch.label,
+              changedBranch: line.changedBranch?.label,
+            ),
+        ],
+      );
 
-  final state = ReviewCaseAdapter.adapt(case_);
-  final relation = state.allRelations.singleWhere(
-    (item) => item.type == RelationType.huiTouSheng,
-  );
+      final state = ReviewCaseAdapter.adapt(case_);
+      final relation = state.allRelations.singleWhere(
+        (item) => item.type == RelationType.huiTouSheng,
+      );
 
-  expect(relation.source, YaoEndpoint(LineScope.changed, 5));
-  expect(relation.target, YaoEndpoint(LineScope.original, 5));
-  expect(
-    state.relationRecords.any(
-      (record) => record.relationType == RelationType.huiTouSheng,
-    ),
-    isTrue,
+      expect(relation.source, YaoEndpoint(LineScope.changed, 2));
+      expect(relation.target, YaoEndpoint(LineScope.original, 2));
+      expect(
+        state.relationRecords.any(
+          (record) => record.relationType == RelationType.huiTouSheng,
+        ),
+        isTrue,
+      );
+    },
   );
-});
 }
 
 ({List<MovementType> movements, CastChart chart}) _findEarthToFireCast() {

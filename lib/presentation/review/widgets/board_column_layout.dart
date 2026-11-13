@@ -14,7 +14,8 @@ class BoardColumnLayout {
   static const mainYaoLeft = 226.0;
   static const mainShiYingLeft = 208.0;
   static const changedYaoLeft = 278.0;
-  static const changedShiYingLeft = 306.0;
+  static const changedYaoShiGap = 12.0;
+  static const changedShiYingLeft = changedYaoLeft + 24 + changedYaoShiGap;
   static const changedTextLeft = changedShiYingLeft + 14.0 + yaoGap;
   static const changedTextWidth = 64.0;
   static const centralHeaderLeft = mainShiYingLeft;

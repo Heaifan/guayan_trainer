@@ -9,7 +9,7 @@ void main() {
   const originalRect = Rect.fromLTWH(226, 19, 24, 6);
   const changedRect = Rect.fromLTWH(278, 19, 24, 6);
 
-  test('回头生固定为变爻到原爻且最后一段水平指向原爻', () {
+  test('回头生使用局部上回钩并标在直线下侧', () {
     final geometry = ReturnRelationGlyph.layout(
       rowRect: rowRect,
       originalRect: originalRect,
@@ -18,16 +18,15 @@ void main() {
     );
 
     expect(geometry.label, '回头生');
-    // 原爻在左，因此箭头落在原爻右侧边缘，并从右向左进入。
-    expect(geometry.arrowTip, Offset(originalRect.right, originalRect.center.dy));
-    expect(geometry.arrowBase.dy, geometry.arrowTip.dy);
     expect(geometry.arrowBase.dx, greaterThan(geometry.arrowTip.dx));
-    expect(geometry.pathBounds.left, originalRect.right);
-    expect(geometry.pathBounds.right, changedRect.left);
-    expect(geometry.pathBounds.bottom, lessThan(rowRect.bottom));
+    expect(geometry.arrowTip.dy, lessThan(originalRect.top));
+    expect(geometry.pathBounds.width, lessThan(100));
+    expect(geometry.pathBounds.top, lessThan(originalRect.top));
+    expect(geometry.path.computeMetrics().single.length, closeTo(114.35, 1));
+    expect(geometry.arrowBase.dx, lessThan(changedRect.right + 2));
   });
 
-  test('回头克与回头生共用同一变到原方向且不跨行', () {
+  test('回头克使用局部下回钩且箭头仍朝左', () {
     final geometry = ReturnRelationGlyph.layout(
       rowRect: rowRect,
       originalRect: originalRect,
@@ -36,27 +35,75 @@ void main() {
     );
 
     expect(geometry.label, '回头克');
-    expect(geometry.arrowTip.dx, originalRect.right);
     expect(geometry.arrowBase.dx, greaterThan(geometry.arrowTip.dx));
-    expect(geometry.arrowBase.dy, geometry.arrowTip.dy);
-    expect(geometry.pathBounds.bottom, lessThan(rowRect.bottom));
+    expect(geometry.arrowTip.dy, greaterThan(originalRect.bottom));
+    expect(geometry.pathBounds.width, lessThan(100));
+    expect(geometry.pathBounds.bottom, greaterThan(originalRect.bottom));
     expect(geometry.bounds, isNotEmpty);
+    expect(geometry.path.computeMetrics().single.length, closeTo(114.35, 1));
+    expect(geometry.arrowBase.dx, lessThan(changedRect.right + 2));
   });
 
-  test('镜像布局时仍然是变爻指向原爻', () {
-    const mirroredOriginal = Rect.fromLTWH(300, 19, 24, 6);
-    const mirroredChanged = Rect.fromLTWH(240, 19, 24, 6);
+  test('回钩和箭头使用世应槽前的完整转弯空间', () {
+    for (final type in [RelationType.huiTouSheng, RelationType.huiTouKe]) {
+      final geometry = ReturnRelationGlyph.layout(
+        rowRect: rowRect,
+        originalRect: originalRect,
+        changedRect: changedRect,
+        type: type,
+      );
+
+      expect(geometry.pathBounds.right, closeTo(changedRect.right + 8, 0.01));
+      expect(geometry.arrow.getBounds().right, lessThan(changedRect.right));
+      expect(geometry.arrowTip.dx, closeTo(geometry.arrowBase.dx - 14, 0.01));
+    }
+  });
+
+  test('箭身线条变细但回转路径和箭尖形状保持不变', () {
     final geometry = ReturnRelationGlyph.layout(
       rowRect: rowRect,
-      originalRect: mirroredOriginal,
-      changedRect: mirroredChanged,
+      originalRect: originalRect,
+      changedRect: changedRect,
       type: RelationType.huiTouSheng,
     );
 
-    expect(
-      geometry.arrowTip,
-      Offset(mirroredOriginal.left, mirroredOriginal.center.dy),
+    expect(geometry.ribbonWidth, 4);
+    expect(geometry.path.computeMetrics().single.length, closeTo(114.35, 1));
+    expect(geometry.arrow.getBounds().width, 14);
+    expect(geometry.arrow.getBounds().height, 14);
+  });
+
+  test('生的标签位于绿线下方，克的标签位于红线上方', () {
+    final sheng = ReturnRelationGlyph.layout(
+      rowRect: rowRect,
+      originalRect: originalRect,
+      changedRect: changedRect,
+      type: RelationType.huiTouSheng,
     );
-    expect(geometry.arrowBase.dx, lessThan(geometry.arrowTip.dx));
+    final ke = ReturnRelationGlyph.layout(
+      rowRect: rowRect,
+      originalRect: originalRect,
+      changedRect: changedRect,
+      type: RelationType.huiTouKe,
+    );
+
+    expect(sheng.labelCenter.dy, greaterThan(ke.labelCenter.dy));
+    expect(sheng.labelCenter.dy, greaterThan(originalRect.bottom));
+    expect(ke.labelCenter.dy, lessThan(originalRect.top));
+  });
+
+  test('layout always points left for both back relation types', () {
+    const mirroredOriginal = Rect.fromLTWH(300, 19, 24, 6);
+    const mirroredChanged = Rect.fromLTWH(240, 19, 24, 6);
+    for (final type in [RelationType.huiTouSheng, RelationType.huiTouKe]) {
+      final geometry = ReturnRelationGlyph.layout(
+        rowRect: rowRect,
+        originalRect: mirroredOriginal,
+        changedRect: mirroredChanged,
+        type: type,
+      );
+
+      expect(geometry.arrowBase.dx, greaterThan(geometry.arrowTip.dx));
+    }
   });
 }

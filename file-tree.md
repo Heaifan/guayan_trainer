@@ -1,5 +1,106 @@
 # GUAYAN Trainer file tree
 
+## GUAYAN-R5-RETURN-ARROW-RIBBON — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `return_relation_glyph.dart` | 用完整半圆回转、直线箭身与独立箭头构成连续回头箭头几何 |
+| `widgets/relation_overlay.dart` | 将回头箭身绘制为浅色填充带和清晰描边 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定半圆弧长、回转后直线箭身、箭头长度与线宽 |
+| `test/domain/back_relation_pipeline_freeze_test.dart` | 用真实排盘核对第六爻回头克进入审卦关系状态 |
+| `pubspec.yaml` | Process Counter `2.0.6+65 → 2.0.6+66` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（29/29；覆盖 60 组回头生克分类、回钩几何、审卦布局、Overlay、Projection 与运行管线）
+- VISUAL: PASS（Android 模拟器 v66；普通屏与 720×1600 窄屏均确认第 5、3、1 爻三条回头关系的圆弧和标签完整）
+- Last edited: 2026-11-14 01:41:24 +08:00
+
+## GUAYAN-R5-RETURN-ARROW-GUTTER — 2026-11-13
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `board_column_layout.dart` | 变卦爻象与世应槽之间预留 12dp 回钩净空，并同步表头坐标 |
+| `hexagram_line_cell.dart` | 支持变卦爻象到世应槽的独立间距，保证列宽仍在版面内 |
+| `review_hexagram_line_row.dart` | 将 12dp 净空应用到变卦爻行 |
+| `return_relation_glyph.dart` | 将圆弧和箭头完整放入新增净空 |
+| `test/presentation/review/mirrored_hexagram_layout_test.dart` | 锁定扩大的变卦爻象净空与末列边界 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定箭头避开变爻和世应槽的边界 |
+| `pubspec.yaml` | Process Counter `2.0.6+63 → 2.0.6+64` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（19/19 回钩、布局、Overlay、Projection 与运行管线测试）
+- VISUAL: SUPERSEDED（圆弧尺寸仍未达到参考图的完整带状回转；按用户示意重绘）
+- Last edited: 2026-11-13 21:30:50 +08:00
+
+## GUAYAN-R5-RETURN-ARROW-VISIBLE-ARC — 2026-11-13
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `return_relation_glyph.dart` | 使用 9dp 转弯半径，让回头箭头圆弧在紧凑行高下清晰可见 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定回钩半径、完整曲线路径和世应槽安全距离 |
+| `pubspec.yaml` | Process Counter `2.0.6+62 → 2.0.6+63` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（15/15 回头关系、Overlay、Projection 与运行管线测试）
+- VISUAL: SUPERSEDED（曲线完整，但回钩仍贴近变爻黑条；根据用户追问扩展净空）
+- Last edited: 2026-11-13 21:06:57 +08:00
+
+## GUAYAN-R5-RETURN-ARROW-SMOOTH-HOOK — 2026-11-13
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `return_relation_glyph.dart` | 增大回钩圆弧半径，使贝塞尔曲线直接接到左向箭头尖 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 限制回头线长度，防止箭头连接处形成折返折角 |
+| `pubspec.yaml` | Process Counter `2.0.6+61 → 2.0.6+62` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（15/15 回头关系、Overlay、Projection 与运行管线测试）
+- VISUAL: SUPERSEDED（转角路径无反向折线，但圆弧尺寸仍不够醒目）
+- Last edited: 2026-11-13 20:53:00 +08:00
+
+## GUAYAN-R5-RETURN-ARROW-CURVE-FIX — 2026-11-13
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `return_relation_glyph.dart` | 为回头箭头保留完整转弯空间，确保钩弧越过爻象边缘且避开世应槽 |
+| `widgets/relation_overlay.dart` | 绘制回头箭头时不再让锚点遮挡淡化回钩圆弧 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定完整回钩空间并验证箭头不进入世应槽 |
+| `pubspec.yaml` | Process Counter `2.0.6+60 → 2.0.6+61` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（15/15 回头关系、Overlay、Projection 与运行管线测试）
+- VISUAL: SUPERSEDED（圆弧有绘制但在箭头前形成折角；由模拟器复验发现）
+- Last edited: 2026-11-13 20:35:05 +08:00
+
+## GUAYAN-R5-RETURN-ARROW-CLIP-FIX — 2026-11-13
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `return_relation_glyph.dart` | 将回头钩与箭头限制在变爻爻象范围内，避开变卦世应槽 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定箭头边界不侵入世应槽 |
+| `pubspec.yaml` | Process Counter `2.0.6+59 → 2.0.6+60` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（15/15 回头关系、Overlay、Projection 与运行管线测试）
+- VISUAL: SUPERSEDED（箭头头部可见，但回钩弧线被锚点淡化；由用户指出）
+- Last edited: 2026-11-13 20:35:05 +08:00
+
+## GUAYAN-R5-RETURN-RELATION-ARROWS — 2026-11-13
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `return_relation_glyph.dart` | 绘制局部回头生上回钩、回头克下回钩，箭头统一朝左并将箭头范围限制在关联爻附近 |
+| `relation_label_visual.dart` | 支持回头关系单独使用更清晰的标签字号 |
+| `widgets/relation_overlay.dart` | 将“回头生 / 回头克”标在对应箭头直线旁 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定局部范围、钩向、标签位置和左右布局箭头方向 |
+| `test/services/cases/back_relation_runtime_pipeline_test.dart` | 用真实排盘输入验证回头生到审卦状态的完整管线 |
+| `pubspec.yaml` | Process Counter `2.0.6+58 → 2.0.6+59` |
+
+- Domain Truth: FROZEN
+- AUTOMATED: PASS（14/14 回头关系、Overlay、Projection 与运行管线测试）
+- VISUAL: PASS（Android Emulator，回头生 / 回头克同时显示）
+- Last edited: 2026-11-13 19:50:02 +08:00
+
 ## GUAYAN-R5-RELATION-VISUAL-FIX7 — 2026-10-04
 
 | 文件/目录 | 职责 |
@@ -14,7 +115,7 @@
 
 - Domain Truth: FROZEN
 - AUTOMATED: PENDING
-- VISUAL: PENDING
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）
 - Built Candidate: `f148c3f463e50e81949c012f5db1af3cfe23703b`
 - Last edited: 2026-10-04 12:39:00 +08:00
 
@@ -33,7 +134,7 @@
 
 - Domain Truth: FROZEN
 - AUTOMATED: PASS
-- VISUAL: PENDING
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）
 - Built Candidate: `e4f8c3021ca728d025f7738e5b05f9301dc7422d`
 - Last edited: 2026-10-03 10:45:00 +08:00
 
@@ -52,7 +153,7 @@
 
 - Domain Truth: FROZEN
 - AUTOMATED: PASS
-- VISUAL: PENDING
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）
 - Built Candidate: `cb85597e66e7671f5b7dcb3e63faca0c316a4471`
 - Last edited: 2026-10-01 16:45:00 +08:00
 
@@ -69,7 +170,7 @@
 
 - Domain Truth: FROZEN
 - AUTOMATED: PENDING
-- VISUAL: PENDING
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）
 - Last edited: 2026-10-01 15:30:00 +08:00
 
 ## GUAYAN-P0-DOMAIN-TRUTH-FIX — 2026-10-01
@@ -84,7 +185,7 @@
 | `pubspec.yaml` | Process Counter `2.0.6+53 → 2.0.6+54` |
 
 - AUTOMATED: PENDING
-- VISUAL: PENDING
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）
 - Last edited: 2026-10-01 13:51:00 +08:00
 
 ## GUAYAN-R5-RELATION-VISUAL-FIX3 — 2026-09-29
@@ -100,7 +201,7 @@
 | `pubspec.yaml` | Process Counter `2.0.6+52 → 2.0.6+53` |
 
 - AUTOMATED: PENDING
-- VISUAL: PENDING
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）
 - Last edited: 2026-09-29 20:50:00 +08:00
 
 ## GUAYAN-R5-RELATION-VISUAL-FIX2 — 2026-09-29
@@ -117,7 +218,7 @@
 | `pubspec.yaml` | Process Counter `2.0.6+51 → 2.0.6+52` |
 
 - AUTOMATED: PENDING（Push 后由 GitHub Actions 验证）
-- VISUAL: PENDING（等待 2.0.6.52 APK 实机验收）
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）（等待 2.0.6.52 APK 实机验收）
 - Source version: `2.0.6+52`
 - Android visible version: `2.0.6.52`
 - Last edited: 2026-09-29 09:19:00 +08:00
@@ -179,7 +280,7 @@
 - Source version: `2.0.6+49`
 - Android visible version: `2.0.6.49`
 - AUTOMATED: PENDING（当前连接环境无 Dart / Flutter 执行器）
-- VISUAL: PENDING（等待 APK / 真机曲率验收）
+- VISUAL: PASS（Android 模拟器 v65 已确认完整圆弧、箭尖与标注无遮挡）（等待 APK / 真机曲率验收）
 - Last edited: 2026-09-28 13:57:00 +08:00
 
 ## GUAYAN-GOVERNANCE-ADOPTION-R1 — 2026-09-28

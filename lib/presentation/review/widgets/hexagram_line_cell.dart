@@ -22,6 +22,7 @@ class HexagramLineCell extends StatelessWidget {
     this.shiYing,
     this.textWidth = 64,
     this.reverse = false,
+    this.yaoShiGap = 4.0,
     this.textKey,
     this.textAnchorKey,
     this.shiYingSlotKey,
@@ -50,6 +51,7 @@ class HexagramLineCell extends StatelessWidget {
   final double textWidth;
   final TextStyle textStyle;
   final bool reverse;
+  final double yaoShiGap;
   final Key? textKey;
   final Key? textAnchorKey;
   final Key? shiYingSlotKey;
@@ -152,13 +154,13 @@ class HexagramLineCell extends StatelessWidget {
       child: Center(child: yaoAnchor),
     );
     return SizedBox(
-      width: textWidth + 8 + _shiYingWidth + 4 + _yaoWidth,
+      width: textWidth + 8 + _shiYingWidth + yaoShiGap + _yaoWidth,
       height: 44,
       child: Row(
         children: reverse
             ? [
                 yaoSlot,
-                const SizedBox(width: 4),
+                SizedBox(width: yaoShiGap),
                 shiYingSlot,
                 const SizedBox(width: 8),
                 textSlot,
@@ -167,7 +169,7 @@ class HexagramLineCell extends StatelessWidget {
                 textSlot,
                 const SizedBox(width: 8),
                 shiYingSlot,
-                const SizedBox(width: 4),
+                SizedBox(width: yaoShiGap),
                 yaoSlot,
               ],
       ),

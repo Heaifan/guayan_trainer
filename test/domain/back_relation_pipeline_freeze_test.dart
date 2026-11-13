@@ -16,9 +16,12 @@ import 'package:guayan_trainer/presentation/review/review_relation_filter.dart';
 
 void main() {
   test('line 6 Earth→Water is back-overcome and reaches Review State', () {
-    final c = _directCase(6, original: '子', changed: '未');
+    final c = _line6EarthToWaterCase();
     final relations = calculateRelations(c).where(
-      (relation) => relation.type == RelationType.huiTouKe,
+      (relation) =>
+          relation.type == RelationType.huiTouKe &&
+          relation.source == YaoEndpoint(LineScope.changed, 6) &&
+          relation.target == YaoEndpoint(LineScope.original, 6),
     );
     final relation = relations.single;
     expect(relation.source, YaoEndpoint(LineScope.changed, 6));
@@ -26,10 +29,19 @@ void main() {
 
     final state = ReviewCaseAdapter.adapt(c);
     final record = state.relationRecords.singleWhere(
-      (item) => item.relationType == RelationType.huiTouKe,
+      (item) =>
+          item.relationType == RelationType.huiTouKe &&
+          item.fromRef == YaoEndpoint(LineScope.changed, 6) &&
+          item.toRef == YaoEndpoint(LineScope.original, 6),
     );
-    expect(filterReviewRelationRecords(state.relationRecords, category: '全部'), contains(record));
-    expect(filterReviewRelationRecords(state.relationRecords, category: '特殊'), contains(record));
+    expect(
+      filterReviewRelationRecords(state.relationRecords, category: '全部'),
+      contains(record),
+    );
+    expect(
+      filterReviewRelationRecords(state.relationRecords, category: '特殊'),
+      contains(record),
+    );
   });
 
   test('fresh and legacy-restored Cases produce equivalent back Relations', () {
@@ -82,24 +94,36 @@ void main() {
   });
 }
 
-HexagramCase _directCase(int position, {required String original, required String changed}) => HexagramCase(
-  id: 'direct-$position',
-  question: 'freeze',
-  createdAt: DateTime(2026, 9, 18),
-  lines: [
-    for (var i = 1; i <= 6; i++)
-      LineState(
-        position: i,
-        movementType: i == position ? MovementType.laoYang : MovementType.shaoYang,
-        branch: i == position ? original : '卯',
-        changedBranch: i == position ? changed : null,
-      ),
-  ],
-);
+HexagramCase _line6EarthToWaterCase() {
+  final movements = [
+    MovementType.shaoYin,
+    MovementType.shaoYin,
+    MovementType.shaoYin,
+    MovementType.laoYin,
+    MovementType.shaoYang,
+    MovementType.laoYin,
+  ];
+  final chart = CastingEngine.cast(movements);
+  return HexagramCase(
+    id: 'canonical-line-6-earth-water',
+    question: 'freeze',
+    createdAt: DateTime(2026, 9, 18),
+    lines: [
+      for (final line in chart.lines)
+        LineState(
+          position: line.position,
+          movementType: movements[line.position - 1],
+          branch: line.branch.label,
+          changedBranch: line.changedBranch?.label,
+        ),
+    ],
+  );
+}
 
 Set<String> _backKeys(HexagramCase c) => {
   for (final relation in calculateRelations(c))
-    if (relation.type == RelationType.huiTouSheng || relation.type == RelationType.huiTouKe)
+    if (relation.type == RelationType.huiTouSheng ||
+        relation.type == RelationType.huiTouKe)
       relation.key.canonical,
 };
 
@@ -110,7 +134,9 @@ Set<String> _backKeys(HexagramCase c) => {
     ];
     final chart = CastingEngine.cast(movements);
     final line = chart.lineAt(2);
-    if (line.isMoving && line.branch.wuXing.label == '土' && line.changedBranch?.wuXing.label == '火') {
+    if (line.isMoving &&
+        line.branch.wuXing.label == '土' &&
+        line.changedBranch?.wuXing.label == '火') {
       return (movements: movements, chart: chart);
     }
   }
