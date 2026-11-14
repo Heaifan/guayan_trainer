@@ -27,7 +27,12 @@ class ReturnRelationGlyphGeometry {
 }
 
 abstract final class ReturnRelationGlyph {
+  static const ribbonWidth = 2.0;
+  static const ribbonInnerWidth = 0.8;
   static const arrowOutlineWidth = 0.5;
+  static const arrowShaftLength = 10.0;
+  static const arrowHeadLength = 14.0;
+  static const arrowHeadWidth = 9.0;
 
   static ReturnRelationGlyphGeometry layout({
     required Rect rowRect,
@@ -42,10 +47,6 @@ abstract final class ReturnRelationGlyph {
         ? originalRect.right
         : changedRect.right;
     final isSheng = type == RelationType.huiTouSheng;
-    const ribbonWidth = 2.0;
-    const arrowShaftLength = 10.0;
-    const arrowHeadLength = 14.0;
-    const arrowHeadWidth = 9.0;
     final lineY = _clamp(
       isSheng ? originalRect.bottom + 7 : originalRect.top - 7,
       rowRect.top + 5,
@@ -61,8 +62,14 @@ abstract final class ReturnRelationGlyph {
     final turnX = right + 8;
     final hookCenterX = turnX - hookRadius;
     final hookExit = Offset(hookCenterX, hookY);
-    final arrowBase = Offset(hookCenterX - arrowShaftLength, hookY);
-    final arrowTip = Offset(arrowBase.dx - arrowHeadLength, hookY);
+    final arrowBase = Offset(
+      hookCenterX - ReturnRelationGlyph.arrowShaftLength,
+      hookY,
+    );
+    final arrowTip = Offset(
+      arrowBase.dx - ReturnRelationGlyph.arrowHeadLength,
+      hookY,
+    );
     final path = Path()
       ..moveTo(left, lineY)
       ..lineTo(hookCenterX, lineY)
@@ -74,8 +81,14 @@ abstract final class ReturnRelationGlyph {
       ..lineTo(arrowBase.dx, arrowBase.dy);
     final arrow = Path()
       ..moveTo(arrowTip.dx, arrowTip.dy)
-      ..lineTo(arrowBase.dx, arrowBase.dy - arrowHeadWidth / 2)
-      ..lineTo(arrowBase.dx, arrowBase.dy + arrowHeadWidth / 2)
+      ..lineTo(
+        arrowBase.dx,
+        arrowBase.dy - ReturnRelationGlyph.arrowHeadWidth / 2,
+      )
+      ..lineTo(
+        arrowBase.dx,
+        arrowBase.dy + ReturnRelationGlyph.arrowHeadWidth / 2,
+      )
       ..close();
     final pathBounds = path.getBounds();
     final labelY = _clamp(
@@ -93,7 +106,7 @@ abstract final class ReturnRelationGlyph {
       labelCenter: Offset((left + turnX) / 2, labelY),
       pathBounds: pathBounds,
       bounds: {pathBounds.inflate(ribbonWidth / 2), arrow.getBounds()},
-      ribbonWidth: ribbonWidth,
+      ribbonWidth: ReturnRelationGlyph.ribbonWidth,
     );
   }
 

@@ -59,18 +59,31 @@ void main() {
     }
   });
 
-  test('箭身线条变细但回转路径和箭尖形状保持不变', () {
-    final geometry = ReturnRelationGlyph.layout(
-      rowRect: rowRect,
-      originalRect: originalRect,
-      changedRect: changedRect,
-      type: RelationType.huiTouSheng,
-    );
+  test('回头生和回头克使用完全相同的线宽和箭头尺寸', () {
+    final geometries = [
+      for (final type in [RelationType.huiTouSheng, RelationType.huiTouKe])
+        ReturnRelationGlyph.layout(
+          rowRect: rowRect,
+          originalRect: originalRect,
+          changedRect: changedRect,
+          type: type,
+        ),
+    ];
+    final sheng = geometries.first;
+    final ke = geometries.last;
 
-    expect(geometry.ribbonWidth, 2);
-    expect(geometry.path.computeMetrics().single.length, closeTo(114.35, 1));
-    expect(geometry.arrow.getBounds().width, 14);
-    expect(geometry.arrow.getBounds().height, 9);
+    expect(sheng.ribbonWidth, 2);
+    expect(ke.ribbonWidth, sheng.ribbonWidth);
+    expect(ReturnRelationGlyph.ribbonInnerWidth, 0.8);
+    expect(sheng.path.computeMetrics().single.length, closeTo(114.35, 1));
+    expect(
+      ke.path.computeMetrics().single.length,
+      closeTo(sheng.path.computeMetrics().single.length, 0.01),
+    );
+    expect(sheng.arrow.getBounds().width, 14);
+    expect(ke.arrow.getBounds().width, sheng.arrow.getBounds().width);
+    expect(sheng.arrow.getBounds().height, 9);
+    expect(ke.arrow.getBounds().height, sheng.arrow.getBounds().height);
     expect(ReturnRelationGlyph.arrowOutlineWidth, 0.5);
   });
 
