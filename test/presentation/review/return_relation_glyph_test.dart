@@ -67,11 +67,11 @@ void main() {
       type: RelationType.huiTouSheng,
     );
 
-    expect(geometry.ribbonWidth, 3);
+    expect(geometry.ribbonWidth, 2);
     expect(geometry.path.computeMetrics().single.length, closeTo(114.35, 1));
     expect(geometry.arrow.getBounds().width, 14);
-    expect(geometry.arrow.getBounds().height, 12);
-    expect(ReturnRelationGlyph.arrowOutlineWidth, 0.7);
+    expect(geometry.arrow.getBounds().height, 9);
+    expect(ReturnRelationGlyph.arrowOutlineWidth, 0.5);
   });
 
   test('生的标签位于绿线下方，克的标签位于红线上方', () {

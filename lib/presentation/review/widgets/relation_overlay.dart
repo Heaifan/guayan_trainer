@@ -390,7 +390,7 @@ class _RelationPainter extends CustomPainter {
       Paint()
         ..color = color.withValues(alpha: .2)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = geometry.ribbonWidth - 1.4
+        ..strokeWidth = geometry.ribbonWidth - 1.2
         ..strokeCap = StrokeCap.butt
         ..strokeJoin = StrokeJoin.round,
     );
