@@ -410,7 +410,7 @@ class _RelationPainter extends CustomPainter {
       Paint()
         ..color = color.withValues(alpha: .72)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.9
+        ..strokeWidth = ReturnRelationGlyph.arrowOutlineWidth
         ..strokeJoin = StrokeJoin.round,
     );
   }

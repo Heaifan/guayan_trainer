@@ -27,6 +27,8 @@ class ReturnRelationGlyphGeometry {
 }
 
 abstract final class ReturnRelationGlyph {
+  static const arrowOutlineWidth = 0.7;
+
   static ReturnRelationGlyphGeometry layout({
     required Rect rowRect,
     required Rect originalRect,
@@ -40,10 +42,10 @@ abstract final class ReturnRelationGlyph {
         ? originalRect.right
         : changedRect.right;
     final isSheng = type == RelationType.huiTouSheng;
-    const ribbonWidth = 4.0;
+    const ribbonWidth = 3.0;
     const arrowShaftLength = 10.0;
     const arrowHeadLength = 14.0;
-    const arrowHeadWidth = 14.0;
+    const arrowHeadWidth = 12.0;
     final lineY = _clamp(
       isSheng ? originalRect.bottom + 7 : originalRect.top - 7,
       rowRect.top + 5,
