@@ -55,7 +55,13 @@ void main() {
 
       expect(geometry.pathBounds.right, closeTo(changedRect.right + 8, 0.01));
       expect(geometry.arrow.getBounds().right, lessThan(changedRect.right));
-      expect(geometry.arrowTip.dx, closeTo(geometry.arrowBase.dx - 14, 0.01));
+      expect(
+        geometry.arrowTip.dx,
+        closeTo(
+          geometry.arrowBase.dx - ReturnRelationGlyph.arrowHeadLength,
+          0.01,
+        ),
+      );
     }
   });
 
@@ -80,9 +86,9 @@ void main() {
       ke.path.computeMetrics().single.length,
       closeTo(sheng.path.computeMetrics().single.length, 0.01),
     );
-    expect(sheng.arrow.getBounds().width, 14);
+    expect(sheng.arrow.getBounds().width, 10);
     expect(ke.arrow.getBounds().width, sheng.arrow.getBounds().width);
-    expect(sheng.arrow.getBounds().height, 9);
+    expect(sheng.arrow.getBounds().height, 6);
     expect(ke.arrow.getBounds().height, sheng.arrow.getBounds().height);
     expect(ReturnRelationGlyph.arrowOutlineWidth, 0.5);
   });

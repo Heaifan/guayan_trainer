@@ -4,16 +4,16 @@
 
 | 文件/目录 | 职责 |
 | --- | --- |
-| `return_relation_glyph.dart` | 用完整半圆回转、直线箭身与 9dp 箭尖构成连续回头箭头几何，箭身带宽 2dp |
+| `return_relation_glyph.dart` | 用完整半圆回转、直线箭身与 10×6dp 箭尖构成连续回头箭头几何，箭身带宽 2dp |
 | `widgets/relation_overlay.dart` | 将回头箭身绘制为 2dp 外带与 0.8dp 浅色内层，箭尖描边 0.5dp |
 | `test/presentation/review/return_relation_glyph_test.dart` | 锁定半圆弧长，并断言回头生/克共用箭身、内层带、箭尖与描边尺寸 |
 | `test/domain/back_relation_pipeline_freeze_test.dart` | 用真实排盘核对第六爻回头克进入审卦关系状态 |
-| `pubspec.yaml` | Process Counter `2.0.6+68 → 2.0.6+69` |
+| `pubspec.yaml` | Process Counter `2.0.6+69 → 2.0.6+70` |
 
 - Domain Truth: FROZEN
-- AUTOMATED: PASS（回头关系专项 29/29；红绿几何尺寸一致断言、定向 analyze 与 Android debug APK 构建通过）
-- VISUAL: PASS（v69 模拟器普通屏 + v68 720×1600 窄屏；共享绘制函数效果相同，圆弧与箭尖完整）
-- Last edited: 2026-11-14 16:46:04 +08:00
+- AUTOMATED: PASS（回头关系专项 29/29；红绿箭头尺寸一致断言、定向 analyze 与 Android debug APK 构建通过）
+- VISUAL: PASS（v70 Android 模拟器普通屏；小箭头、完整圆弧均可见）
+- Last edited: 2026-11-14 17:09:02 +08:00
 
 ## GUAYAN-R5-RETURN-ARROW-GUTTER — 2026-11-13
 

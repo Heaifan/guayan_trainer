@@ -31,8 +31,8 @@ abstract final class ReturnRelationGlyph {
   static const ribbonInnerWidth = 0.8;
   static const arrowOutlineWidth = 0.5;
   static const arrowShaftLength = 10.0;
-  static const arrowHeadLength = 14.0;
-  static const arrowHeadWidth = 9.0;
+  static const arrowHeadLength = 10.0;
+  static const arrowHeadWidth = 6.0;
 
   static ReturnRelationGlyphGeometry layout({
     required Rect rowRect,
