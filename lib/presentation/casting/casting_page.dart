@@ -45,6 +45,7 @@ class CastingPage extends StatefulWidget {
     this.calendarService,
     this.useDemoDraft = true,
     this.onGenerated,
+    this.onSelectTab,
     this.globalRegistry,
   });
 
@@ -64,6 +65,7 @@ class CastingPage extends StatefulWidget {
 
   /// 生成成功回调：App Shell 借此把最新排盘结果带给审卦页。
   final ValueChanged<HexagramCase>? onGenerated;
+  final ValueChanged<int>? onSelectTab;
   final GlobalRulePackRegistry? globalRegistry;
 
   @override
@@ -312,7 +314,7 @@ class _CastingPageState extends State<CastingPage> {
         bottom: false,
         child: Column(
           children: [
-            const CastingAppBar(),
+            CastingAppBar(onSelectTab: widget.onSelectTab),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(

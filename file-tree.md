@@ -1,5 +1,20 @@
 # GUAYAN Trainer file tree
 
+## GUAYAN-RULES-LIBRARY-STYLE — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/rules/rule_library_page.dart` | 保留规则库入口与最近使用内容，应用排卦页统一配色、卡片和共享主导航 |
+| `presentation/rules/widgets/rule_entry_card.dart` | 使用浅色圆角边框卡片与低饱和绿色图标强调 |
+| `presentation/rules/widgets/rule_search_bar.dart` | 使用浅豆青搜索底色与统一圆角输入框 |
+| `app/app_shell.dart`、`app/more_menu.dart`、`presentation/casting/` | 从规则库共享底栏切换主模块并返回对应页面 |
+| `test/presentation/rules/rule_library_page_test.dart` | 锁定页面色板、卡片表面和共享底栏入口 |
+| `pubspec.yaml` | Process Counter `2.0.6+70 → 2.0.6+71` |
+
+- AUTOMATED: PASS（规则库样式/交互与 App Shell 回归 15/15；定向 analyze、APK 构建通过）
+- VISUAL: PASS（v71 模拟器实际从更多菜单打开；规则库卡片、搜索框与共享底栏正常，切换关系页成功）
+- Last edited: 2026-11-14 17:28:47 +08:00
+
 ## GUAYAN-R5-RETURN-ARROW-RIBBON — 2026-11-14
 
 | 文件/目录 | 职责 |

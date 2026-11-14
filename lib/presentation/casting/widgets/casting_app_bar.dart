@@ -8,7 +8,9 @@ import '../casting_tokens.dart';
 /// 白底 + 底部分割线；标题「卦眼」+ 副标题「排卦」+ 右侧三点（更多菜单）。
 /// 仅排卦页使用（App Shell 对其余页面使用全局 AppBar）。
 class CastingAppBar extends StatelessWidget {
-  const CastingAppBar({super.key});
+  const CastingAppBar({super.key, this.onSelectTab});
+
+  final ValueChanged<int>? onSelectTab;
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +42,11 @@ class CastingAppBar extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          const MoreMenuButton(
+          MoreMenuButton(
             key: Key('casting_more_button'),
             icon: _DotsGlyph(),
+            selectedTabIndex: 0,
+            onSelectTab: onSelectTab,
           ),
         ],
       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../casting/casting_tokens.dart';
+
 class RuleSearchBar extends StatelessWidget {
   const RuleSearchBar({
     super.key,
@@ -12,16 +14,30 @@ class RuleSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      onChanged: onChanged,
-      decoration: InputDecoration(
-        hintText: hintText,
-        prefixIcon: const Icon(Icons.search),
-        filled: true,
-        fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide.none,
+    return SizedBox(
+      height: 52,
+      child: TextField(
+        onChanged: onChanged,
+        style: const TextStyle(color: CastingTokens.textPrimary),
+        decoration: InputDecoration(
+          hintText: hintText,
+          hintStyle: const TextStyle(color: CastingTokens.textSecondary),
+          prefixIcon: const Icon(Icons.search, color: CastingTokens.textBody),
+          filled: true,
+          fillColor: CastingTokens.surfaceActive,
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: CastingTokens.border),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: CastingTokens.accentBorder),
+          ),
         ),
       ),
     );

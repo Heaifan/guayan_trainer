@@ -95,6 +95,8 @@ class AppShellState extends State<AppShell> {
                 MoreMenuButton(
                   latestCase: _latestCase,
                   caseRepository: _caseRepository,
+                  selectedTabIndex: selectedIndex,
+                  onSelectTab: _selectTabFromRuleLibrary,
                 ),
               ],
             ),
@@ -119,6 +121,25 @@ class AppShellState extends State<AppShell> {
     _initializedTabs.add(index);
   }
 
+  void _openRuleLibrary() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RuleLibraryPage(
+          latestCase: _latestCase,
+          caseRepository: _caseRepository,
+          selectedTabIndex: selectedIndex,
+          onSelectTab: _selectTabFromRuleLibrary,
+        ),
+      ),
+    );
+  }
+
+  void _selectTabFromRuleLibrary(int index) {
+    _ensureTabInitialized(index);
+    setState(() => selectedIndex = index);
+    Navigator.of(context).pop();
+  }
+
   Widget _tabPage(BuildContext context, int index) {
     if (!_initializedTabs.contains(index)) {
       return SizedBox.shrink(key: ValueKey('uninitialized-tab-$index'));
@@ -129,6 +150,7 @@ class AppShellState extends State<AppShell> {
         calendarService: widget.calendarService,
         caseRepository: _caseRepository,
         useDemoDraft: false,
+        onSelectTab: _selectTabFromRuleLibrary,
         onGenerated: (case_) {
           _ensureTabInitialized(1);
           setState(() {
@@ -149,14 +171,7 @@ class AppShellState extends State<AppShell> {
         shenShaNoteStore: _shenShaNoteStore,
         relationAnnotationStore: _relationAnnotations,
         onRecompute: _recomputeActiveCase,
-        onOpenRules: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => RuleLibraryPage(
-              latestCase: _latestCase,
-              caseRepository: _caseRepository,
-            ),
-          ),
-        ),
+        onOpenRules: _openRuleLibrary,
         onOpenRelations: () {
           _ensureTabInitialized(2);
           setState(() => selectedIndex = 2);

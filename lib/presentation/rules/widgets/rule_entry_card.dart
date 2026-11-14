@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../casting/casting_tokens.dart';
+
 class RuleEntryCard extends StatelessWidget {
   const RuleEntryCard({
     super.key,
@@ -16,8 +18,14 @@ class RuleEntryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     return Card(
+      color: CastingTokens.surface,
+      elevation: 0.5,
+      shadowColor: CastingTokens.textPrimary.withValues(alpha: .08),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: CastingTokens.border),
+      ),
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -27,8 +35,9 @@ class RuleEntryCard extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor: colors.primaryContainer,
-                foregroundColor: colors.primary,
+                radius: 18,
+                backgroundColor: CastingTokens.accentSurface,
+                foregroundColor: CastingTokens.accent,
                 child: Icon(icon),
               ),
               const SizedBox(width: 14),
@@ -36,13 +45,24 @@ class RuleEntryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: CastingTokens.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(description),
+                    Text(
+                      description,
+                      style: const TextStyle(
+                        color: CastingTokens.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right),
+              const Icon(Icons.chevron_right, color: CastingTokens.textBody),
             ],
           ),
         ),

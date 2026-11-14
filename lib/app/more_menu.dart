@@ -10,12 +10,21 @@ import '../services/cases/case_repository.dart';
 ///
 /// 规则库位于此处，而不是底部主导航。
 class MoreMenuButton extends StatelessWidget {
-  const MoreMenuButton({super.key, this.icon, this.latestCase, this.caseRepository});
+  const MoreMenuButton({
+    super.key,
+    this.icon,
+    this.latestCase,
+    this.caseRepository,
+    this.selectedTabIndex = 0,
+    this.onSelectTab,
+  });
 
   /// 自定义图标（排卦页使用 XYUI 三点样式时传入）。
   final Widget? icon;
   final HexagramCase? latestCase;
   final CaseRepository? caseRepository;
+  final int selectedTabIndex;
+  final ValueChanged<int>? onSelectTab;
 
   void _open(BuildContext context, Widget page) {
     Navigator.of(context).push(
@@ -31,10 +40,15 @@ class MoreMenuButton extends StatelessWidget {
       onSelected: (value) {
         switch (value) {
           case 'rules':
-            _open(context, RuleLibraryPage(
-              latestCase: latestCase,
-              caseRepository: caseRepository,
-            ));
+            _open(
+              context,
+              RuleLibraryPage(
+                latestCase: latestCase,
+                caseRepository: caseRepository,
+                selectedTabIndex: selectedTabIndex,
+                onSelectTab: onSelectTab,
+              ),
+            );
           case 'settings':
             _open(context, const SettingsPage());
           case 'about':
