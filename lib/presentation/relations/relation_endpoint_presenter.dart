@@ -58,6 +58,8 @@ class RelationEndpointPresenter {
       RelationType.liuHe => '地支六合',
       RelationType.huiTouSheng => '回头生',
       RelationType.huiTouKe => '回头克',
+      RelationType.huiTouChong => '回头冲',
+      RelationType.huiTouHe => '回头合',
       RelationType.monthGenerate => '月建生爻',
       RelationType.monthControl => '月建克爻',
       RelationType.dayGenerate => '日辰生爻',
@@ -83,7 +85,10 @@ class RelationEndpointPresenter {
     RelationType.flyingOvercomesHidden ||
     RelationType.hiddenGeneratesFlying ||
     RelationType.hiddenOvercomesFlying => '飞伏',
-    RelationType.liuChong || RelationType.liuHe => '冲合',
+    RelationType.liuChong ||
+    RelationType.liuHe ||
+    RelationType.huiTouChong ||
+    RelationType.huiTouHe => '冲合',
     RelationType.dongBian => '动变',
     null => '状态',
   };

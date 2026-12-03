@@ -50,6 +50,52 @@ void main() {
       );
     }
   });
+
+  test('静卦的五行关系不进入普通连线层', () {
+    final staticCase = HexagramCase(
+      id: 'ordinary-static-lines',
+      question: '静爻不主动连线',
+      createdAt: DateTime(2026, 11, 16),
+      lines: [
+        for (var position = 1; position <= 6; position++)
+          LineState(
+            position: position,
+            movementType: position.isEven
+                ? MovementType.shaoYang
+                : MovementType.shaoYin,
+          ),
+      ],
+    );
+    final state = ReviewCaseAdapter.adapt(staticCase);
+
+    expect(
+      state.relationRecords.where(
+        (record) =>
+            record.relationType == RelationType.sheng ||
+            record.relationType == RelationType.ke,
+      ),
+      isEmpty,
+    );
+  });
+
+  test('普通连线的数据来源必须是动爻', () {
+    final state = ReviewCaseAdapter.adapt(_staleGoldenCase());
+    final ordinary = state.relationRecords.where(
+      (record) =>
+          record.relationType == RelationType.sheng ||
+          record.relationType == RelationType.ke,
+    );
+
+    expect(ordinary, isNotEmpty);
+    for (final record in ordinary) {
+      final source = record.fromRef as YaoEndpoint;
+      expect(
+        state.lineAt(source.position).movementType.isMoving,
+        isTrue,
+        reason: '普通生克来源必须是动爻：${_signature(record)}',
+      );
+    }
+  });
 }
 
 String _signature(dynamic record) {

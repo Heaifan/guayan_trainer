@@ -42,6 +42,8 @@ class SemanticRef {
 
   static const month = SemanticRef('calendar', 'month');
   static const day = SemanticRef('calendar', 'day');
+  static const trigramInner = SemanticRef('trigram', 'inner');
+  static const trigramOuter = SemanticRef('trigram', 'outer');
   static const hexagramBase = SemanticRef('hexagram', 'base');
   static const hexagramChanged = SemanticRef('hexagram', 'changed');
   static const roleWorld = SemanticRef('role', 'world');

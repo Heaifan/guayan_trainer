@@ -7,18 +7,27 @@ import '../../domain/rules/corpus/common_rule_corpus.dart';
 import '../../domain/rules/editor/custom_rule_service.dart';
 import '../../domain/rules/editor/custom_rule_store.dart';
 import '../../domain/rules/editor/user_governance_state.dart';
+import '../../domain/rules/library/rule_folder.dart';
 import '../../domain/rules/library/rule_library_service.dart';
 import '../../domain/rules/library/rule_library_store.dart';
-import '../../domain/rules/library/rule_folder.dart';
 import '../../domain/rules/packages/global_rule_pack_registry.dart';
 import '../../domain/rules/packages/portable_rule_package.dart';
 import '../../domain/rules/packages/rule_package_importer.dart';
 import '../../domain/rules/packages/rule_package_store.dart';
 import '../../services/rules/rule_package_file_adapter.dart';
+import '../casting/casting_tokens.dart';
+import 'rule_detail_page.dart';
+import 'rule_editor_page.dart';
+import 'widgets/rule_app_bar.dart';
 import 'widgets/rule_folder_tree.dart';
+import 'widgets/rule_search_bar.dart';
+import 'widgets/rule_ui_components.dart';
 
 class RuleFolderTreePage extends StatefulWidget {
-  const RuleFolderTreePage({super.key, this.fileAdapter = const RulePackageFileAdapter()});
+  const RuleFolderTreePage({
+    super.key,
+    this.fileAdapter = const RulePackageFileAdapter(),
+  });
 
   final RulePackageFileAdapter fileAdapter;
 
@@ -34,6 +43,8 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
   late final RulePackageImporter _importer;
   RuleLibraryService? _loaded;
   List<RuleDefinition> _rules = [];
+  String _query = '';
+  String _filter = '全部';
 
   @override
   void initState() {
@@ -67,6 +78,26 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
     });
   }
 
+  List<RuleDefinition> get _filteredRules {
+    return _rules.where((rule) {
+      if (_filter == '已启用' && !rule.enabled) return false;
+      if (_filter == '个人编写' &&
+          !_customStore.getAll().any((c) => c.ruleId == rule.ruleId)) {
+        return false;
+      }
+      if (_filter == '导入规则' &&
+          _customStore.getAll().any((c) => c.ruleId == rule.ruleId)) {
+        return false;
+      }
+      if (_query.trim().isNotEmpty) {
+        final q = _query.trim().toLowerCase();
+        return rule.title.toLowerCase().contains(q) ||
+            rule.description.toLowerCase().contains(q);
+      }
+      return true;
+    }).toList();
+  }
+
   Future<void> _toggleFolder(String id, bool enabled) async {
     await _library.setFolderEnabled(id, enabled);
     await _load();
@@ -80,11 +111,20 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
   Future<void> _toggleRule(RuleDefinition rule, bool enabled) async {
     if (_customStore.getAll().any((item) => item.ruleId == rule.ruleId)) {
       await _customService.setEnabled(rule, enabled);
+      for (final sibling in _customStore.getAll().where(
+        (item) => item.provenance == 'branch_of:${rule.ruleId.id}',
+      )) {
+        await _customService.setEnabled(sibling, enabled);
+      }
     } else {
       final pack = _registry.installedPacks.where(
-        (item) => item.package.rules.any((candidate) => candidate.ruleId == rule.ruleId),
+        (item) => item.package.rules.any(
+          (candidate) => candidate.ruleId == rule.ruleId,
+        ),
       );
-      if (pack.isNotEmpty) await _registry.setEnabled(pack.first.package.packId, enabled);
+      if (pack.isNotEmpty) {
+        await _registry.setEnabled(pack.first.package.packId, enabled);
+      }
     }
     await _load();
   }
@@ -93,8 +133,28 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
     final name = await _textDialog('新建文件夹');
     if (name != null && name.trim().isNotEmpty) {
       await _library.createFolder(name.trim(), parentFolderId: parentFolderId);
+      if (parentFolderId != null) {
+        await _library.setExpanded(parentFolderId, true);
+      }
       await _load();
     }
+  }
+
+  Future<void> _createRule({String? targetFolderId}) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => RuleEditorPage(
+          service: _customService,
+          initialRule: null,
+          targetFolderId: targetFolderId,
+          onSavedRule: targetFolderId == null
+              ? null
+              : (saved) => _library.moveRule(saved.ruleId.id, targetFolderId),
+        ),
+      ),
+    );
+    await _load();
   }
 
   Future<String?> _textDialog(String title) async {
@@ -105,8 +165,14 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
         title: Text(title),
         content: TextField(controller: controller, autofocus: true),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('取消')),
-          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('确定')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: const Text('确定'),
+          ),
         ],
       ),
     );
@@ -123,17 +189,32 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('导入规则包'),
-          content: Text('${package.name}\nv${package.version} · ${package.rules.length} 条规则\n导入后全局启用'),
+          content: Text(
+            '${package.name}\nv${package.version} · ${package.rules.length} 条规则\n导入后全局启用',
+          ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('取消')),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('导入')),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('取消'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('导入'),
+            ),
           ],
         ),
       );
       if (ok == true) {
-        final result = await _importer.install(package, targetFolderId: targetFolderId);
+        final result = await _importer.install(
+          package,
+          targetFolderId: targetFolderId,
+        );
         if (!mounted) return;
-        _message(result.isValid ? '已导入到导入规则' : result.errors.map((e) => e.message).join('\n'));
+        _message(
+          result.isValid
+              ? '已导入到导入规则'
+              : result.errors.map((e) => e.message).join('\n'),
+        );
         await _load();
       }
     } catch (error) {
@@ -141,9 +222,15 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
     }
   }
 
-  void _message(String value) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value)));
+  void _message(String value) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(value)));
 
   Future<void> _folderAction(RuleFolder folder, String action) async {
+    if (action == 'new_rule') {
+      await _createRule(targetFolderId: folder.folderId);
+      return;
+    }
     if (action == 'import') {
       await _importJson(targetFolderId: folder.folderId);
       return;
@@ -173,8 +260,14 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
           title: Text('删除“${folder.name}”？'),
           content: const Text('文件夹及其内容将移动到上一级。删除规则内容需要再次确认。'),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('取消')),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('移动内容并删除')),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('取消'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('移动内容并删除'),
+            ),
           ],
         ),
       );
@@ -185,16 +278,55 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
     }
   }
 
+  Future<void> _editRule(RuleDefinition rule, {bool isCopy = false}) async {
+    final isCustom = _customStore.getAll().any((item) => item.ruleId == rule.ruleId);
+    if (!isCustom && !isCopy) {
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(builder: (_) => RuleDetailPage(rule: rule)),
+      );
+      return;
+    }
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => RuleEditorPage(
+          service: _customService,
+          initialRule: rule,
+          isCopy: isCopy,
+        ),
+      ),
+    );
+    await _load();
+  }
+
   Future<void> _ruleAction(RuleDefinition rule, String action) async {
-    if (action == 'move') {
+    if (action == 'edit') {
+      await _editRule(rule);
+    } else if (action == 'copy') {
+      await _editRule(rule, isCopy: true);
+    } else if (action == 'move') {
       final target = await _chooseFolder();
       if (target != null) {
         await _library.moveRule(rule.ruleId.id, target);
+        for (final sibling in _customStore.getAll().where(
+          (item) => item.provenance == 'branch_of:${rule.ruleId.id}',
+        )) {
+          await _library.moveRule(sibling.ruleId.id, target);
+        }
         await _load();
       }
     } else if (action == 'delete') {
       if (_customStore.getAll().any((item) => item.ruleId == rule.ruleId)) {
+        final siblingIds = _customStore
+            .getAll()
+            .where((item) => item.provenance == 'branch_of:${rule.ruleId.id}')
+            .map((item) => item.ruleId)
+            .toList();
         await _customStore.delete(rule.ruleId);
+        for (final id in siblingIds) {
+          await _customStore.delete(id);
+        }
         await _load();
       } else {
         _message('导入规则请删除整个规则包');
@@ -202,58 +334,228 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
     }
   }
 
-  Future<String?> _chooseFolder({Set<String> exclude = const {}}) => showDialog<String>(
-    context: context,
-    builder: (context) => SimpleDialog(
-      title: const Text('选择文件夹'),
-      children: [
-        for (final folder in _library.index.folders)
-          if (!exclude.contains(folder.folderId))
+  List<(RuleFolder, int)> _flattenFolders(
+    String? parentId,
+    int depth,
+    Set<String> exclude,
+  ) {
+    final result = <(RuleFolder, int)>[];
+    for (final folder in _library.index.folders.where(
+      (item) => item.parentFolderId == parentId,
+    )) {
+      if (exclude.contains(folder.folderId)) continue;
+      result.add((folder, depth));
+      result.addAll(_flattenFolders(folder.folderId, depth + 1, exclude));
+    }
+    return result;
+  }
+
+  Future<String?> _chooseFolder({Set<String> exclude = const {}}) {
+    final ordered = _flattenFolders(null, 0, exclude);
+    return showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('选择文件夹'),
+        children: [
+          for (final (folder, depth) in ordered)
             SimpleDialogOption(
               onPressed: () => Navigator.pop(context, folder.folderId),
-              child: Text(folder.name),
+              child: Padding(
+                padding: EdgeInsets.only(left: depth * 16.0),
+                child: Text(
+                  depth == 0 ? folder.name : '└ ${folder.name}',
+                ),
+              ),
             ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final loaded = _loaded;
+    final enabledCount = _rules.where((r) => r.enabled).length;
+    final customCount = _rules
+        .where((r) => _customStore.getAll().any((c) => c.ruleId == r.ruleId))
+        .length;
+    final importedCount = _rules.length - customCount;
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('自定义规则'),
+      backgroundColor: CastingTokens.page,
+      appBar: RuleAppBar(
+        title: '自定义规则',
+        subtitle: '文件夹目录 · 个人规则',
         actions: [
-          IconButton(onPressed: _importJson, icon: const Icon(Icons.file_upload_outlined), tooltip: '导入 JSON'),
-          IconButton(onPressed: _createFolder, icon: const Icon(Icons.create_new_folder_outlined), tooltip: '新建文件夹'),
+          IconButton(
+            onPressed: _createFolder,
+            icon: const Icon(
+              Icons.create_new_folder_outlined,
+              size: 20,
+              color: CastingTokens.textBody,
+            ),
+            tooltip: '新建文件夹',
+          ),
+          IconButton(
+            onPressed: _createRule,
+            icon: const Icon(
+              Icons.add_rounded,
+              size: 22,
+              color: CastingTokens.accent,
+            ),
+            tooltip: '新建规则',
+          ),
         ],
       ),
       body: loaded == null
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+                  child: Column(
+                    children: [
+                      RuleSearchBar(
+                        hintText: '筛选文件夹或自定义规则',
+                        onChanged: (value) => setState(() => _query = value),
+                      ),
+                      const SizedBox(height: 10),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            _TreeFilterPill(
+                              label: '全部 ${_rules.length}',
+                              selected: _filter == '全部',
+                              onTap: () => setState(() => _filter = '全部'),
+                            ),
+                            const SizedBox(width: 8),
+                            _TreeFilterPill(
+                              label: '已启用 $enabledCount',
+                              selected: _filter == '已启用',
+                              onTap: () => setState(() => _filter = '已启用'),
+                            ),
+                            const SizedBox(width: 8),
+                            _TreeFilterPill(
+                              label: '个人编写 $customCount',
+                              selected: _filter == '个人编写',
+                              onTap: () => setState(() => _filter = '个人编写'),
+                            ),
+                            const SizedBox(width: 8),
+                            _TreeFilterPill(
+                              label: '导入规则 $importedCount',
+                              selected: _filter == '导入规则',
+                              onTap: () => setState(() => _filter = '导入规则'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 Expanded(
                   child: RuleFolderTree(
                     index: loaded.index,
-                    rules: _rules,
+                    rules: _filteredRules,
                     onFolderToggle: _toggleFolder,
                     onRuleToggle: _toggleRule,
                     onFolderAction: _folderAction,
                     onFolderExpanded: _toggleExpanded,
                     onRuleAction: _ruleAction,
+                    onRuleTap: (rule) => _editRule(rule),
                   ),
                 ),
                 if (_rules.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 12),
-                    child: Text('还没有自定义规则'),
+                  Expanded(
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 52,
+                              height: 52,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFDF8EE),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: const Color(0xFFE6D5B5),
+                                ),
+                              ),
+                              child: const Icon(
+                                Icons.rule_folder_outlined,
+                                size: 28,
+                                color: CastingTokens.guaNameGold,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              '还没有自定义规则',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: CastingTokens.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              '新建规则，或从 JSON 导入规则包',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: CastingTokens.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
               ],
             ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _importJson,
-        icon: const Icon(Icons.file_upload_outlined),
-        label: const Text('导入 JSON'),
+      bottomNavigationBar: RuleBottomActionBar(
+        secondaryLabel: '导入 JSON',
+        secondaryIcon: Icons.file_upload_outlined,
+        onSecondary: _importJson,
+        primaryLabel: '+ 新建自定义规则',
+        onPrimary: _createRule,
+      ),
+    );
+  }
+}
+
+class _TreeFilterPill extends StatelessWidget {
+  const _TreeFilterPill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 28,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? CastingTokens.accent : CastingTokens.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: selected ? null : Border.all(color: CastingTokens.border),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11.5,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+            color: selected ? CastingTokens.surface : CastingTokens.textBody,
+          ),
+        ),
       ),
     );
   }

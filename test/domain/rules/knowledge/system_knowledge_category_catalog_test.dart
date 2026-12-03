@@ -23,7 +23,7 @@ void main() {
         .map((category) => category.id)
         .toSet();
 
-    expect(SystemKnowledgeRuleCatalog.rules, hasLength(10));
+    expect(SystemKnowledgeRuleCatalog.rules, hasLength(17));
     for (final rule in SystemKnowledgeRuleCatalog.rules) {
       expect(rule.primaryCategoryId, isNotNull);
       expect(categoryIds, contains(rule.primaryCategoryId));
@@ -31,7 +31,7 @@ void main() {
     }
   });
 
-  test('current ten SYSTEM KnowledgeRules use the frozen V1 mappings', () {
+  test('current SYSTEM KnowledgeRules use valid category mappings', () {
     final expected = <String, String>{
       'knowledge.xun_kong': 'knowledge.category.state',
       'knowledge.in_tomb': 'knowledge.category.state',
@@ -39,10 +39,17 @@ void main() {
       'knowledge.ri_po': 'knowledge.category.calendar_influence',
       'knowledge.month_generate': 'knowledge.category.calendar_influence',
       'knowledge.day_generate': 'knowledge.category.calendar_influence',
-      'knowledge.fu_mu': 'knowledge.category.six_relatives',
-      'knowledge.guan_gui': 'knowledge.category.six_relatives',
-      'knowledge.fu_mu_xun_kong': 'knowledge.category.six_relatives',
-      'knowledge.fu_mu_month_generate': 'knowledge.category.six_relatives',
+      'knowledge.chu_ku': 'knowledge.category.state',
+      'knowledge.sheng_ke': 'knowledge.category.relation',
+      'knowledge.hui_tou': 'knowledge.category.change',
+      'knowledge.chong_he': 'knowledge.category.relation',
+      'knowledge.month_day_he': 'knowledge.category.calendar_influence',
+      'knowledge.san_he': 'knowledge.category.relation',
+      'knowledge.xing_hai': 'knowledge.category.relation',
+      'knowledge.jin_tui_shen': 'knowledge.category.change',
+      'knowledge.hua_jue': 'knowledge.category.change',
+      'knowledge.fei_fu': 'knowledge.category.hidden',
+      'knowledge.fu_fan_yin': 'knowledge.category.hexagram_structure',
     };
 
     final actual = {
@@ -50,11 +57,5 @@ void main() {
         rule.id: rule.primaryCategoryId,
     };
     expect(actual, expected);
-    expect(
-      SystemKnowledgeRuleCatalog.rules
-          .singleWhere((rule) => rule.id == 'knowledge.fu_mu_xun_kong')
-          .tags,
-      ['父母', '六亲', '旬空', '状态', '考试', '组合规则'],
-    );
   });
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../domain/hexagram_case.dart';
 import '../../domain/relation_calculator.dart';
 import '../../domain/relation_endpoint.dart';
@@ -10,14 +10,25 @@ import '../../services/relation_ledger_query.dart';
 import '../review/review_case_adapter.dart';
 import '../review/review_page_state.dart';
 import 'relation_endpoint_presenter.dart';
-import 'widgets/relation_glyph.dart';
+import 'relations_extra_projection.dart';
+import 'widgets/relation_filter_panel.dart';
+import 'widgets/relation_ledger_card.dart';
+import '../casting/casting_tokens.dart';
 
 class RelationsPage extends StatefulWidget {
-  const RelationsPage({super.key, this.latestCase, this.records, this.annotationStore, this.manualStore});
+  const RelationsPage({
+    super.key,
+    this.latestCase,
+    this.records,
+    this.annotationStore,
+    this.manualStore,
+    this.showSectionTitle = true,
+  });
   final HexagramCase? latestCase;
   final List<RelationRecord>? records;
   final RelationAnnotationStore? annotationStore;
   final ManualRelationStore? manualStore;
+  final bool showSectionTitle;
   @override
   State<RelationsPage> createState() => _RelationsPageState();
 }
@@ -31,6 +42,8 @@ class _RelationsPageState extends State<RelationsPage> {
   RelationKind? _kind;
   int? _position;
   String? _category;
+  String? _relative;
+  bool _showAdvancedFilters = false;
   String get _caseId => widget.latestCase?.id ?? 'preview';
   ReviewPageState? get _state => widget.latestCase == null
       ? null
@@ -40,11 +53,33 @@ class _RelationsPageState extends State<RelationsPage> {
     ...(widget.records ??
         (widget.latestCase == null
             ? const []
-            : RelationProjection.projectRelationInstances(
-                calculateRelations(widget.latestCase!),
-              ))),
+            : [
+                ...RelationProjection.projectRelationInstances(
+                  calculateRelations(widget.latestCase!),
+                ),
+                ...projectExtraReviewRecords(_state),
+              ])),
     ..._manual.recordsFor(_caseId),
   ];
+
+  Set<YaoEndpoint> _endpointsForRelative(String? relative) {
+    final s = _state;
+    if (relative == null || s == null) return const {};
+    final out = <YaoEndpoint>{};
+    for (final line in s.lines) {
+      if ((line.identity?.relative ?? line.sixRelative ?? '').startsWith(
+        relative,
+      )) {
+        out.add(YaoEndpoint(LineScope.original, line.position));
+      }
+      if ((line.changed?.identity?.relative ?? line.changed?.sixRelative ?? '')
+          .startsWith(relative)) {
+        out.add(YaoEndpoint(LineScope.changed, line.position));
+      }
+    }
+    return out;
+  }
+
   List<RelationRecord> get _visible {
     final indexed = RelationLedgerQuery.filter(
       _records,
@@ -56,22 +91,32 @@ class _RelationsPageState extends State<RelationsPage> {
       caseId: _caseId,
     );
     final query = _search.text.trim().toLowerCase();
-    if (query.isEmpty) return indexed;
-    final displayMatches = [
-      for (final record in _records)
-        if (_displaySearchMatch(record, query)) record,
-    ];
-    return {...indexed, ...displayMatches}.where((record) {
-      if (_kind != null && record.kind != _kind) return false;
-      if (_position != null &&
-          !record.participants.any(
-            (e) => e is YaoEndpoint && e.position == _position,
-          )) {
-        return false;
-      }
-      if (_category != null && record.category != _category) return false;
-      return true;
-    }).toList();
+    final base = query.isEmpty
+        ? indexed
+        : {...indexed, ...[
+            for (final record in _records)
+              if (_displaySearchMatch(record, query)) record,
+          ]}.where((record) {
+            if (_kind != null && record.kind != _kind) return false;
+            if (_position != null &&
+                !record.participants.any(
+                  (e) => e is YaoEndpoint && e.position == _position,
+                )) {
+              return false;
+            }
+            if (_category != null && record.category != _category) return false;
+            return true;
+          }).toList();
+    if (_relative == null) return base;
+    final relEndpoints = _endpointsForRelative(_relative);
+    if (relEndpoints.isEmpty) return const [];
+    return base
+        .where(
+          (r) => r.participants.any(
+            (e) => e is YaoEndpoint && relEndpoints.contains(e),
+          ),
+        )
+        .toList();
   }
 
   bool _displaySearchMatch(RelationRecord record, String query) {
@@ -99,39 +144,72 @@ class _RelationsPageState extends State<RelationsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final allRecords = _records;
+    final visibleRecords = _visible;
     final categories = <String>{
-      for (final r in _records)
+      for (final r in allRecords)
         if (r.category != null) r.category!,
     };
+    final categoryCounts = <String, int>{};
+    for (final r in allRecords) {
+      if (r.category != null) {
+        categoryCounts[r.category!] = (categoryCounts[r.category!] ?? 0) + 1;
+      }
+    }
+    final relationCount = allRecords
+        .where((r) => r.kind == RelationKind.relation)
+        .length;
+    final stateCount = allRecords
+        .where((r) => r.kind == RelationKind.state)
+        .length;
+    final hasAnyFilter =
+        _kind != null ||
+        _position != null ||
+        _category != null ||
+        _relative != null ||
+        _search.text.trim().isNotEmpty;
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F8F6),
+      backgroundColor: CastingTokens.page,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                '关系',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 10),
+              if (widget.showSectionTitle) ...[
+                Text('关系', style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 10),
+              ],
+              if (_state?.originalHexagramName != null) ...[
+                _CaseContextBar(state: _state!),
+                const SizedBox(height: 8),
+              ],
               TextField(
                 controller: _search,
                 onChanged: (_) => setState(() {}),
                 decoration: const InputDecoration(
                   hintText: '搜索六亲、干支、关系、规则、备注……',
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: Icon(Icons.search, size: 18),
                   border: OutlineInputBorder(),
                   isDense: true,
                 ),
               ),
               const SizedBox(height: 8),
-              _FilterStrip(
+              RelationFilterPanel(
                 kind: _kind,
                 position: _position,
                 category: _category,
                 categories: categories,
+                categoryCounts: categoryCounts,
+                relative: _relative,
+                onRelative: (v) => setState(() => _relative = v),
+                allCount: allRecords.length,
+                relationCount: relationCount,
+                stateCount: stateCount,
+                showAdvanced: _showAdvancedFilters,
+                onToggleAdvanced: () => setState(
+                  () => _showAdvancedFilters = !_showAdvancedFilters,
+                ),
                 onKind: (v) => setState(() => _kind = v),
                 onPosition: (v) => setState(() => _position = v),
                 onCategory: (v) => setState(() => _category = v),
@@ -139,6 +217,8 @@ class _RelationsPageState extends State<RelationsPage> {
                   _kind = null;
                   _position = null;
                   _category = null;
+                  _relative = null;
+                  _search.clear();
                 }),
               ),
               const SizedBox(height: 8),
@@ -146,38 +226,78 @@ class _RelationsPageState extends State<RelationsPage> {
                 children: [
                   Expanded(
                     child: Text(
-                      _visible.length == _records.length
-                          ? '共 ${_visible.length} 条关系与状态'
-                          : '找到 ${_visible.length} 条',
-                      style: const TextStyle(color: Color(0xFF71838B)),
+                      visibleRecords.length == allRecords.length
+                          ? '共 ${visibleRecords.length} 条关系与状态'
+                          : '找到 ${visibleRecords.length} / ${allRecords.length} 条',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: CastingTokens.textSecondary,
+                      ),
                     ),
                   ),
-                  TextButton.icon(
+                  InkWell(
                     key: const Key('manual_relation_button'),
-                    onPressed: _createManual,
-                    icon: const Icon(Icons.add_link, size: 17),
-                    label: const Text('连线'),
+                    onTap: _createManual,
+                    borderRadius: BorderRadius.circular(14),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: CastingTokens.accentSurface,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: CastingTokens.accentBorder),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.add_link,
+                            size: 15,
+                            color: CastingTokens.accent,
+                          ),
+                          SizedBox(width: 4),
+                          Text(
+                            '手动连线',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: CastingTokens.accent,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 8),
               Expanded(
-                child: _visible.isEmpty
-                    ? const Center(child: Text('当前卦暂无关系记录'))
+                child: visibleRecords.isEmpty
+                    ? _EmptyLedger(
+                        hasFilter: hasAnyFilter && allRecords.isNotEmpty,
+                        onReset: () => setState(() {
+                          _kind = null;
+                          _position = null;
+                          _category = null;
+                          _search.clear();
+                        }),
+                      )
                     : ListView.separated(
-                        itemCount: _visible.length,
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: 4),
-                        itemBuilder: (_, i) => _LedgerRow(
-                          record: _visible[i],
+                        itemCount: visibleRecords.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
+                        itemBuilder: (_, i) => RelationLedgerCard(
+                          record: visibleRecords[i],
                           presenter: _presenter,
                           note: _annotations
                               .annotationFor(
                                 caseId: _caseId,
-                                recordId: _visible[i].id,
+                                recordId: visibleRecords[i].id,
                               )
                               ?.note,
-                          onTap: () => _openDetail(_visible[i]),
+                          onTap: () => _openDetail(visibleRecords[i]),
                         ),
                       ),
               ),
@@ -230,227 +350,93 @@ class _RelationsPageState extends State<RelationsPage> {
   }
 }
 
-class _FilterStrip extends StatelessWidget {
-  const _FilterStrip({
-    required this.kind,
-    required this.position,
-    required this.category,
-    required this.categories,
-    required this.onKind,
-    required this.onPosition,
-    required this.onCategory,
-    required this.onClear,
-  });
-  final RelationKind? kind;
-  final int? position;
-  final String? category;
-  final Set<String> categories;
-  final ValueChanged<RelationKind?> onKind;
-  final ValueChanged<int?> onPosition;
-  final ValueChanged<String?> onCategory;
-  final VoidCallback onClear;
-  @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            _Choice(
-              label: kind == null
-                  ? '全部'
-                  : kind == RelationKind.relation
-                  ? '关系'
-                  : '状态',
-              selected: kind != null,
-              onTap: () => onKind(
-                kind == null
-                    ? RelationKind.relation
-                    : kind == RelationKind.relation
-                    ? RelationKind.state
-                    : null,
-              ),
-            ),
-            for (var i = 1; i <= 6; i++)
-              _Choice(
-                label: _positionName(i),
-                selected: position == i,
-                onTap: () => onPosition(position == i ? null : i),
-              ),
-          ],
-        ),
-        const SizedBox(height: 5),
-        Row(
-          children: [
-            for (final item in categories)
-              _Choice(
-                label: item,
-                selected: category == item,
-                onTap: () => onCategory(category == item ? null : item),
-              ),
-            TextButton(onPressed: onClear, child: const Text('清除')),
-          ],
-        ),
-      ],
-    ),
-  );
-}
+class _CaseContextBar extends StatelessWidget {
+  const _CaseContextBar({required this.state});
+  final ReviewPageState state;
 
-String _positionName(int position) =>
-    const ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'][position - 1];
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(right: 5),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected ? const Color(0xFFE6F0EB) : Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFD6E1DC)),
-        ),
-        child: Text(label, style: const TextStyle(fontSize: 11)),
+  Widget build(BuildContext context) {
+    final movingCount = state.lines.where((l) => l.movementType.isMoving).length;
+    final original = state.originalHexagramName ?? '';
+    final changed = state.changedHexagramName;
+    final hexTitle = movingCount > 0 && changed != null && changed.isNotEmpty
+        ? '$original → $changed'
+        : original;
+    final tag = movingCount > 0 ? '$movingCount 动爻' : '静卦';
+    return Container(
+      key: const Key('relation_case_context'),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: CastingTokens.surfaceActive,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: CastingTokens.border),
       ),
-    ),
-  );
-}
-
-class _LedgerRow extends StatelessWidget {
-  const _LedgerRow({
-    required this.record,
-    required this.presenter,
-    this.note,
-    required this.onTap,
-  });
-  final RelationRecord record;
-  final RelationEndpointPresenter presenter;
-  final String? note;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 9),
-      color: Colors.white,
-      child: record.kind == RelationKind.state
-          ? _StateRow(record: record, presenter: presenter)
-          : _RelationRow(record: record, presenter: presenter, note: note),
-    ),
-  );
-}
-
-class _RelationRow extends StatelessWidget {
-  const _RelationRow({
-    required this.record,
-    required this.presenter,
-    this.note,
-  });
-  final RelationRecord record;
-  final RelationEndpointPresenter presenter;
-  final String? note;
-  @override
-  Widget build(BuildContext context) {
-    final from = presenter.present(record.fromRef!);
-    final to = presenter.present(record.toRef!);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(child: _EndpointText(value: from)),
-            RelationGlyph(type: record.relationType!),
-            Expanded(child: _EndpointText(value: to, alignEnd: true)),
-          ],
-        ),
-        const SizedBox(height: 5),
-        Text(
-          '${presenter.categoryName(record.category, record.relationType)} · ${presenter.sourceName()}',
-          style: const TextStyle(fontSize: 11, color: Color(0xFF71838B)),
-        ),
-        if (note != null && note!.trim().isNotEmpty)
-          Text(
-            '备注：${note!.trim()}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF71838B)),
-          ),
-      ],
-    );
-  }
-}
-
-class _StateRow extends StatelessWidget {
-  const _StateRow({required this.record, required this.presenter});
-  final RelationRecord record;
-  final RelationEndpointPresenter presenter;
-  @override
-  Widget build(BuildContext context) {
-    final endpoint = record.participants.isEmpty
-        ? null
-        : presenter.present(record.participants.first);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            if (endpoint != null)
-              Expanded(child: _EndpointText(value: endpoint)),
-            Text(
-              record.title,
+      child: Row(
+        children: [
+          const Icon(Icons.auto_awesome, size: 14, color: CastingTokens.accent),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              hexTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF397C7C),
+                color: CastingTokens.textPrimary,
               ),
             ),
-          ],
-        ),
-        const SizedBox(height: 5),
-        Text(
-          '状态 · ${presenter.sourceName()}',
-          style: const TextStyle(fontSize: 11, color: Color(0xFF71838B)),
-        ),
-      ],
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+            decoration: BoxDecoration(
+              color: CastingTokens.surface,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: CastingTokens.border),
+            ),
+            child: Text(
+              tag,
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+                color: CastingTokens.accent,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class _EndpointText extends StatelessWidget {
-  const _EndpointText({required this.value, this.alignEnd = false});
-  final RelationEndpointDisplay value;
-  final bool alignEnd;
+class _EmptyLedger extends StatelessWidget {
+  const _EmptyLedger({required this.hasFilter, required this.onReset});
+  final bool hasFilter;
+  final VoidCallback onReset;
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: alignEnd
-        ? CrossAxisAlignment.end
-        : CrossAxisAlignment.start,
-    children: [
-      Text(
-        value.position,
-        style: const TextStyle(fontSize: 11, color: Color(0xFF71838B)),
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            hasFilter ? '没有符合筛选条件的关系记录' : '当前卦暂无关系记录',
+            style: const TextStyle(
+              fontSize: 13,
+              color: CastingTokens.textSecondary,
+            ),
+          ),
+          if (hasFilter) ...[
+            const SizedBox(height: 10),
+            OutlinedButton(onPressed: onReset, child: const Text('清空筛选条件')),
+          ],
+        ],
       ),
-      Text(
-        value.identity,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: alignEnd ? TextAlign.right : TextAlign.left,
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-      ),
-    ],
-  );
+    );
+  }
 }
+
 
 class _RelationDetailSheet extends StatefulWidget {
   const _RelationDetailSheet({
@@ -487,15 +473,13 @@ class _RelationDetailSheetState extends State<_RelationDetailSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          '关系详情',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-        ),
+        Text('关系详情', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
-        if (widget.record.kind == RelationKind.relation)
-          _DetailRelation(record: widget.record, presenter: widget.presenter)
-        else
-          _StateRow(record: widget.record, presenter: widget.presenter),
+        RelationLedgerCard(
+          record: widget.record,
+          presenter: widget.presenter,
+          onTap: () {},
+        ),
         const SizedBox(height: 12),
         if (widget.record.kind == RelationKind.relation) ...[
           _DetailLine(
@@ -529,23 +513,8 @@ class _RelationDetailSheetState extends State<_RelationDetailSheet> {
   );
 }
 
-class _DetailRelation extends StatelessWidget {
-  const _DetailRelation({required this.record, required this.presenter});
-  final RelationRecord record;
-  final RelationEndpointPresenter presenter;
-  @override
-  Widget build(BuildContext context) {
-    final from = presenter.present(record.fromRef!);
-    final to = presenter.present(record.toRef!);
-    return Column(
-      children: [
-        _EndpointText(value: from),
-        RelationGlyph(type: record.relationType!),
-        _EndpointText(value: to),
-      ],
-    );
-  }
-}
+String _positionName(int position) =>
+    const ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'][position - 1];
 
 class _DetailLine extends StatelessWidget {
   const _DetailLine(this.label, this.value);
@@ -559,7 +528,10 @@ class _DetailLine extends StatelessWidget {
       children: [
         SizedBox(
           width: 62,
-          child: Text(label, style: const TextStyle(color: Color(0xFF71838B))),
+          child: Text(
+            label,
+            style: const TextStyle(color: CastingTokens.textSecondary),
+          ),
         ),
         Expanded(child: Text(value)),
       ],

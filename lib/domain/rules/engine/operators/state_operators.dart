@@ -52,3 +52,17 @@ class SimpleStateOperator extends OperatorImpl {
         : PredicateResult.fail;
   }
 }
+
+class AlwaysOperator extends OperatorImpl {
+  const AlwaysOperator();
+  @override
+  String get operatorId => ConditionId.always;
+  @override
+  PredicateResult evaluate(
+    List<ResolvedOperand> operands,
+    OperatorContext ctx,
+  ) {
+    if (operands.length != 1 || !operands[0].isRef) return PredicateResult.fail;
+    return PredicateResult.match(const []);
+  }
+}

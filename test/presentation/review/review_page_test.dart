@@ -65,7 +65,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-
   testWidgets('点击爻位进入当前爻关系，再点一次返回全卦', (tester) async {
     await pumpDemo(tester);
     expect(find.textContaining('全卦关系'), findsOneWidget);
@@ -75,7 +74,9 @@ void main() {
     await tester.tap(find.byKey(const Key('review_line_3')));
     await tester.pumpAndSettle();
     expect(find.text('当前聚焦：三爻'), findsOneWidget);
-    final focused = tester.widget<RelationOverlay>(find.byType(RelationOverlay));
+    final focused = tester.widget<RelationOverlay>(
+      find.byType(RelationOverlay),
+    );
     expect(focused.focus, isA<YaoEndpoint>());
     expect((focused.focus! as YaoEndpoint).position, 3);
 
@@ -250,8 +251,14 @@ void main() {
     testWidgets('世应贴对应爻行（主卦/变卦侧）', (tester) async {
       await pumpDemo(tester);
 
-      String markerText(String key) =>
-          tester.widget<Text>(find.byKey(Key(key))).data!;
+      String markerText(String key) => tester
+          .widget<Text>(
+            find.descendant(
+              of: find.byKey(Key(key)),
+              matching: find.byType(Text),
+            ),
+          )
+          .data!;
       expect(markerText('shi_ying_6'), '应');
       expect(markerText('shi_ying_3'), '世');
       expect(markerText('changed_shi_ying_4'), '应');
@@ -293,10 +300,7 @@ void main() {
           lines: base.lines,
           createdAt: base.createdAt,
           ruleContext: base.ruleContext,
-          calendar: const CalendarSnapshot(
-            monthBranch: '午',
-            dayGanZhi: '甲申',
-          ),
+          calendar: const CalendarSnapshot(monthBranch: '午', dayGanZhi: '甲申'),
         ),
       );
 
@@ -639,10 +643,11 @@ void main() {
       expect(find.textContaining('当前聚焦：'), findsNothing);
       expect(find.byKey(const Key('focused_state_summary')), findsNothing);
       // Demo Case 当前有效关系由 Domain 作用权结算：
-      // 两个动爻作为普通生克 Source，共 5 条；演示档案未持久化 changedBranch，
-      // 因而不伪造回头生/克，特殊关系为 0。
-      expect(find.text('全部 5'), findsOneWidget);
+      // 两个动爻作为普通生克 Source，共 5 条；另有 2 条地支六合（辰酉合、午未合）；
+      // 演示档案未持久化 changedBranch，因而不伪造回头关系，特殊关系为 0。
+      expect(find.text('全部 7'), findsOneWidget);
       expect(find.text('生克 5'), findsOneWidget);
+      expect(find.text('冲合 2'), findsOneWidget);
       expect(find.text('特殊 0'), findsOneWidget);
     });
 
@@ -655,7 +660,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('当前聚焦：四爻'), findsOneWidget);
-      final overlay = tester.widget<RelationOverlay>(find.byType(RelationOverlay));
+      final overlay = tester.widget<RelationOverlay>(
+        find.byType(RelationOverlay),
+      );
       expect((overlay.focus! as YaoEndpoint).position, 4);
       expect(find.byKey(const Key('line_detail_sheet')), findsNothing);
     });
@@ -801,6 +808,30 @@ void main() {
     expect(state.lines.where((line) => line.movementType.isMoving), isEmpty);
     expect(state.changedHexagramName, state.originalHexagramName);
     expect(state.changedPalaceInfo, state.originalPalaceInfo);
+  });
+
+  testWidgets('静卦右侧不显示【变卦】标题', (tester) async {
+    final staticCase = HexagramCase(
+      id: 'static-hide-changed-header',
+      question: '静卦不显示变卦标题',
+      createdAt: DateTime(2026, 12, 3, 20, 26),
+      lines: [
+        for (var position = 1; position <= 6; position++)
+          LineState(
+            position: position,
+            movementType: position == 3 || position == 4
+                ? MovementType.shaoYang
+                : MovementType.shaoYin,
+          ),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: ReviewPage(initialCase: staticCase)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('【主卦】'), findsOneWidget);
+    expect(find.text('【变卦】'), findsNothing);
   });
 
   test('R3 旬空：甲午日的辰、巳爻由事实投影为□□', () {

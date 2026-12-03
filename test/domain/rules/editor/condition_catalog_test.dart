@@ -11,7 +11,7 @@ void main() {
     expect(catalog.any((item) => item.id == 'xun_kong'), isTrue);
     expect(catalog.any((item) => item.id == 'nayin_is'), isTrue);
     expect(catalog.any((item) => item.id == 'chang_sheng'), isFalse);
-    expect(catalog, hasLength(22));
+    expect(catalog, hasLength(36));
     expect(catalog.any((item) => item.id == 'empty'), isFalse);
     expect(
       catalog.singleWhere((item) => item.id == 'in_tomb').displayName,

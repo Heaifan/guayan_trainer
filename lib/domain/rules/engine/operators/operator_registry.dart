@@ -41,6 +41,20 @@ class OperatorRegistry {
       const BranchRelationOperator(ConditionId.branchBreaks, branchBreaks),
     );
     register(const StructureFormedOperator());
+    register(const AlwaysOperator());
+    register(const FactValueOperator(ConditionId.positionIs, 'position'));
+    register(const FactValueOperator(ConditionId.movingIs, 'movement'));
+    register(const FactValueOperator(ConditionId.trigramIs, 'trigram'));
+    register(const FactValueOperator(ConditionId.hasBranch, 'has_branch'));
+    register(const SimpleStateOperator(ConditionId.inSanHe, 'in_san_he'));
+    register(const SimpleStateOperator(ConditionId.huaJue, 'hua_jue'));
+    register(const SimpleStateOperator(ConditionId.chuKu, 'chu_ku'));
+    register(const SimpleStateOperator(ConditionId.feiFu, 'fei_fu'));
+    register(const FactValueOperator(ConditionId.tombSanHe, 'tomb_san_he'));
+    register(const FactValueOperator(ConditionId.rankIs, 'rank'));
+    register(const FactValueOperator(ConditionId.missingElement, 'missing_element'));
+    register(const FactValueOperator(ConditionId.guashenPalace, 'guashen_palace'));
+    register(const FactValueOperator(ConditionId.strengthIs, 'strength'));
   }
 
   final Map<String, OperatorImpl> _operators = {};

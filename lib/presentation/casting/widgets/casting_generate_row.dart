@@ -15,57 +15,85 @@ class CastingGenerateRow extends StatelessWidget {
     super.key,
     required this.generationState,
     required this.regenerateNeeded,
+    this.completedLineCount = 0,
     this.onGenerate,
   });
 
   final GenerationState generationState;
   final bool regenerateNeeded;
+  final int completedLineCount;
   final VoidCallback? onGenerate;
 
   @override
   Widget build(BuildContext context) {
     final (title, subtitle, trailing) = _content();
-    return Container(
-      height: 62,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: CastingTokens.surfaceSoft,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: CastingTokens.border),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: CastingTokens.textPrimary,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  subtitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: CastingTokens.textSecondary,
-                    height: 1.2,
-                  ),
-                ),
-              ],
-            ),
+    final progress = (completedLineCount.clamp(0, 6)) / 6.0;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        height: 62,
+        decoration: BoxDecoration(
+          color: CastingTokens.surfaceSoft,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: generationState == GenerationState.ready
+                ? CastingTokens.accentBorder
+                : CastingTokens.border,
           ),
-          const SizedBox(width: 8),
-          trailing,
-        ],
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: CastingTokens.textPrimary,
+                              height: 1.2,
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: CastingTokens.textSecondary,
+                              height: 1.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    trailing,
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 3,
+              child: LinearProgressIndicator(
+                value: progress,
+                backgroundColor: CastingTokens.divider,
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  CastingTokens.accent,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

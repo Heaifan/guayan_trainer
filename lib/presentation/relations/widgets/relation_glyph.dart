@@ -32,14 +32,14 @@ class RelationGlyph extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 2),
-          CustomPaint(
-            key: const Key('relation_glyph_arrow'),
-            size: const Size(78, 18),
-            painter: _RelationGlyphPainter(
-              color: color,
-              bidirectional: RelationVisualTokens.isBidirectional(type),
-            ),
-          ),
+          if (RelationVisualTokens.isBackRelation(type))
+            CustomPaint(
+              key: const Key('relation_glyph_arrow'),
+              size: const Size(78, 18),
+              painter: _RelationGlyphPainter(color: color),
+            )
+          else
+            const SizedBox(height: 18),
         ],
       ),
     );
@@ -47,13 +47,9 @@ class RelationGlyph extends StatelessWidget {
 }
 
 class _RelationGlyphPainter extends CustomPainter {
-  const _RelationGlyphPainter({
-    required this.color,
-    required this.bidirectional,
-  });
+  const _RelationGlyphPainter({required this.color});
 
   final Color color;
-  final bool bidirectional;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -66,12 +62,11 @@ class _RelationGlyphPainter extends CustomPainter {
     final left = 7.0;
     final right = size.width - 7.0;
     canvas.drawLine(Offset(left, y), Offset(right, y), paint);
-    _arrow(canvas, Offset(right, y), false, paint);
-    if (bidirectional) _arrow(canvas, Offset(left, y), true, paint);
+    _arrow(canvas, Offset(right, y), paint);
   }
 
-  void _arrow(Canvas canvas, Offset tip, bool reverse, Paint paint) {
-    final direction = reverse ? 1.0 : -1.0;
+  void _arrow(Canvas canvas, Offset tip, Paint paint) {
+    const direction = -1.0;
     final path = Path()
       ..moveTo(
         tip.dx + direction * RelationVisualTokens.arrowSize,
@@ -87,5 +82,5 @@ class _RelationGlyphPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RelationGlyphPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.bidirectional != bidirectional;
+      oldDelegate.color != color;
 }

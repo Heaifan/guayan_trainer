@@ -106,6 +106,23 @@ void main() {
     expect(back, hasLength(2));
     expect(back.map((r) => (r.source as YaoEndpoint).position), {3, 4});
   });
+
+  test('back chong and he are emitted alongside wuxing back relations', () {
+    final chongCase = _case(original: '丑', changed: '未');
+    final chongTypes = calculateRelations(chongCase)
+        .where((r) => r.type == RelationType.huiTouChong)
+        .toList();
+    expect(chongTypes, hasLength(1));
+
+    final bothCase = _case(original: '寅', changed: '亥');
+    final bothTypes = calculateRelations(bothCase)
+        .where((r) =>
+            r.type == RelationType.huiTouSheng ||
+            r.type == RelationType.huiTouHe)
+        .map((r) => r.type)
+        .toSet();
+    expect(bothTypes, {RelationType.huiTouSheng, RelationType.huiTouHe});
+  });
 }
 
 HexagramCase _case({

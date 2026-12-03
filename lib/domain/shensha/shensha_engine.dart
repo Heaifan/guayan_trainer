@@ -77,7 +77,7 @@ class ShenShaEngine {
   );
 
   String _guaShen(ShenShaContext c) =>
-      (c.shiIsYang ? '子丑寅卯辰巳' : '午未申酉戌亥')[c.shiPosition - 1];
+      (c.shiIsYang ? '午未申酉戌亥' : '子丑寅卯辰巳')[c.shiPosition - 1];
 
   List<String> _branchesFor(String name, ShenShaContext c) {
     if (triadResults.containsKey(name)) {
@@ -87,7 +87,7 @@ class ShenShaEngine {
       return _chars(ganResults[name]![c.dayGan.label]!);
     }
     if (name == '天喜') {
-      return _chars(_lookup(seasonResults, c.monthBranch.label));
+      return [DiZhi.values[(9 - c.dayBranch.index + 12) % 12].label];
     }
     if (name == '天医') {
       return [DiZhi.values[(c.monthBranch.index + 11) % 12].label];
@@ -130,6 +130,8 @@ class ShenShaEngine {
       ? '日支三合局'
       : ganResults.containsKey(name)
       ? '日干'
+      : name == '天喜'
+      ? '日支'
       : '月支';
 
   String _basisValue(String name, ShenShaContext c) =>
@@ -137,6 +139,8 @@ class ShenShaEngine {
       ? _triad(c.dayBranch.label)
       : _basisType(name) == '日干'
       ? c.dayGan.label
+      : _basisType(name) == '日支'
+      ? c.dayBranch.label
       : c.monthBranch.label;
 
   String _id(String name) => const {

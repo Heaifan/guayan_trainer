@@ -40,7 +40,10 @@ abstract final class RelationProjection {
     RelationType.flyingOvercomesHidden ||
     RelationType.hiddenGeneratesFlying ||
     RelationType.hiddenOvercomesFlying => '飞伏',
-    RelationType.liuChong || RelationType.liuHe => '冲合',
+    RelationType.liuChong ||
+    RelationType.liuHe ||
+    RelationType.huiTouChong ||
+    RelationType.huiTouHe => '冲合',
     RelationType.dongBian => '动变',
   };
 

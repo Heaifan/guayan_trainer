@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../presentation/shared/yao_glyph.dart';
+import '../line_corner_badges.dart';
 import '../review_page_state.dart';
+import 'corner_badge_strip.dart';
 import 'line_identity_text.dart';
 
 /// 主卦与变卦共用的固定几何单元：文本、世应槽、爻象槽。
@@ -11,23 +13,24 @@ class HexagramLineCell extends StatelessWidget {
     required this.text,
     this.naYin,
     this.naYinKey,
-    this.naYinObstacleKey,
     this.onNaYinTap,
     this.textContentKey,
     required this.yaoKind,
     this.yaoKey,
     this.shiYingKey,
-    this.shiYingObstacleKey,
     this.identity,
     this.shiYing,
     this.textWidth = 64,
     this.reverse = false,
+    this.textShiGap = 8.0,
     this.yaoShiGap = 4.0,
     this.textKey,
-    this.textAnchorKey,
     this.shiYingSlotKey,
     this.yaoSlotKey,
     this.yaoAnchorKey,
+    this.badges = const [],
+    this.isBadgeSelected,
+    this.onBadgeTap,
     this.textStyle = const TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w700,
@@ -39,83 +42,101 @@ class HexagramLineCell extends StatelessWidget {
   final String text;
   final String? naYin;
   final Key? naYinKey;
-  final Key? naYinObstacleKey;
   final VoidCallback? onNaYinTap;
   final Key? textContentKey;
   final ReviewLineIdentity? identity;
   final YaoKind? yaoKind;
   final Key? yaoKey;
   final Key? shiYingKey;
-  final Key? shiYingObstacleKey;
   final String? shiYing;
   final double textWidth;
   final TextStyle textStyle;
   final bool reverse;
+  final double textShiGap;
   final double yaoShiGap;
   final Key? textKey;
-  final Key? textAnchorKey;
   final Key? shiYingSlotKey;
   final Key? yaoSlotKey;
   final Key? yaoAnchorKey;
+  final List<LineCornerBadge> badges;
+  final bool Function(LineCornerBadge badge)? isBadgeSelected;
+  final ValueChanged<LineCornerBadge>? onBadgeTap;
 
   static const _shiYingWidth = 14.0;
   static const _yaoWidth = 24.0;
 
   @override
   Widget build(BuildContext context) {
+    final visibleText = identity == null
+        ? Text(
+            text,
+            key: textContentKey,
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            style: textStyle,
+          )
+        : LineIdentityText.buildText(
+            identity!,
+            key: textContentKey,
+            style: textStyle,
+          );
+    final textWithBaseline = Baseline(
+      baseline: 20,
+      baselineType: TextBaseline.alphabetic,
+      child: visibleText,
+    );
     final textSlot = SizedBox(
       key: textKey,
       width: textWidth,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
+      height: 44,
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Baseline(
-            key: textAnchorKey,
-            baseline: 16,
-            baselineType: TextBaseline.alphabetic,
-            child: identity == null
-                ? Text(
-                    text,
-                    key: textContentKey,
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                    style: textStyle,
-                  )
-                : LineIdentityText.buildText(
-                    identity!,
-                    key: textContentKey,
-                    style: textStyle,
-                  ),
-          ),
-          if (naYin != null && naYin!.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            KeyedSubtree(
-              key: naYinObstacleKey,
-              child: Semantics(
-                key: naYinKey,
-                label: '纳音：$naYin',
-                hint: '可点击查看备注',
-                button: true,
-                onTap: onNaYinTap,
-                child: Baseline(
-                  baseline: 10,
-                  baselineType: TextBaseline.alphabetic,
-                  child: Text(
-                    naYin!,
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xFF71838B),
-                      height: 1.2,
+          Positioned.fill(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                textWithBaseline,
+                if (naYin != null && naYin!.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Semantics(
+                    key: naYinKey,
+                    label: '纳音：$naYin',
+                    hint: '可点击查看备注',
+                    button: true,
+                    onTap: onNaYinTap,
+                    child: Baseline(
+                      baseline: 10,
+                      baselineType: TextBaseline.alphabetic,
+                      child: Text(
+                        naYin!,
+                        maxLines: 1,
+                        overflow: TextOverflow.clip,
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF71838B),
+                          height: 1.2,
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
+              ],
+            ),
+          ),
+          if (badges.isNotEmpty)
+            Positioned(
+              left: 0,
+              top: 0.5,
+              child: CornerBadgeStrip(
+                badges: badges,
+                maxVisible: 2,
+                isSelected: isBadgeSelected,
+                onBadgeTap: onBadgeTap,
               ),
             ),
-          ],
         ],
       ),
     );
@@ -123,13 +144,12 @@ class HexagramLineCell extends StatelessWidget {
       key: shiYingSlotKey,
       width: _shiYingWidth,
       child: KeyedSubtree(
-        key: shiYingObstacleKey,
+        key: shiYingKey,
         child: Baseline(
           baseline: 21,
           baselineType: TextBaseline.alphabetic,
           child: Text(
             shiYing ?? '',
-            key: shiYingKey,
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 9,
@@ -154,7 +174,7 @@ class HexagramLineCell extends StatelessWidget {
       child: Center(child: yaoAnchor),
     );
     return SizedBox(
-      width: textWidth + 8 + _shiYingWidth + yaoShiGap + _yaoWidth,
+      width: textWidth + textShiGap + _shiYingWidth + yaoShiGap + _yaoWidth,
       height: 44,
       child: Row(
         children: reverse
@@ -162,12 +182,12 @@ class HexagramLineCell extends StatelessWidget {
                 yaoSlot,
                 SizedBox(width: yaoShiGap),
                 shiYingSlot,
-                const SizedBox(width: 8),
+                SizedBox(width: textShiGap),
                 textSlot,
               ]
             : [
                 textSlot,
-                const SizedBox(width: 8),
+                SizedBox(width: textShiGap),
                 shiYingSlot,
                 SizedBox(width: yaoShiGap),
                 yaoSlot,

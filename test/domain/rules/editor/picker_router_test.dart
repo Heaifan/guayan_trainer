@@ -59,7 +59,7 @@ void main() {
       PickerRouter.optionsFor(
         const PickerRequest(slotId: 'state', slotType: RuleSlotType.state),
       ),
-      hasLength(7),
+      hasLength(12),
     );
   });
 

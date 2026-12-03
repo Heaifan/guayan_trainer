@@ -10,6 +10,7 @@ class ModulePlaceholder extends StatelessWidget {
     required this.title,
     required this.description,
     this.features = const [],
+    this.showTitle = true,
   });
 
   /// 模块工作台名称，例如「排卦工作台」。
@@ -20,6 +21,7 @@ class ModulePlaceholder extends StatelessWidget {
 
   /// 未来职责清单（可选）。
   final List<String> features;
+  final bool showTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +34,16 @@ class ModulePlaceholder extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.construction_rounded, size: 40, color: theme.colorScheme.primary),
+              Icon(
+                Icons.construction_rounded,
+                size: 40,
+                color: theme.colorScheme.primary,
+              ),
               const SizedBox(height: 12),
-              Text(title, style: theme.textTheme.titleLarge),
-              const SizedBox(height: 8),
+              if (showTitle) ...[
+                Text(title, style: theme.textTheme.titleLarge),
+                const SizedBox(height: 8),
+              ],
               Text(
                 description,
                 textAlign: TextAlign.center,

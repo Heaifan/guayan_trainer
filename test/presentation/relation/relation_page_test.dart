@@ -19,11 +19,11 @@ void main() {
 
     await tester.enterText(find.byType(TextField), '文书');
     expect(find.text('父母旬空'), findsOneWidget);
-    await tester.tap(find.text('全部'));
+    await tester.tap(find.byKey(const Key('filter_kind_relation')));
     await tester.pump();
-    expect(find.text('关系'), findsNWidgets(2));
-    await tester.tap(find.text('关系').last);
+    expect(find.text('父母旬空'), findsNothing);
+    await tester.tap(find.byKey(const Key('filter_kind_state')));
     await tester.pump();
-    expect(find.text('状态'), findsNWidgets(2));
+    expect(find.text('父母旬空'), findsOneWidget);
   });
 }

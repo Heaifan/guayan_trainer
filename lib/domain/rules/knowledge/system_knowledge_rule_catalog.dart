@@ -1,19 +1,22 @@
 import '../core/rule_definition.dart';
 import '../corpus/common_rule_corpus.dart';
-import '../topics/exam/exam_rule_corpus.dart';
 import 'execution_rule_ref.dart';
 import 'knowledge_rule.dart';
 import 'knowledge_rule_catalog_coverage.dart';
 import 'knowledge_rule_catalog_validator.dart';
 import 'knowledge_rule_category.dart';
+import 'review_rule_catalog_data.dart';
 import 'rule_variant.dart';
 
 class SystemKnowledgeRuleCatalog {
   static final List<RuleDefinition> _commonRules = CommonRuleCorpus.v1();
-  static final List<RuleDefinition> _examRules = ExamRuleCorpus.v1();
+  static final List<RuleDefinition> _reviewRules = [
+    for (final spec in reviewRuleCatalogSpecs) spec.toExecutionRule(),
+  ];
+
   static final List<RuleDefinition> systemExecutionRules = [
     ..._commonRules,
-    ..._examRules,
+    ..._reviewRules,
   ];
 
   static final List<KnowledgeRule> rules = [
@@ -37,7 +40,7 @@ class SystemKnowledgeRuleCatalog {
       'ri_po',
       '日破',
       KnowledgeRuleCategory.voidTombGrowth,
-      '判断某爻是否受日破影响。',
+      '判断某爻是否受日破影响（含静爻暗动/日破）。',
       'knowledge.category.calendar_influence',
       ['日', '日辰', '破', '时令'],
     ),
@@ -45,7 +48,7 @@ class SystemKnowledgeRuleCatalog {
       'in_tomb',
       '入库',
       KnowledgeRuleCategory.voidTombGrowth,
-      '判断某爻是否入库。',
+      '判断某爻是否入月、日或动爻之墓库。',
       'knowledge.category.state',
       ['库', '入库', '空库', '状态'],
     ),
@@ -65,27 +68,7 @@ class SystemKnowledgeRuleCatalog {
       'knowledge.category.calendar_influence',
       ['日', '日辰', '生', '时令'],
     ),
-    _exam('fu_mu', '父母', '判断规则对象是否属于父母关系。', 'role.fu_mu', ['父母', '六亲', '考试']),
-    _exam('guan_gui', '官鬼', '判断规则对象是否属于官鬼关系。', 'role.guan_gui', [
-      '官鬼',
-      '六亲',
-      '考试',
-    ]),
-    _exam('fu_mu_xun_kong', '父母旬空', '判断父母爻是否同时处于旬空。', 'state.fu_mu_xun_kong', [
-      '父母',
-      '六亲',
-      '旬空',
-      '状态',
-      '考试',
-      '组合规则',
-    ]),
-    _exam(
-      'fu_mu_month_generate',
-      '父母月生',
-      '判断父母爻是否得月令相生。',
-      'relation.fu_mu_month_generate',
-      ['父母', '六亲', '月生', '月', '考试', '组合规则'],
-    ),
+    for (final spec in reviewRuleCatalogSpecs) spec.toKnowledgeRule(),
   ];
 
   static KnowledgeRule _common(
@@ -111,33 +94,6 @@ class SystemKnowledgeRuleCatalog {
           origin: 'system',
           version: '1.0.0',
           executionRules: _lineRefs('common.line', suffix),
-        ),
-      ],
-    );
-  }
-
-  static KnowledgeRule _exam(
-    String suffix,
-    String name,
-    String summary,
-    String executionSuffix,
-    List<String> tags,
-  ) {
-    return KnowledgeRule(
-      id: 'knowledge.$suffix',
-      name: name,
-      categoryId: KnowledgeRuleCategory.other,
-      summary: summary,
-      primaryCategoryId: 'knowledge.category.six_relatives',
-      tags: tags,
-      variants: [
-        RuleVariant(
-          id: 'variant.$suffix.exam',
-          knowledgeRuleId: 'knowledge.$suffix',
-          name: '考试取象',
-          origin: 'system',
-          version: '1.0.0',
-          executionRules: _lineRefs('exam.line', executionSuffix),
         ),
       ],
     );

@@ -18,6 +18,8 @@ enum RelationType {
   dongBian('dong_bian', RelationDirectionKind.directed, '动变'),
   huiTouSheng('hui_tou_sheng', RelationDirectionKind.directed, '回头生'),
   huiTouKe('hui_tou_ke', RelationDirectionKind.directed, '回头克'),
+  huiTouChong('hui_tou_chong', RelationDirectionKind.directed, '回头冲'),
+  huiTouHe('hui_tou_he', RelationDirectionKind.directed, '回头合'),
   sheng('sheng', RelationDirectionKind.directed, '生'),
   ke('ke', RelationDirectionKind.directed, '克'),
   monthGenerate('month_generate', RelationDirectionKind.directed, '月生'),
@@ -71,6 +73,8 @@ abstract final class SystemRuleIds {
   static const dongBian = 'sys.dong_bian';
   static const huiTouSheng = 'sys.hui_tou_sheng';
   static const huiTouKe = 'sys.hui_tou_ke';
+  static const huiTouChong = 'sys.hui_tou_chong';
+  static const huiTouHe = 'sys.hui_tou_he';
   static const sheng = 'sys.sheng';
   static const ke = 'sys.ke';
   static const liuChong = 'sys.liu_chong';

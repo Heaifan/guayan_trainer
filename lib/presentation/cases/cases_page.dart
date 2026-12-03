@@ -4,6 +4,8 @@ import '../../domain/cases/case_record.dart';
 import '../../services/cases/case_query.dart';
 import '../../services/cases/case_repository.dart';
 import '../../services/cases/json_case_repository.dart';
+import '../casting/casting_tokens.dart';
+import 'widgets/case_archive_card.dart';
 
 /// 卦例档案库：查询、定位和管理历史真实排盘。
 class CasesPage extends StatefulWidget {
@@ -214,7 +216,7 @@ class _CasesPageState extends State<CasesPage> {
             ],
           )
         : null,
-    backgroundColor: const Color(0xFFF5F8F6),
+    backgroundColor: CastingTokens.page,
     body: Column(
       children: [
         Padding(
@@ -223,30 +225,30 @@ class _CasesPageState extends State<CasesPage> {
             controller: _search,
             onChanged: _searchChanged,
             decoration: const InputDecoration(
-              hintText: '搜索事项 / 卦名',
-              prefixIcon: Icon(Icons.search),
+              hintText: '搜索问事内容、卦名、时间…',
+              prefixIcon: Icon(Icons.search, size: 18),
               border: OutlineInputBorder(),
+              isDense: true,
             ),
           ),
         ),
         _filters(),
-        if (_selected.isNotEmpty && !_deletedOnly)
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: _deleteSelected,
-              icon: const Icon(Icons.delete_outline),
-              label: Text('移入回收站（${_selected.length}）'),
-            ),
-          ),
+        _toolbar(),
+        if (_batchMode && !_deletedOnly && _items.isNotEmpty) _batchBar(),
         Expanded(
           child: _loading
               ? const Center(child: CircularProgressIndicator())
               : _items.isEmpty
-              ? const Center(child: Text('暂无卦例'))
-              : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(14, 2, 14, 24),
+              ? Center(
+                  child: Text(
+                    _deletedOnly ? '回收站为空' : '暂无卦例',
+                    style: const TextStyle(color: CastingTokens.textSecondary),
+                  ),
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(14, 4, 14, 20),
                   itemCount: _items.length + (_hasMore ? 1 : 0),
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
                     if (index == _items.length) {
                       return Center(
@@ -257,13 +259,14 @@ class _CasesPageState extends State<CasesPage> {
                       );
                     }
                     final record = _items[index];
-                    return _CaseTile(
+                    return CaseArchiveCard(
                       record: record,
                       deleted: _deletedOnly,
                       batchMode: _batchMode,
                       selected: _selected.contains(record.id),
                       onTap: () => widget.onOpenCase?.call(record),
                       onLongPress: () => _showActions(record),
+                      onMore: () => _showActions(record),
                       onSelect: (v) => setState(
                         () => v
                             ? _selected.add(record.id)
@@ -291,96 +294,213 @@ class _CasesPageState extends State<CasesPage> {
 
   Widget _filters() => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+    padding: const EdgeInsets.fromLTRB(14, 2, 14, 6),
     child: Row(
       children: [
         for (final value in ['全部', '今天', '近 7 天', '近 30 天'])
           Padding(
             padding: const EdgeInsets.only(right: 6),
-            child: ChoiceChip(
-              label: Text(value),
+            child: _FilterPill(
+              label: value,
               selected: _range == value,
-              onSelected: (_) {
+              onTap: () {
                 setState(() => _range = value);
                 _reload();
               },
             ),
           ),
-        FilterChip(
-          label: const Text('收藏'),
+        _FilterPill(
+          label: '★ 收藏',
           selected: _favoritesOnly,
-          onSelected: (v) {
-            setState(() => _favoritesOnly = v);
+          isGold: true,
+          onTap: () {
+            setState(() => _favoritesOnly = !_favoritesOnly);
             _reload();
           },
         ),
-        const SizedBox(width: 8),
-        DropdownButton<CaseSort>(
-          value: _sort,
-          onChanged: (v) {
-            if (v == null) return;
-            setState(() => _sort = v);
+      ],
+    ),
+  );
+
+  bool get _allSelected =>
+      _items.isNotEmpty && _items.every((item) => _selected.contains(item.id));
+
+  void _toggleSelectAll() => setState(() {
+    if (_allSelected) {
+      _selected.clear();
+    } else {
+      _selected.addAll(_items.map((item) => item.id));
+    }
+  });
+
+  Widget _batchBar() => Padding(
+    padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+    child: Row(
+      children: [
+        TextButton.icon(
+          onPressed: _toggleSelectAll,
+          icon: Icon(
+            _allSelected ? Icons.deselect : Icons.select_all,
+            size: 17,
+          ),
+          label: Text(_allSelected ? '取消全选' : '全选（${_items.length}）'),
+        ),
+        const Spacer(),
+        if (_selected.isNotEmpty)
+          TextButton.icon(
+            onPressed: _deleteSelected,
+            icon: const Icon(Icons.delete_outline, size: 17),
+            label: Text('移入回收站（${_selected.length}）'),
+          ),
+      ],
+    ),
+  );
+
+  Widget _toolbar() => Padding(
+    padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            _deletedOnly ? '回收站（${_items.length}）' : '共 ${_items.length} 条卦例',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: CastingTokens.textSecondary,
+            ),
+          ),
+        ),
+        _ToolPill(
+          label: _sort == CaseSort.descending ? '最新 ↓' : '最早 ↑',
+          onTap: () {
+            setState(
+              () => _sort = _sort == CaseSort.descending
+                  ? CaseSort.ascending
+                  : CaseSort.descending,
+            );
             _reload();
           },
-          items: const [
-            DropdownMenuItem(value: CaseSort.descending, child: Text('最新 ↓')),
-            DropdownMenuItem(value: CaseSort.ascending, child: Text('最早 ↑')),
-          ],
+        ),
+        if (!_deletedOnly) ...[
+          const SizedBox(width: 6),
+          _ToolPill(
+            label: _batchMode ? '完成' : '批量',
+            active: _batchMode,
+            onTap: () => setState(() {
+              _batchMode = !_batchMode;
+              _selected.clear();
+            }),
+          ),
+        ],
+        const SizedBox(width: 6),
+        _ToolPill(
+          label: _deletedOnly ? '返回卦例' : '回收站',
+          active: _deletedOnly,
+          onTap: () {
+            setState(() {
+              _deletedOnly = !_deletedOnly;
+              _batchMode = false;
+              _selected.clear();
+            });
+            _reload();
+          },
         ),
       ],
     ),
   );
 }
 
-class _CaseTile extends StatelessWidget {
-  const _CaseTile({
-    required this.record,
-    required this.deleted,
-    required this.batchMode,
+class _FilterPill extends StatelessWidget {
+  const _FilterPill({
+    required this.label,
     required this.selected,
     required this.onTap,
-    required this.onLongPress,
-    required this.onSelect,
-    required this.onFavorite,
-    required this.onRestore,
-    required this.onDelete,
+    this.isGold = false,
   });
-  final CaseRecord record;
-  final bool deleted, batchMode, selected;
-  final VoidCallback onTap, onLongPress, onFavorite, onRestore, onDelete;
-  final ValueChanged<bool> onSelect;
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool isGold;
+
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-    leading: deleted
-        ? null
-        : batchMode
-        ? Checkbox(value: selected, onChanged: (v) => onSelect(v ?? false))
-        : IconButton(
-            tooltip: record.isFavorite ? '取消收藏' : '收藏',
-            icon: Icon(record.isFavorite ? Icons.star : Icons.star_border),
-            onPressed: onFavorite,
+  Widget build(BuildContext context) {
+    final activeBg = isGold ? const Color(0xFFFDF8EE) : CastingTokens.accent;
+    final activeBorder = isGold
+        ? const Color(0xFFD9C196)
+        : CastingTokens.accent;
+    final activeText = isGold
+        ? CastingTokens.guaNameGold
+        : CastingTokens.surface;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        height: 28,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: selected ? activeBg : CastingTokens.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: selected ? activeBorder : CastingTokens.border,
           ),
-    title: Text(
-      record.subjectDisplay,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-    ),
-    subtitle: Text(
-      '${record.snapshot.category.isEmpty ? '' : '${record.snapshot.category}\n'}${_time(record.snapshot.castingTime)}\n${record.snapshot.originalHexagramName}${record.snapshot.changedHexagramName == null ? '' : ' → ${record.snapshot.changedHexagramName}'}',
-    ),
-    isThreeLine: true,
-    trailing: deleted
-        ? IconButton(
-            tooltip: '恢复',
-            icon: const Icon(Icons.restore),
-            onPressed: onRestore,
-          )
-        : null,
-    onTap: deleted ? null : onTap,
-    onLongPress: deleted ? onDelete : onLongPress,
-  );
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            color: selected
+                ? activeText
+                : (isGold
+                      ? CastingTokens.guaNameGold
+                      : CastingTokens.textBody),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-String _time(DateTime value) =>
-    '${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')} ${value.hour.toString().padLeft(2, '0')}:${value.minute.toString().padLeft(2, '0')}';
+class _ToolPill extends StatelessWidget {
+  const _ToolPill({
+    required this.label,
+    required this.onTap,
+    this.active = false,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        height: 24,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? CastingTokens.accentSurface : CastingTokens.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: active ? CastingTokens.accentBorder : CastingTokens.border,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 10.5,
+            fontWeight: FontWeight.w600,
+            color: active
+                ? CastingTokens.accent
+                : CastingTokens.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}

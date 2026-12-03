@@ -59,7 +59,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('共 10 个知识规则'), findsOneWidget);
+    expect(find.text('共 17 个知识规则'), findsOneWidget);
     expect(find.text('旬空'), findsOneWidget);
     expect(find.text('common.line.1.xun_kong'), findsNothing);
   });
@@ -77,6 +77,6 @@ void main() {
     expect(find.text('自定义规则'), findsOneWidget);
     expect(find.text('还没有自定义规则'), findsOneWidget);
     expect(find.text('common.line.1.xun_kong'), findsNothing);
-    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(find.text('导入 JSON'), findsOneWidget);
   });
 }

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+
+import '../../domain/hexagram_case.dart';
 import '../../domain/rules/core/rule_definition.dart';
 import '../../domain/rules/core/rule_origin.dart';
 import '../../domain/rules/editor/custom_rule_service.dart';
-import 'rule_editor_page.dart';
 import '../../domain/rules/editor/rule_editor_draft.dart';
-import 'rule_list_item.dart';
-import '../../domain/hexagram_case.dart';
 import '../../services/cases/case_repository.dart';
+import '../casting/casting_tokens.dart';
+import 'rule_editor_page.dart';
+import 'rule_list_item.dart';
+import 'widgets/rule_app_bar.dart';
+import 'widgets/rule_ui_components.dart';
 
 class RuleCenterPage extends StatefulWidget {
   final CustomRuleService service;
@@ -63,15 +67,16 @@ class _State extends State<RuleCenterPage> {
     final conf = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Delete?'),
+        title: Text('删除“${r.title}”？'),
+        content: const Text('删除后无法恢复，确定要删除这条自定义规则吗？'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: const Text('取消'),
           ),
-          TextButton(
+          FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('OK'),
+            child: const Text('删除'),
           ),
         ],
       ),
@@ -85,10 +90,66 @@ class _State extends State<RuleCenterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('自定义规则')),
+      backgroundColor: CastingTokens.page,
+      appBar: RuleAppBar(
+        title: '自定义规则',
+        subtitle: '个人规则 · 表达式预览',
+        actions: [
+          IconButton(
+            onPressed: () => _edit(null, false),
+            tooltip: '新建规则',
+            icon: const Icon(
+              Icons.add_rounded,
+              size: 22,
+              color: CastingTokens.accent,
+            ),
+          ),
+        ],
+      ),
       body: _merged.isEmpty
-          ? const Center(child: Text('还没有自定义规则'))
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFDF8EE),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: const Color(0xFFE6D5B5)),
+                      ),
+                      child: const Icon(
+                        Icons.edit_note_rounded,
+                        size: 28,
+                        color: CastingTokens.guaNameGold,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      '还没有自定义规则',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: CastingTokens.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      '点击下方按钮创建个人断卦规则',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: CastingTokens.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
           : ListView.builder(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
               itemCount: _merged.length,
               itemBuilder: (c, i) => RuleListItem(
                 r: _merged[i],
@@ -98,9 +159,9 @@ class _State extends State<RuleCenterPage> {
                 onDelete: () => _delete(_merged[i]),
               ),
             ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _edit(null, false),
-        child: const Icon(Icons.add),
+      bottomNavigationBar: RuleBottomActionBar(
+        primaryLabel: '+ 新建自定义规则',
+        onPrimary: () => _edit(null, false),
       ),
     );
   }

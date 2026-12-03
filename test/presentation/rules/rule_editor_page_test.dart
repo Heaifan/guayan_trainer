@@ -4,6 +4,7 @@ import 'package:guayan_trainer/domain/rules/editor/custom_rule_service.dart';
 import 'package:guayan_trainer/domain/rules/editor/custom_rule_store.dart';
 import 'package:guayan_trainer/domain/rules/editor/user_governance_state.dart';
 import 'package:guayan_trainer/presentation/rules/rule_editor_page.dart';
+import 'package:guayan_trainer/app/guayan_theme.dart';
 import 'package:guayan_trainer/domain/cases/case_record.dart';
 import 'package:guayan_trainer/domain/cases/casting_snapshot.dart';
 import 'package:guayan_trainer/domain/cases/rule_run.dart';
@@ -21,9 +22,11 @@ class _MemoryCaseRepository implements CaseRepository {
   @override
   Future<void> create(CaseRecord record) async => writes++;
   @override
-  Future<CaseRecord?> read(String id) async => records.where((r) => r.id == id).firstOrNull;
+  Future<CaseRecord?> read(String id) async =>
+      records.where((r) => r.id == id).firstOrNull;
   @override
-  Future<CasePage> list(CaseQuery query) async => CasePage(items: records, hasMore: false);
+  Future<CasePage> list(CaseQuery query) async =>
+      CasePage(items: records, hasMore: false);
   @override
   Future<void> update(CaseRecord record) async => writes++;
   @override
@@ -75,6 +78,23 @@ CaseRecord _record() {
 }
 
 void main() {
+  testWidgets('editor inherits the shared page and app bar theme', (
+    tester,
+  ) async {
+    final service = CustomRuleService(CustomRuleStore(), UserGovernanceState());
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: GuayanTheme.light,
+        home: RuleEditorPage(service: service),
+      ),
+    );
+
+    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+    final appBar = tester.widget<AppBar>(find.byType(AppBar).first);
+    expect(scaffold.backgroundColor, isNull);
+    expect(appBar.backgroundColor, isNull);
+  });
+
   testWidgets('new rule editor opens the AST token editor', (tester) async {
     final service = CustomRuleService(CustomRuleStore(), UserGovernanceState());
     await tester.pumpWidget(
@@ -83,15 +103,14 @@ void main() {
 
     expect(find.text('规则编辑器'), findsOneWidget);
     expect(find.text('可视化规则'), findsOneWidget);
-    expect(find.text('五爻'), findsOneWidget);
-    expect(find.text('六神'), findsOneWidget);
-    expect(find.text('白虎'), findsOneWidget);
     expect(find.text('若'), findsOneWidget);
     expect(find.text('则'), findsOneWidget);
+    expect(find.text('点击添加条件'), findsOneWidget);
+    expect(find.text('点击添加结果'), findsOneWidget);
     expect(find.text('添加条件'), findsOneWidget);
-    expect(find.text('删除条件'), findsOneWidget);
+    expect(find.text('嵌套若组'), findsOneWidget);
+    expect(find.text('并列若则'), findsOneWidget);
     expect(find.text('添加结果'), findsOneWidget);
-    expect(find.text('删除结果'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
     expect(find.byIcon(Icons.data_object), findsOneWidget);
     expect(find.text('保存'), findsOneWidget);
@@ -110,6 +129,14 @@ void main() {
       ),
     );
 
+    await tester.tap(find.text('点击添加条件'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('旬空'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('点击添加结果'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('标签'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('测试规则'));
     await tester.pumpAndSettle();
 
@@ -122,10 +149,20 @@ void main() {
   ) async {
     final repository = _MemoryCaseRepository([_record()]);
     final service = CustomRuleService(CustomRuleStore(), UserGovernanceState());
-    await tester.pumpWidget(MaterialApp(
-      home: RuleEditorPage(service: service, caseRepository: repository),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RuleEditorPage(service: service, caseRepository: repository),
+      ),
+    );
 
+    await tester.tap(find.text('点击添加条件'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('旬空'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('点击添加结果'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('标签'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('测试规则'));
     await tester.pumpAndSettle();
     expect(find.text('选择测试卦例'), findsOneWidget);
@@ -148,7 +185,7 @@ void main() {
       MaterialApp(home: RuleEditorPage(service: service)),
     );
 
-    await tester.tap(find.text('取象').last);
+    await tester.tap(find.text('点击添加结果'));
     await tester.pumpAndSettle();
     expect(find.text('选择结果类型'), findsOneWidget);
     expect(find.text('记录结果'), findsOneWidget);

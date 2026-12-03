@@ -65,6 +65,8 @@ class CustomRuleService {
       expr.nodes.forEach(_validateExpr);
     } else if (expr is NotExpr) {
       _validateExpr(expr.node);
+    } else if (expr is QuantifiedExpr) {
+      _validateExpr(expr.node);
     }
   }
 

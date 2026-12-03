@@ -30,7 +30,9 @@ import '../../domain/calendar/lunar_calendar.dart';
 import '../../domain/di_zhi.dart';
 import '../../domain/tian_gan.dart';
 import '../../domain/rules/vocabulary/nayin_catalog.dart';
+import 'cross_hexagram_relations.dart';
 import 'review_page_state.dart';
+import 'tomb_relations.dart';
 
 /// 单爻传统排盘附加档案（六神/伏神/六亲/世应/空亡等）。
 class ReviewLineTraditional {
@@ -162,9 +164,73 @@ class ReviewCaseAdapter {
     // 无传统快照时，显示与关系消费同一 canonical 排盘事实；
     // 传统 Profile 是冻结显示快照，关系继续读取其配套持久化事实。
     final resolution = resolveRelationResult(profile == null ? canonicalCase : hexagramCase);
+    final dayZhi = hexagramCase.calendar?.dayBranch != null
+        ? DiZhi.tryFromLabel(hexagramCase.calendar!.dayBranch)
+        : day?.zhi;
+    final darkMoving = profile != null || dayZhi == null
+        ? const <int>{}
+        : {
+            for (final line in lines)
+              if (!line.movementType.isMoving &&
+                  !line.isVoid &&
+                  line.branch != null &&
+                  DiZhi.tryFromLabel(line.branch!)?.chong == dayZhi)
+                line.position,
+          };
     final relations = [
-      for (final entry in resolution.effective) entry.relation,
+      for (final entry in resolution.entries)
+        if (entry.effective ||
+            (entry.reason == RelationResolutionReason.staticSource &&
+                entry.relation.source is YaoEndpoint &&
+                (entry.relation.source as YaoEndpoint).scope ==
+                    LineScope.original &&
+                darkMoving.contains(
+                  (entry.relation.source as YaoEndpoint).position,
+                )))
+          entry.relation,
     ];
+    if (profile == null) {
+      final seen = {for (final r in relations) r.key.canonical};
+      for (final extra in crossHexagramRelations(canonicalCase, chart)) {
+        if (seen.add(extra.key.canonical)) {
+          relations.add(extra);
+        }
+      }
+      relations.removeWhere(
+        (r) => isMingyiExcludedShengKe(r, (ep) {
+          if (ep is! YaoEndpoint) return null;
+          final line = chart.lineAt(ep.position);
+          return ep.scope == LineScope.changed
+              ? line.changedBranch
+              : line.branch;
+        }),
+      );
+      final kongText = _kongWang(hexagramCase);
+      bool isVoidForHe(RelationEndpoint ep) {
+        if (ep is! YaoEndpoint) return false;
+        final line = lines[ep.position - 1];
+        final origVoid =
+            line.isVoid ||
+            (kongText != null &&
+                line.branch != null &&
+                kongText.contains(line.branch!));
+        if (ep.scope == LineScope.original) return origVoid;
+        final chgBranch = line.changed?.earthlyBranch;
+        final chgSelfVoid =
+            (line.changed?.isVoid ?? false) ||
+            (kongText != null &&
+                chgBranch != null &&
+                kongText.contains(chgBranch));
+        // 空爻化出的变爻同样不能合
+        return chgSelfVoid || (line.movementType.isMoving && origVoid);
+      }
+
+      relations.removeWhere(
+        (r) =>
+            (r.type == RelationType.liuHe || r.type == RelationType.huiTouHe) &&
+            (isVoidForHe(r.source) || isVoidForHe(r.target)),
+      );
+    }
     final focusLine = profile?.focusedLine ?? _firstMoving(hexagramCase);
     final focused = focusLine == null
         ? <RelationInstance>[]

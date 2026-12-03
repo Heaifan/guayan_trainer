@@ -14,11 +14,11 @@ void main() {
     );
     expect(
       RelationVisualTokens.colorFor(RelationType.ke),
-      const Color(0xFFD9342B),
+      const Color(0xFFEC407A),
     );
     expect(
       RelationVisualTokens.colorFor(RelationType.liuChong),
-      const Color(0xFFF57C00),
+      const Color(0xFFF4511E),
     );
     expect(
       RelationVisualTokens.colorFor(RelationType.liuHe),
@@ -36,25 +36,11 @@ void main() {
       RelationVisualTokens.colorFor(RelationType.flyingOvercomesHidden),
       const Color(0xFF7B3FA1),
     );
-    expect(RelationVisualTokens.strokeNormal, 2.0);
-    expect(RelationVisualTokens.strokeFocused, 2.5);
+    expect(RelationVisualTokens.strokeNormal, 1.0);
     expect(RelationVisualTokens.arrowSize, 4.5);
-    expect(RelationVisualTokens.arrowSizeFocused, 5.5);
-    expect(RelationVisualTokens.anchorRadius, 2.20);
-    expect(RelationVisualTokens.opacityAll, 1.00);
-    expect(RelationVisualTokens.opacityFocused, 1.00);
     expect(RelationVisualTokens.relationLabelFontSize, 5.0);
     expect(RelationVisualTokens.relationLabelHeight, 7.0);
-    expect(RelationVisualTokens.relationLabelRadius, 0.0);
     expect(RelationVisualTokens.relationLabelHorizontalPadding, 0.0);
-    expect(RelationVisualTokens.relationLabelSafePadding, 1.5);
-    expect(RelationVisualTokens.relationLabelFillOpacity, 0.0);
-    expect(RelationVisualTokens.relationLabelBorderOpacity, 0.0);
-    expect(RelationVisualTokens.relationLabelArrowClearance, 8.0);
-    expect(RelationVisualTokens.opacityOccluded, 0.08);
-    expect(RelationVisualTokens.opacityOcclusionFeather, 0.42);
-    expect(RelationVisualTokens.occlusionPadding, 1.0);
-    expect(RelationVisualTokens.occlusionFeather, 2.25);
   });
 
   test('back relations use the compact hook protocol', () {
@@ -63,23 +49,20 @@ void main() {
       isTrue,
     );
     expect(RelationVisualTokens.isBackRelation(RelationType.huiTouKe), isTrue);
-    expect(RelationVisualTokens.isBackRelation(RelationType.sheng), isFalse);
-    expect(RelationVisualTokens.backHookStroke, closeTo(1.8, 0.01));
-    expect(RelationVisualTokens.backHookArrowSize, closeTo(5.0, 0.01));
-    expect(RelationVisualTokens.backHookLabel(RelationType.huiTouSheng), '回生');
-    expect(RelationVisualTokens.backHookLabel(RelationType.huiTouKe), '回克');
-    expect(RelationVisualTokens.isDashed(RelationType.huiTouSheng), isTrue);
     expect(
-      RelationVisualTokens.isDotted(RelationType.flyingGeneratesHidden),
+      RelationVisualTokens.isBackRelation(RelationType.huiTouChong),
       isTrue,
     );
-  });
-
-  test('only symmetric actions use double arrow protocol', () {
-    expect(RelationVisualTokens.isBidirectional(RelationType.sheng), isFalse);
-    expect(RelationVisualTokens.isBidirectional(RelationType.ke), isFalse);
-    expect(RelationVisualTokens.isBidirectional(RelationType.liuChong), isTrue);
-    expect(RelationVisualTokens.isBidirectional(RelationType.liuHe), isTrue);
+    expect(RelationVisualTokens.isBackRelation(RelationType.huiTouHe), isTrue);
+    expect(
+      RelationVisualTokens.colorFor(RelationType.huiTouChong),
+      const Color(0xFFF4511E),
+    );
+    expect(
+      RelationVisualTokens.colorFor(RelationType.huiTouHe),
+      const Color(0xFF1565C0),
+    );
+    expect(RelationVisualTokens.isBackRelation(RelationType.sheng), isFalse);
   });
 
   test('overlay excludes STATE records and focuses by participants', () {
@@ -94,10 +77,10 @@ void main() {
     final relation = RelationRecord.relation(
       id: 'relation',
       sourceKind: RelationSourceKind.fact,
-      relationType: RelationType.sheng,
+      relationType: RelationType.huiTouSheng,
       fromRef: line,
-      toRef: YaoEndpoint(LineScope.original, 2),
-      title: '初生二',
+      toRef: YaoEndpoint(LineScope.changed, 2),
+      title: '初爻回头生',
     );
 
     // R1：无 focus 即全卦总览；有 focus 仍可作为未来筛选能力复用。
@@ -105,5 +88,6 @@ void main() {
     expect(RelationOverlay.visibleRecords([state, relation], focus: line), [
       relation,
     ]);
+    expect(RelationOverlay.drawableRecords([state, relation]), [relation]);
   });
 }

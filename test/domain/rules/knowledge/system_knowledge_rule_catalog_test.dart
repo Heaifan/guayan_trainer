@@ -34,9 +34,10 @@ void main() {
     () {
       final report = SystemKnowledgeRuleCatalog.validateCoverage();
 
-      expect(report.systemExecutionRuleCount, 60);
-      expect(report.mappedExecutionRuleCount, 60);
+      expect(report.systemExecutionRuleCount, 47);
+      expect(report.mappedExecutionRuleCount, 47);
       expect(report.orphanExecutionRuleIds, isEmpty);
+      expect(report.validationIssues, isEmpty);
     },
   );
 }

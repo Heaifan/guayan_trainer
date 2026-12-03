@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../domain/wu_xing.dart';
+import '../fuyin_fanyin_relations.dart';
+import '../hua_jue_relations.dart';
+import '../jin_tui_shen.dart';
+import '../line_corner_badges.dart';
 import '../review_page_state.dart';
+import '../sanhe_relations.dart';
 import 'review_hexagram_line_row.dart';
 import 'board_column_layout.dart';
 
@@ -15,19 +21,47 @@ class ReviewHexagramResultTable extends StatelessWidget {
     required this.state,
     this.selectedPosition,
     this.onLineTap,
-    this.anchorKeys = const {},
     this.returnAnchorKeys = const {},
     this.rowKeys = const {},
-    this.obstacleKeys = const {},
+    this.cornerBadgesByPosition = const {},
+    this.showHiddenBadges = false,
+    this.isBadgeSelected,
+    this.onBadgeTap,
+    this.jinTuiLinksByPosition = const {},
+    this.selectedJinTuiPosition,
+    this.onJinTuiTap,
+    this.huaJueLinksByPosition = const {},
+    this.selectedHuaJuePosition,
+    this.onHuaJueTap,
+    this.sanHeLinks = const [],
+    this.selectedSanHeElement,
+    this.onSanHeTap,
+    this.fuFanYinLinks = const [],
+    this.selectedFuFanYin,
+    this.onFuFanYinTap,
   });
 
   final ReviewPageState state;
   final int? selectedPosition;
   final ValueChanged<int>? onLineTap;
-  final Map<String, GlobalKey> anchorKeys;
   final Map<String, GlobalKey> returnAnchorKeys;
   final Map<int, GlobalKey> rowKeys;
-  final Map<String, GlobalKey> obstacleKeys;
+  final Map<int, LineRowCornerBadges> cornerBadgesByPosition;
+  final bool showHiddenBadges;
+  final bool Function(LineCornerBadge badge)? isBadgeSelected;
+  final ValueChanged<LineCornerBadge>? onBadgeTap;
+  final Map<int, JinTuiLink> jinTuiLinksByPosition;
+  final int? selectedJinTuiPosition;
+  final ValueChanged<JinTuiLink>? onJinTuiTap;
+  final Map<int, HuaJueLink> huaJueLinksByPosition;
+  final int? selectedHuaJuePosition;
+  final ValueChanged<HuaJueLink>? onHuaJueTap;
+  final List<SanHeLink> sanHeLinks;
+  final WuXing? selectedSanHeElement;
+  final ValueChanged<SanHeLink>? onSanHeTap;
+  final List<FuFanYinLink> fuFanYinLinks;
+  final FuFanYinLink? selectedFuFanYin;
+  final ValueChanged<FuFanYinLink>? onFuFanYinTap;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +77,15 @@ class ReviewHexagramResultTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _HeaderZone(state: state),
+          if (sanHeLinks.isNotEmpty || fuFanYinLinks.isNotEmpty)
+            _SanHeStrip(
+              sanHeLinks: sanHeLinks,
+              selectedSanHeElement: selectedSanHeElement,
+              onSanHeTap: onSanHeTap,
+              fuFanYinLinks: fuFanYinLinks,
+              selectedFuFanYin: selectedFuFanYin,
+              onFuFanYinTap: onFuFanYinTap,
+            ),
           const _ColumnHeaderZone(),
           for (var i = 0; i < state.displayLines.length; i++) ...[
             ReviewHexagramLineRow(
@@ -51,16 +94,25 @@ class ReviewHexagramResultTable extends StatelessWidget {
               onTap: onLineTap == null
                   ? null
                   : () => onLineTap!(state.displayLines[i].position),
-              mainAnchorKey:
-                  anchorKeys['yao:original:${state.displayLines[i].position}'],
-              changedAnchorKey:
-                  anchorKeys['yao:changed:${state.displayLines[i].position}'],
               mainYaoAnchorKey:
                   returnAnchorKeys['yao:original:${state.displayLines[i].position}'],
               changedYaoAnchorKey:
                   returnAnchorKeys['yao:changed:${state.displayLines[i].position}'],
               rowKey: rowKeys[state.displayLines[i].position],
-              obstacleKeys: obstacleKeys,
+              cornerBadges:
+                  cornerBadgesByPosition[state.displayLines[i].position] ??
+                  const LineRowCornerBadges(),
+              showHiddenBadges: showHiddenBadges,
+              isBadgeSelected: isBadgeSelected,
+              onBadgeTap: onBadgeTap,
+              jinTuiLink: jinTuiLinksByPosition[state.displayLines[i].position],
+              jinTuiSelected:
+                  selectedJinTuiPosition == state.displayLines[i].position,
+              onJinTuiTap: onJinTuiTap,
+              huaJueLink: huaJueLinksByPosition[state.displayLines[i].position],
+              huaJueSelected:
+                  selectedHuaJuePosition == state.displayLines[i].position,
+              onHuaJueTap: onHuaJueTap,
             ),
             if (i < state.displayLines.length - 1)
               Container(
@@ -97,10 +149,12 @@ class _HeaderZone extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: _HexTitle(
-              label: '【变卦】',
-              name: state.changedHexagramLabel ?? '—',
-            ),
+            child: state.lines.any((l) => l.movementType.isMoving)
+                ? _HexTitle(
+                    label: '【变卦】',
+                    name: state.changedHexagramLabel ?? '—',
+                  )
+                : const SizedBox.shrink(),
           ),
         ],
       ),
@@ -141,6 +195,161 @@ class _HexTitle extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SanHeStrip extends StatelessWidget {
+  const _SanHeStrip({
+    required this.sanHeLinks,
+    this.selectedSanHeElement,
+    this.onSanHeTap,
+    this.fuFanYinLinks = const [],
+    this.selectedFuFanYin,
+    this.onFuFanYinTap,
+  });
+
+  final List<SanHeLink> sanHeLinks;
+  final WuXing? selectedSanHeElement;
+  final ValueChanged<SanHeLink>? onSanHeTap;
+  final List<FuFanYinLink> fuFanYinLinks;
+  final FuFanYinLink? selectedFuFanYin;
+  final ValueChanged<FuFanYinLink>? onFuFanYinTap;
+
+  static ({Color softBg, Color border, Color text, Color solidBg}) _palette(
+    WuXing element,
+  ) => switch (element) {
+    WuXing.mu => (
+      softBg: const Color(0xFFECFDF5),
+      border: const Color(0xFF16A34A),
+      text: const Color(0xFF15803D),
+      solidBg: const Color(0xFF16A34A),
+    ),
+    WuXing.shui => (
+      softBg: const Color(0xFFE0F2FE),
+      border: const Color(0xFF0284C7),
+      text: const Color(0xFF0369A1),
+      solidBg: const Color(0xFF0284C7),
+    ),
+    WuXing.huo => (
+      softBg: const Color(0xFFFEF2F2),
+      border: const Color(0xFFDC2626),
+      text: const Color(0xFFDC2626),
+      solidBg: const Color(0xFFDC2626),
+    ),
+    WuXing.jin => (
+      softBg: const Color(0xFFFFFBEB),
+      border: const Color(0xFFD97706),
+      text: const Color(0xFFB45309),
+      solidBg: const Color(0xFFD97706),
+    ),
+    WuXing.tu => (
+      softBg: const Color(0xFFFFFBEB),
+      border: const Color(0xFFB45309),
+      text: const Color(0xFF92400E),
+      solidBg: const Color(0xFFB45309),
+    ),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(10, 4, 10, 1),
+      alignment: Alignment.centerLeft,
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 4,
+        children: [
+          for (final link in sanHeLinks)
+            Builder(
+              builder: (_) {
+                final p = _palette(link.element);
+                final selected = selectedSanHeElement == link.element;
+                return GestureDetector(
+                  key: Key('sanhe_pill_${link.element.name}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onSanHeTap == null ? null : () => onSanHeTap!(link),
+                  child: Container(
+                    height: 17,
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
+                    decoration: BoxDecoration(
+                      color: selected ? p.solidBg : p.softBg,
+                      borderRadius: BorderRadius.circular(8.5),
+                      border: Border.all(
+                        color: p.border,
+                        width: selected ? 1.2 : 0.85,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          link.detailLabel,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                            color: selected ? Colors.white : p.text,
+                            height: 1.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          for (final yin in fuFanYinLinks)
+            Builder(
+              builder: (_) {
+                final selected =
+                    selectedFuFanYin?.kind == yin.kind &&
+                    selectedFuFanYin?.scope == yin.scope;
+                final color = yin.isFuYin
+                    ? const Color(0xFF0F766E)
+                    : const Color(0xFF9333EA);
+                final softBg = yin.isFuYin
+                    ? const Color(0xFFF0FDFA)
+                    : const Color(0xFFFAF5FF);
+                return GestureDetector(
+                  key: Key('fufanyin_pill_${yin.kind.name}_${yin.scope.name}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onFuFanYinTap == null
+                      ? null
+                      : () => onFuFanYinTap!(yin),
+                  child: Container(
+                    height: 17,
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
+                    decoration: BoxDecoration(
+                      color: selected ? color : softBg,
+                      borderRadius: BorderRadius.circular(8.5),
+                      border: Border.all(
+                        color: color,
+                        width: selected ? 1.2 : 0.85,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          yin.label,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                            color: selected ? Colors.white : color,
+                            height: 1.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+        ],
+      ),
     );
   }
 }

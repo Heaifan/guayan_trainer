@@ -39,6 +39,10 @@ class ConditionFormatter {
         buffer.writeln('');
         format(expr.node, indentLevel + 1, buffer);
       }
+    } else if (expr is QuantifiedExpr) {
+      final header = _formatQuantifier(expr);
+      buffer.writeln('$indent$prefix$header');
+      format(expr.node, indentLevel + 1, buffer);
     } else if (expr is PredicateExpr) {
       buffer.writeln('$indent$prefix${_formatPredicate(expr)}');
     } else {
@@ -47,25 +51,40 @@ class ConditionFormatter {
     }
   }
 
+  String _formatQuantifier(QuantifiedExpr expr) {
+    final target = switch (expr.selector.selectorId) {
+      'dynamic.line.moving' => '动爻',
+      _ => '爻',
+    };
+    return switch (expr.kind) {
+      QuantifierKind.any => '任一$target',
+      QuantifierKind.all => '全部$target',
+      QuantifierKind.none => '不存在$target',
+      QuantifierKind.atLeast => '至少${expr.count}个$target',
+      QuantifierKind.exactly => '恰好${expr.count}个$target',
+    };
+  }
+
   String _formatPredicate(PredicateExpr p) {
     final op = DslVocabulary.mapToChinese(p.operatorId);
+    final subject = _formatOperand(p.operands.isNotEmpty ? p.operands[0] : null);
     if (p.operands.length == 1) {
-      final sub = (p.operands[0] as BindingRefOperand).bindingName;
-      return '$sub $op';
-    } else if (p.operands.length == 2) {
-      final sub = (p.operands[0] as BindingRefOperand).bindingName;
-      final right = p.operands[1];
-      String rval;
-      if (right is LiteralOperand) {
-        rval = DslVocabulary.mapToChinese(
-          right.value.value?.toString() ?? 'null',
-        );
-      } else if (right is BindingRefOperand) {
-        rval = right.bindingName;
-      } else {
-        rval = '';
-      }
-      return '$sub $op $rval';
+      return '$subject $op';
+    } else if (p.operands.length >= 2) {
+      final rval = _formatOperand(p.operands[1]);
+      return '$subject $op $rval';
+    }
+    return '';
+  }
+
+  String _formatOperand(RuleOperand? operand) {
+    if (operand is BindingRefOperand) {
+      return operand.bindingName;
+    }
+    if (operand is LiteralOperand) {
+      return DslVocabulary.mapToChinese(
+        operand.value.value?.toString() ?? 'null',
+      );
     }
     return '';
   }

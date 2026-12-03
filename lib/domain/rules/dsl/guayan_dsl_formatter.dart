@@ -40,6 +40,14 @@ class GuayanDslFormatter {
         return '@$t';
       }
       return t;
+    } else if (selector is DynamicBindingSelector) {
+      if (selector.parameters.isEmpty) {
+        return '@${selector.selectorId}';
+      }
+      final params = selector.parameters.entries
+          .map((e) => '${e.key}=${e.value}')
+          .join(',');
+      return '@${selector.selectorId}($params)';
     }
     return '';
   }

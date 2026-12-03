@@ -22,6 +22,7 @@ bool _matchesCategory(RelationRecord record, String category) {
   if (category == '全部' || category == '重点') return true;
   final model = RelationDisplayModel.fromRecord(record);
   if (category == '生克') return model.isOrdinaryWuxing;
+  if (category == '冲合') return model.isChongHe;
   if (category == '特殊') return model.isSpecial;
   return record.category == category;
 }
@@ -29,7 +30,11 @@ bool _matchesCategory(RelationRecord record, String category) {
 bool _isReviewRendererType(RelationType type) => switch (type) {
   RelationType.sheng ||
   RelationType.ke ||
+  RelationType.liuChong ||
+  RelationType.liuHe ||
   RelationType.huiTouSheng ||
-  RelationType.huiTouKe => true,
+  RelationType.huiTouKe ||
+  RelationType.huiTouChong ||
+  RelationType.huiTouHe => true,
   _ => false,
 };

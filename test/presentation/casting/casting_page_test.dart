@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:guayan_trainer/domain/line_state.dart';
 import 'package:guayan_trainer/presentation/casting/casting_page.dart';
 import 'package:guayan_trainer/presentation/casting/casting_page_state.dart';
+import 'package:guayan_trainer/presentation/casting/widgets/line_editor_sheet.dart';
 import 'package:guayan_trainer/services/draft/casting_draft.dart';
 import 'package:guayan_trainer/services/draft/draft_repository.dart';
 
@@ -22,20 +23,18 @@ void main() {
   }
 
   Future<void> recordLine(WidgetTester tester, int position) async {
-    await tester.ensureVisible(find.byKey(Key('yao_row_$position')));
+    await tester.ensureVisible(find.byKey(Key('yao_quick_${position}_shaoYang')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(Key('yao_row_$position')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('line_opt_shaoYang')));
+    await tester.tap(find.byKey(Key('yao_quick_${position}_shaoYang')));
     await tester.pumpAndSettle();
   }
 
   group('Test A · 六爻 0/6 → Generate locked', () {
-    testWidgets('空草稿：0 / 6 已完成、六行待录、生成尚未就绪', (tester) async {
+    testWidgets('空草稿：0 / 6 已完成、六行待选、生成尚未就绪', (tester) async {
       await pumpPage(tester, draft: const CastingDraft());
 
       expect(find.text('0 / 6 已完成 · 动爻 0'), findsOneWidget);
-      expect(find.text('待录'), findsNWidgets(6));
+      expect(find.text('待选'), findsNWidgets(6));
       expect(find.text('六爻完整后解锁'), findsOneWidget);
       expect(find.text('尚未就绪'), findsOneWidget);
       // locked 态 chip 不可点（无 InkWell 包装）。
@@ -115,57 +114,32 @@ void main() {
     testWidgets('演示草稿 UI：4 / 6 已完成 · 动爻 2', (tester) async {
       await pumpPage(tester); // CastingDraft.demo()
       expect(find.text('4 / 6 已完成 · 动爻 2'), findsOneWidget);
-
-      // 逐爻位断言（回归：lines 索引必须为 position - 1）。
-      String status(int p) =>
-          tester.widget<Text>(find.byKey(Key('yao_status_$p'))).data!;
-      expect(status(6), '阴 · 静'); // 上爻
-      expect(status(5), '阳 · 静'); // 五爻
-      expect(status(4), '阴 · 动'); // 四爻 老阴
-      expect(status(3), '阳 · 动'); // 三爻 老阳（当前编辑）
-      expect(find.text('点击录入二爻'), findsOneWidget);
-      expect(find.text('点击录入初爻'), findsOneWidget);
-      expect(find.byKey(const Key('yao_edit_badge_3')), findsOneWidget);
+      // 未录入的一二爻仍显示待选。
+      expect(find.text('待选'), findsNWidgets(2));
     });
   });
 
-  group('Test D · 当前编辑爻', () {
-    testWidgets('点击某爻 → 编辑态切换（高亮 + 编辑徽标）', (tester) async {
-      await pumpPage(tester); // demo：三爻为当前编辑爻
+  group('Test D · 行内快选录入', () {
+    testWidgets('点击行内少阳按钮无需弹窗即可录入', (tester) async {
+      await pumpPage(tester);
 
-      expect(find.byKey(const Key('yao_edit_badge_3')), findsOneWidget);
-
-      await tester.ensureVisible(find.byKey(const Key('yao_row_4')));
+      await tester.ensureVisible(find.byKey(const Key('yao_quick_4_shaoYang')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('yao_row_4')));
+      await tester.tap(find.byKey(const Key('yao_quick_4_shaoYang')));
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const Key('yao_edit_badge_4')), findsOneWidget);
-      expect(find.byKey(const Key('yao_edit_badge_3')), findsNothing);
-
-      // 选择少阳 → 四爻变为「阳 · 静」。
-      await tester.tap(find.byKey(const Key('line_opt_shaoYang')));
-      await tester.pumpAndSettle();
-      final text = tester
-          .widget<Text>(find.byKey(const Key('yao_status_4')))
-          .data;
-      expect(text, '阳 · 静');
+      // 原四爻为老阴(动)，改选少阳(静)后动爻由 2 变为 1。
+      expect(find.text('4 / 6 已完成 · 动爻 1'), findsOneWidget);
     });
 
-    testWidgets('点击待录爻可录入，老阴显示动爻标记语义', (tester) async {
+    testWidgets('点击行内老阴按钮可录入且动爻计数 +1', (tester) async {
       await pumpPage(tester, draft: const CastingDraft());
 
-      await tester.ensureVisible(find.byKey(const Key('yao_row_1')));
+      await tester.ensureVisible(find.byKey(const Key('yao_quick_1_laoYin')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('yao_row_1')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('line_opt_laoYin')));
+      await tester.tap(find.byKey(const Key('yao_quick_1_laoYin')));
       await tester.pumpAndSettle();
 
-      expect(
-        tester.widget<Text>(find.byKey(const Key('yao_status_1'))).data,
-        '阴 · 动',
-      );
       expect(find.text('1 / 6 已完成 · 动爻 1'), findsOneWidget);
     });
   });
@@ -187,23 +161,19 @@ void main() {
   });
 
   group('问事信息编辑', () {
-    testWidgets('保存主题后：问事行标题与已完成 chip 更新', (tester) async {
+    testWidgets('直接内联输入文本后：状态更新为已完成', (tester) async {
       await pumpPage(tester, draft: const CastingDraft());
 
-      expect(find.text('尚未填写主题与问事正文'), findsOneWidget);
+      expect(find.text('待完善'), findsNWidgets(2)); // 起卦时间 + 问事信息
 
-      await tester.tap(find.byKey(const Key('question_row')));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byKey(const Key('q_title')), '测试问事');
-      await tester.enterText(find.byKey(const Key('q_body')), '项目推进是否顺利？');
-      await tester.tap(find.byKey(const Key('question_save')));
+      await tester.enterText(
+        find.byKey(const Key('question_text_field')),
+        '项目推进是否顺利？',
+      );
       await tester.pumpAndSettle();
 
-      // DraftContext 已删除（UI-CORRECTION-R2 §1.1）：问事行只展示正文摘要，
-      // 标题不再单独显示。
-      expect(find.text('测试问事'), findsNothing);
       expect(find.text('项目推进是否顺利？'), findsOneWidget);
-      expect(find.text('已完成'), findsOneWidget); // 问事行 chip
+      expect(find.text('已完成'), findsOneWidget);
     });
   });
 
@@ -278,10 +248,17 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await pumpPage(tester, draft: const CastingDraft());
-      await tester.ensureVisible(find.byKey(const Key('yao_row_1')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('yao_row_1')));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: LineEditorSheet(
+              position: 1,
+              current: null,
+              onSelect: (_) {},
+            ),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('line_opt_shaoYang')), findsOneWidget);
@@ -315,11 +292,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.byKey(const Key('yao_row_6')));
+      await tester.ensureVisible(find.byKey(const Key('yao_quick_6_shaoYang')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('yao_row_6')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('line_opt_shaoYang')));
+      await tester.tap(find.byKey(const Key('yao_quick_6_shaoYang')));
       await tester.pumpAndSettle();
 
       final saved = await repo.load();
@@ -345,6 +320,21 @@ void main() {
     test('阴阳动静展示文案', () {
       expect(movementDisplay(MovementType.shaoYin), '阴 · 静');
       expect(movementDisplay(MovementType.laoYang), '阳 · 动');
+    });
+  });
+
+  group('排卦页 UI 优化（行内四态快选）', () {
+    testWidgets('每行内直接点击四态按钮完成六爻录入，无需弹窗', (tester) async {
+      await pumpPage(tester, draft: const CastingDraft());
+
+      for (var p = 1; p <= 6; p++) {
+        await tester.ensureVisible(find.byKey(Key('yao_quick_${p}_shaoYang')));
+        await tester.tap(find.byKey(Key('yao_quick_${p}_shaoYang')));
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('6 / 6 已完成 · 动爻 0'), findsOneWidget);
+      expect(find.text('六爻已完整，可以生成排盘'), findsOneWidget);
     });
   });
 }

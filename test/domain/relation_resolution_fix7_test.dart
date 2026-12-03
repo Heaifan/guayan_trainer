@@ -197,6 +197,76 @@ void main() {
       );
     });
 
+    test('被月/日/他爻相冲的六合与回头合不成合，且不形成合绊', () {
+      // 风天小畜之巽为风：初爻子水动化丑土，四爻未土冲丑土，不构成子丑回头合
+      final huiTouHeClashed = HexagramCase(
+        id: 'huitouhe-clashed',
+        question: '丑未冲破回头合',
+        createdAt: DateTime(2026, 12, 3),
+        calendar: const CalendarSnapshot(monthBranch: '亥', dayGanZhi: '辛亥'),
+        lines: [
+          LineState(
+            position: 1,
+            movementType: MovementType.laoYang,
+            branch: '子',
+            changedBranch: '丑',
+          ),
+          LineState(position: 2, movementType: MovementType.shaoYang, branch: '寅'),
+          LineState(position: 3, movementType: MovementType.shaoYang, branch: '辰'),
+          LineState(position: 4, movementType: MovementType.shaoYin, branch: '未'),
+          LineState(position: 5, movementType: MovementType.shaoYang, branch: '巳'),
+          LineState(position: 6, movementType: MovementType.shaoYang, branch: '卯'),
+        ],
+      );
+      final huiTouResult = resolveRelationResult(huiTouHeClashed);
+      expect(
+        huiTouResult.effective.any((e) => e.relation.type == RelationType.huiTouHe),
+        isFalse,
+      );
+      expect(
+        huiTouResult.suppressed.any(
+          (e) =>
+              e.relation.type == RelationType.huiTouHe &&
+              e.reason == RelationResolutionReason.clashedCombination,
+        ),
+        isTrue,
+      );
+
+      // 两个动爻子丑六合，但四爻午冲子，不构成六合，也不压制子/丑外放生克
+      final liuHeClashed = HexagramCase(
+        id: 'liuhe-clashed',
+        question: '子午冲破六合',
+        createdAt: DateTime(2026, 12, 3),
+        lines: [
+          LineState(position: 1, movementType: MovementType.laoYang, branch: '子'),
+          LineState(position: 2, movementType: MovementType.laoYin, branch: '丑'),
+          LineState(position: 3, movementType: MovementType.shaoYang, branch: '寅'),
+          LineState(position: 4, movementType: MovementType.shaoYin, branch: '午'),
+          LineState(position: 5, movementType: MovementType.shaoYang, branch: '申'),
+          LineState(position: 6, movementType: MovementType.shaoYin, branch: '酉'),
+        ],
+      );
+      final liuHeResult = resolveRelationResult(liuHeClashed);
+      expect(
+        liuHeResult.effective.any((e) => e.relation.type == RelationType.liuHe),
+        isFalse,
+      );
+      expect(
+        liuHeResult.suppressed.any(
+          (e) =>
+              e.relation.type == RelationType.liuHe &&
+              e.reason == RelationResolutionReason.clashedCombination,
+        ),
+        isTrue,
+      );
+      expect(
+        liuHeResult.suppressed.any(
+          (e) => e.reason == RelationResolutionReason.movingPairCombinedSource,
+        ),
+        isFalse,
+      );
+    });
+
     test('空亡不影响原动爻普通生克资格', () {
       final result = resolveRelationResult(_kongWangMovingShengKeCase());
 
@@ -471,7 +541,7 @@ HexagramCase _movingLiuHeCase() => HexagramCase(
     LineState(position: 1, movementType: MovementType.laoYang, branch: '子'),
     LineState(position: 2, movementType: MovementType.laoYin, branch: '丑'),
     LineState(position: 3, movementType: MovementType.shaoYang, branch: '寅'),
-    LineState(position: 4, movementType: MovementType.shaoYin, branch: '午'),
+    LineState(position: 4, movementType: MovementType.shaoYin, branch: '巳'),
     LineState(position: 5, movementType: MovementType.shaoYang, branch: '申'),
     LineState(position: 6, movementType: MovementType.shaoYin, branch: '酉'),
   ],

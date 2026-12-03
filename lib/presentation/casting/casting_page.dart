@@ -21,8 +21,6 @@ import 'widgets/casting_generate_row.dart';
 import 'widgets/casting_question_row.dart';
 import 'widgets/casting_rule_pack_row.dart';
 import 'widgets/casting_time_row.dart';
-import 'widgets/line_editor_sheet.dart';
-import 'widgets/question_editor_sheet.dart';
 import 'widgets/rule_pack_sheet.dart';
 import 'widgets/six_yao_input_panel.dart';
 import 'widgets/time_editor_sheet.dart';
@@ -167,11 +165,20 @@ class _CastingPageState extends State<CastingPage> {
     });
   }
 
-  void _setLine(int position, MovementType type) {
+  void _quickSetLine(int position, MovementType type) {
     _update(() {
       _lines[position - 1] = LineState(position: position, movementType: type);
       _markChanged();
+      _editingPosition = _nextEmptyPosition(after: position) ?? position;
     });
+  }
+
+  int? _nextEmptyPosition({required int after}) {
+    for (var offset = 1; offset <= 6; offset++) {
+      final candidate = ((after - 1 + offset) % 6) + 1;
+      if (_lines[candidate - 1] == null) return candidate;
+    }
+    return null;
   }
 
   void _clearLine(int position) {
@@ -226,20 +233,8 @@ class _CastingPageState extends State<CastingPage> {
     widget.onGenerated?.call(generated);
   }
 
-  Future<void> _openLineEditor(int position) async {
+  void _selectLineFocus(int position) {
     setState(() => _editingPosition = position);
-    await showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (_) => LineEditorSheet(
-        position: position,
-        current: _lines[position - 1],
-        onSelect: (type) => _setLine(position, type),
-        onClear: _lines[position - 1] == null
-            ? null
-            : () => _clearLine(position),
-      ),
-    );
   }
 
   Future<void> _openTimeEditor() {
@@ -250,21 +245,6 @@ class _CastingPageState extends State<CastingPage> {
         initial: _castingTime,
         onSave: _saveTime,
         onClear: _castingTime == null ? null : _clearTime,
-      ),
-    );
-  }
-
-  Future<void> _openQuestionEditor() {
-    return showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (_) => QuestionEditorSheet(
-        initialTitle: _questionTitle,
-        initialBody: _questionBody,
-        initialObject: _questionObject,
-        initialNote: _questionNote,
-        onSave: _saveQuestion,
       ),
     );
   }
@@ -317,12 +297,7 @@ class _CastingPageState extends State<CastingPage> {
             CastingAppBar(onSelectTab: widget.onSelectTab),
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  14,
-                  12,
-                  14,
-                  MediaQuery.of(context).padding.bottom + 88,
-                ),
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -332,12 +307,10 @@ class _CastingPageState extends State<CastingPage> {
                     ),
                     const SizedBox(height: 12),
                     CastingQuestionRow(
-                      title: state.questionTitle,
-                      body: state.questionBody,
-                      hasDetail:
-                          state.questionObject.isNotEmpty ||
-                          state.questionNote.isNotEmpty,
-                      onTap: _openQuestionEditor,
+                      value: state.questionBody.isNotEmpty
+                          ? state.questionBody
+                          : state.questionTitle,
+                      onChanged: (text) => _saveQuestion(text, text, '', ''),
                     ),
                     const SizedBox(height: 12),
                     SixYaoInputPanel(
@@ -345,7 +318,9 @@ class _CastingPageState extends State<CastingPage> {
                       editingPosition: state.editingPosition,
                       completedLineCount: state.completedLineCount,
                       movingLineCount: state.movingLineCount,
-                      onLineTap: _openLineEditor,
+                      onLineTap: _selectLineFocus,
+                      onQuickSelect: _quickSetLine,
+                      onClearLine: _clearLine,
                     ),
                     const SizedBox(height: 12),
                     CastingRulePackRow(
@@ -356,6 +331,7 @@ class _CastingPageState extends State<CastingPage> {
                     CastingGenerateRow(
                       generationState: state.generationState,
                       regenerateNeeded: state.regenerateNeeded,
+                      completedLineCount: state.completedLineCount,
                       onGenerate: state.generationState == GenerationState.ready
                           ? _generate
                           : (state.regenerateNeeded ? _generate : null),

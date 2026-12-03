@@ -4,43 +4,46 @@ import 'package:guayan_trainer/domain/relation_type.dart';
 import 'package:guayan_trainer/presentation/relations/widgets/relation_glyph.dart';
 
 void main() {
-  testWidgets('ledger glyph puts the Chinese action above its painted arrow', (
+  testWidgets('only return relations render an arrow glyph', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              RelationGlyph(type: RelationType.sheng),
+              RelationGlyph(type: RelationType.ke),
+              RelationGlyph(type: RelationType.liuHe),
+              RelationGlyph(type: RelationType.huiTouSheng),
+              RelationGlyph(type: RelationType.huiTouKe),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('生'), findsOneWidget);
+    expect(find.text('克'), findsOneWidget);
+    expect(find.byKey(const Key('relation_glyph_arrow')), findsNWidgets(2));
+  });
+
+  testWidgets('ordinary generate and overcome relations keep their labels', (
     tester,
   ) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(body: RelationGlyph(type: RelationType.ke)),
+        home: Scaffold(
+          body: Column(
+            children: [
+              RelationGlyph(type: RelationType.sheng),
+              RelationGlyph(type: RelationType.ke),
+            ],
+          ),
+        ),
       ),
     );
 
-    final label = tester.getTopLeft(find.text('克')).dy;
-    final arrow = tester
-        .getTopLeft(find.byKey(const Key('relation_glyph_arrow')))
-        .dy;
-    expect(label, lessThan(arrow));
-    expect(find.byKey(const Key('relation_glyph_arrow')), findsOneWidget);
-    expect(find.text('➡'), findsNothing);
-    expect(find.text('↔️'), findsNothing);
+    expect(find.text('生'), findsOneWidget);
+    expect(find.text('克'), findsOneWidget);
+    expect(find.byKey(const Key('relation_glyph_arrow')), findsNothing);
   });
-
-  testWidgets(
-    'symmetric relations keep a glyph while directed relations do too',
-    (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: Column(
-              children: [
-                RelationGlyph(type: RelationType.sheng),
-                RelationGlyph(type: RelationType.liuHe),
-              ],
-            ),
-          ),
-        ),
-      );
-      expect(find.text('生'), findsOneWidget);
-      expect(find.text('六合'), findsOneWidget);
-      expect(find.byKey(const Key('relation_glyph_arrow')), findsNWidgets(2));
-    },
-  );
 }

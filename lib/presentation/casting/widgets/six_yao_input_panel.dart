@@ -8,7 +8,7 @@ import 'six_yao_input_row.dart';
 /// 六爻录入 · 第三行面板（任务书 §5.5 + §19）。
 ///
 /// 六行（上爻 → 初爻）一次完整显示，面板不做内部纵向滚动；
-/// 当前编辑爻行高亮，普通行之间以分割线分隔（编辑行两侧无分割线）。
+/// 每行支持行内直接点选少阳/少阴/老阳/老阴，当前编辑爻行高亮。
 class SixYaoInputPanel extends StatelessWidget {
   const SixYaoInputPanel({
     super.key,
@@ -17,6 +17,8 @@ class SixYaoInputPanel extends StatelessWidget {
     required this.completedLineCount,
     required this.movingLineCount,
     required this.onLineTap,
+    this.onQuickSelect,
+    this.onClearLine,
   });
 
   /// 六爻：index = position - 1（1 初爻 .. 6 上爻），null = 待录。
@@ -25,6 +27,8 @@ class SixYaoInputPanel extends StatelessWidget {
   final int completedLineCount;
   final int movingLineCount;
   final ValueChanged<int> onLineTap;
+  final void Function(int position, MovementType type)? onQuickSelect;
+  final ValueChanged<int>? onClearLine;
 
   /// 自上而下：上爻(6) → 初爻(1)。
   static const List<int> _topToBottom = [6, 5, 4, 3, 2, 1];
@@ -32,7 +36,7 @@ class SixYaoInputPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
       decoration: BoxDecoration(
         color: CastingTokens.surfaceActive,
         borderRadius: BorderRadius.circular(12),
@@ -42,7 +46,7 @@ class SixYaoInputPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _header(),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           for (var i = 0; i < _topToBottom.length; i++) ...[
             if (_showDivider(i))
               const Divider(
@@ -56,6 +60,12 @@ class SixYaoInputPanel extends StatelessWidget {
               line: lines[_topToBottom[i] - 1],
               editing: editingPosition == _topToBottom[i],
               onTap: () => onLineTap(_topToBottom[i]),
+              onQuickSelect: onQuickSelect == null
+                  ? null
+                  : (type) => onQuickSelect!(_topToBottom[i], type),
+              onClear: onClearLine == null
+                  ? null
+                  : () => onClearLine!(_topToBottom[i]),
             ),
           ],
         ],
@@ -101,7 +111,7 @@ class SixYaoInputPanel extends StatelessWidget {
         ),
         const CastingChip(
           key: Key('six_yao_step_chip'),
-          label: '当前步骤',
+          label: '直接点选',
           background: CastingTokens.accentSurface,
           border: CastingTokens.accentBorder,
           width: 68,

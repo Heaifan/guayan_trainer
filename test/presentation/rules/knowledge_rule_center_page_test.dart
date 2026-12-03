@@ -22,13 +22,14 @@ void main() {
         ),
       );
 
-      expect(find.text('共 10 个知识规则'), findsOneWidget);
+      expect(find.text('共 17 个知识规则'), findsOneWidget);
       expect(find.text('通用判法'), findsOneWidget);
       expect(find.text('旬空'), findsOneWidget);
       expect(find.text('common.line.1.xun_kong'), findsNothing);
       await tester.drag(find.byType(ListView), const Offset(0, -600));
       await tester.pump();
-      expect(find.text('考试取象'), findsOneWidget);
+      expect(find.text('审卦判法'), findsOneWidget);
+      expect(find.text('考试取象'), findsNothing);
     },
   );
 
@@ -44,10 +45,10 @@ void main() {
       ),
     );
 
-    await tester.enterText(find.byType(TextField), '考试取象');
+    await tester.enterText(find.byType(TextField), '审卦判法');
     await tester.pump();
-    expect(find.text('父母'), findsOneWidget);
-    expect(find.text('官鬼'), findsOneWidget);
+    expect(find.text('出库与冲库'), findsOneWidget);
+    expect(find.text('普通生克'), findsOneWidget);
     expect(find.text('旬空'), findsNothing);
 
     await tester.enterText(find.byType(TextField), '旬空');

@@ -4,14 +4,8 @@ import '../../../domain/line_state.dart';
 import '../../../presentation/shared/yao_glyph.dart';
 import '../casting_page_state.dart';
 import '../casting_tokens.dart';
-import 'casting_chip.dart';
 
-/// 六爻录入单行（UI-CORRECTION-R2 §3：普通行 = 编辑行 = 52 DIP）。
-///
-/// 六个爻位必须同一行高、同一内容布局、同一爻槽尺寸。
-/// 编辑态只允许变化：背景、边框、文字 Weight、编辑 Badge；
-/// 不得变化行高 / 爻象尺寸 / 左右 padding / 文字基线。
-/// 爻象统一使用共享 [YaoGlyph]（24×6 冻结槽位）。
+/// 六爻录入单行（行高 52 DIP）：行内直接点选少阳/少阴/老阳/老阴，无需弹窗。
 class SixYaoInputRow extends StatelessWidget {
   const SixYaoInputRow({
     super.key,
@@ -19,17 +13,27 @@ class SixYaoInputRow extends StatelessWidget {
     required this.line,
     required this.editing,
     required this.onTap,
+    this.onQuickSelect,
+    this.onClear,
   });
 
   final int position;
   final LineState? line;
   final bool editing;
   final VoidCallback onTap;
+  final ValueChanged<MovementType>? onQuickSelect;
+  final VoidCallback? onClear;
 
   static const double _rowHeight = 52;
-  static const double _labelWidth = 44;
-  static const double _statusWidth = 56;
-  static const double _trailingWidth = 42;
+  static const double _labelWidth = 30;
+  static const double _glyphSlotWidth = 36;
+
+  static const _options = [
+    (MovementType.shaoYang, '少阳', false),
+    (MovementType.shaoYin, '少阴', false),
+    (MovementType.laoYang, '老阳', true),
+    (MovementType.laoYin, '老阴', true),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +45,13 @@ class SixYaoInputRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         child: Container(
           height: _rowHeight,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-            color: editing ? CastingTokens.editSurface : Colors.transparent,
+            color: editing
+                ? CastingTokens.editSurface
+                : (line != null
+                    ? CastingTokens.completeSurface.withValues(alpha: 0.45)
+                    : Colors.transparent),
             borderRadius: BorderRadius.circular(8),
             border: editing
                 ? Border.all(color: CastingTokens.editBorder)
@@ -56,60 +64,63 @@ class SixYaoInputRow extends StatelessWidget {
                 child: Text(
                   label,
                   style: TextStyle(
-                    fontSize: editing ? 12 : 9,
-                    fontWeight:
-                        editing ? FontWeight.w700 : FontWeight.w400,
+                    fontSize: editing ? 12 : 11,
+                    fontWeight: editing || line != null
+                        ? FontWeight.w700
+                        : FontWeight.w500,
                     color: editing
                         ? CastingTokens.textPrimary
-                        : CastingTokens.textMuted,
+                        : (line != null
+                            ? CastingTokens.textBody
+                            : CastingTokens.textMuted),
                     height: 1.2,
                   ),
                 ),
               ),
-              Expanded(
+              const SizedBox(width: 4),
+              SizedBox(
+                width: _glyphSlotWidth,
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: line == null
-                      ? _PlaceholderChip(label: label)
+                      ? const Text(
+                          '待选',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: CastingTokens.textMuted,
+                            height: 1.2,
+                          ),
+                        )
                       : YaoGlyph.fromMovement(line!.movementType),
                 ),
               ),
-              SizedBox(
-                width: _statusWidth,
-                child: Text(
-                  line == null ? '' : lineStatusText(line!),
-                  key: Key('yao_status_$position'),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight:
-                        editing ? FontWeight.w700 : FontWeight.w400,
-                    color: editing
-                        ? CastingTokens.accent
-                        : CastingTokens.textBody,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-              SizedBox(
-                width: _trailingWidth,
-                child: editing
-                    ? CastingChip(
-                        key: Key('yao_edit_badge_$position'),
-                        label: '编辑',
-                        background: CastingTokens.accentSurface,
-                        border: CastingTokens.accentBorder,
-                        width: 42,
-                        fontSize: 9,
-                      )
-                    : Text(
-                        line == null ? '待录' : '已录',
-                        textAlign: TextAlign.right,
-                        style: const TextStyle(
-                          fontSize: 9,
-                          color: CastingTokens.textMuted,
-                          height: 1.2,
+              const SizedBox(width: 6),
+              Expanded(
+                child: Row(
+                  children: [
+                    for (var i = 0; i < _options.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 4),
+                      Expanded(
+                        child: _InlineYaoButton(
+                          key: Key('yao_quick_${position}_${_options[i].$1.name}'),
+                          label: _options[i].$2,
+                          isMoving: _options[i].$3,
+                          selected: line?.movementType == _options[i].$1,
+                          onTap: () {
+                            final type = _options[i].$1;
+                            if (line?.movementType == type && onClear != null) {
+                              onClear!();
+                            } else if (onQuickSelect != null) {
+                              onQuickSelect!(type);
+                            } else {
+                              onTap();
+                            }
+                          },
                         ),
                       ),
+                    ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -119,29 +130,58 @@ class SixYaoInputRow extends StatelessWidget {
   }
 }
 
-/// 待录占位 chip（任务书 SVG：rx 8 占位块「点击录入X爻」）。
-class _PlaceholderChip extends StatelessWidget {
-  const _PlaceholderChip({required this.label});
+class _InlineYaoButton extends StatelessWidget {
+  const _InlineYaoButton({
+    super.key,
+    required this.label,
+    required this.isMoving,
+    required this.selected,
+    required this.onTap,
+  });
 
   final String label;
+  final bool isMoving;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 140,
-      height: 34,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: CastingTokens.chipSurface,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: CastingTokens.chipBorder),
-      ),
-      child: Text(
-        '点击录入$label',
-        style: const TextStyle(
-          fontSize: 10,
-          color: CastingTokens.textSecondary,
-          height: 1.2,
+    final activeColor = isMoving
+        ? CastingTokens.traditionalGold
+        : CastingTokens.accent;
+    final idleBorder = isMoving
+        ? CastingTokens.relationRedBorder.withValues(alpha: 0.7)
+        : CastingTokens.chipBorder;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(7),
+        child: Container(
+          height: 30,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? activeColor : CastingTokens.surface,
+            borderRadius: BorderRadius.circular(7),
+            border: Border.all(
+              color: selected ? activeColor : idleBorder,
+            ),
+          ),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.clip,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected
+                  ? CastingTokens.surface
+                  : (isMoving
+                      ? CastingTokens.traditionalGold
+                      : CastingTokens.textBody),
+              height: 1.1,
+            ),
+          ),
         ),
       ),
     );

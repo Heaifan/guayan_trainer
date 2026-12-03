@@ -6,14 +6,9 @@ import '../review_page_state.dart';
 ///
 /// 顺序固定：年 → 月 → 日 → 时 → 空亡（右对齐）。
 class ReviewTimeCard extends StatelessWidget {
-  const ReviewTimeCard({
-    super.key,
-    required this.state,
-    this.anchorKeys = const {},
-  });
+  const ReviewTimeCard({super.key, required this.state});
 
   final ReviewPageState state;
-  final Map<String, GlobalKey> anchorKeys;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +24,6 @@ class ReviewTimeCard extends StatelessWidget {
         children: [
           Expanded(
             child: _PillarText(
-              key: anchorKeys['year'],
               text: state.yearPillar ?? '—',
               naYin: state.yearNaYin ?? '—',
               color: const Color(0xFF4F8A8B),
@@ -37,7 +31,6 @@ class ReviewTimeCard extends StatelessWidget {
           ),
           Expanded(
             child: _PillarText(
-              key: anchorKeys['month'],
               text: state.monthPillar ?? '—',
               naYin: state.monthNaYin ?? '—',
               color: const Color(0xFFA45E5E),
@@ -45,7 +38,6 @@ class ReviewTimeCard extends StatelessWidget {
           ),
           Expanded(
             child: _PillarText(
-              key: anchorKeys['day'],
               text: state.dayPillar ?? '—',
               naYin: state.dayNaYin ?? '—',
               color: const Color(0xFFA45E5E),
@@ -53,7 +45,6 @@ class ReviewTimeCard extends StatelessWidget {
           ),
           Expanded(
             child: _PillarText(
-              key: anchorKeys['hour'],
               text: state.hourPillar ?? '—',
               naYin: state.hourNaYin ?? '—',
               color: const Color(0xFF4F8A8B),
@@ -82,7 +73,6 @@ String _kongWangBranches(String value) {
 
 class _PillarText extends StatelessWidget {
   const _PillarText({
-    super.key,
     required this.text,
     required this.naYin,
     required this.color,

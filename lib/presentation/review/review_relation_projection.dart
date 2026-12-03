@@ -5,8 +5,12 @@ import '../../domain/relations/relation_record.dart';
 enum ReviewRelationKind {
   generates,
   overcomes,
+  chong,
+  he,
   returnGenerates,
   returnOvercomes,
+  returnChong,
+  returnHe,
 }
 
 class ReviewRelation {
@@ -48,8 +52,12 @@ abstract final class ReviewRelationProjection {
   static ReviewRelationKind? _kindFor(RelationType? type) => switch (type) {
     RelationType.sheng => ReviewRelationKind.generates,
     RelationType.ke => ReviewRelationKind.overcomes,
+    RelationType.liuChong => ReviewRelationKind.chong,
+    RelationType.liuHe => ReviewRelationKind.he,
     RelationType.huiTouSheng => ReviewRelationKind.returnGenerates,
     RelationType.huiTouKe => ReviewRelationKind.returnOvercomes,
+    RelationType.huiTouChong => ReviewRelationKind.returnChong,
+    RelationType.huiTouHe => ReviewRelationKind.returnHe,
     _ => null,
   };
 }

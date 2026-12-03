@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:guayan_trainer/domain/rules/knowledge/system_knowledge_rule_catalog.dart';
+import 'package:guayan_trainer/app/guayan_theme.dart';
 import 'package:guayan_trainer/presentation/rules/knowledge_rule_detail_page.dart';
 
 void main() {
@@ -9,12 +10,14 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        theme: GuayanTheme.light,
         home: KnowledgeRuleDetailPage(
           rule: SystemKnowledgeRuleCatalog.rules.first,
         ),
       ),
     );
 
+    expect(tester.widget<Text>(find.text('旬空')).style?.fontSize, 18);
     expect(find.text('旬空'), findsOneWidget);
     expect(find.text('系统规则'), findsOneWidget);
     expect(find.text('规则变体'), findsWidgets);
@@ -34,9 +37,7 @@ void main() {
     expect(find.byType(Radio), findsNothing);
     expect(find.byType(Checkbox), findsNothing);
     expect(find.byType(Switch), findsNothing);
-
-    await tester.tap(find.text('高级信息'));
-    await tester.pumpAndSettle();
-    expect(find.text('common.line.1.xun_kong'), findsOneWidget);
+    expect(find.text('高级信息'), findsNothing);
+    expect(find.text('common.line.1.xun_kong'), findsNothing);
   });
 }

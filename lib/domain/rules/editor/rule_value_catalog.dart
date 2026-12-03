@@ -30,6 +30,20 @@ class RuleValueCatalog {
     '亥',
   ];
   static const elements = <String>['木', '火', '土', '金', '水'];
+  static const positions = <String>['1', '2', '3', '4', '5', '6'];
+  static const movements = <String>['moving', 'still'];
+  static const trigrams = <String>['乾', '兑', '离', '震', '巽', '坎', '艮', '坤'];
+  static const ranks = <String>[
+    '本宫卦',
+    '一世',
+    '二世',
+    '三世',
+    '四世',
+    '五世',
+    '游魂',
+    '归魂',
+  ];
+  static const strengths = <String>['旺相', '休囚'];
   static const structures = <String>[
     'sanHe.木',
     'sanHe.火',
@@ -71,6 +85,18 @@ class RuleValueCatalog {
       'spirit.teng_she': '螣蛇',
       'spirit.bai_hu': '白虎',
       'spirit.xuan_wu': '玄武',
+      '1': '初爻',
+      '2': '二爻',
+      '3': '三爻',
+      '4': '四爻',
+      '5': '五爻',
+      '6': '上爻',
+      'moving': '动爻',
+      'still': '静爻',
+      'sanHe.木': '三合木局',
+      'sanHe.火': '三合火局',
+      'sanHe.金': '三合金局',
+      'sanHe.水': '三合水局',
     };
     final direct = names[id];
     if (direct != null) return direct;

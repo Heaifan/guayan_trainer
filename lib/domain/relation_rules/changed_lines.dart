@@ -48,6 +48,14 @@ List<RelationInstance> changedLineRelations(HexagramCase c) {
     if (type != null) {
       out.add(_huiTou(c, p, type, _ruleIdFor(type)));
     }
+    final chongHeType = classifyBackChongHe(
+      original: line,
+      changedPosition: p,
+      changedBranch: line.changedBranch,
+    );
+    if (chongHeType != null) {
+      out.add(_huiTou(c, p, chongHeType, _ruleIdFor(chongHeType)));
+    }
   }
   return out;
 }
@@ -76,10 +84,29 @@ RelationType? classifyBackRelation({
   return null;
 }
 
+/// 回头冲 / 回头合分类入口（变爻地支与同位原动爻地支相冲/相合）。
+RelationType? classifyBackChongHe({
+  required LineState original,
+  required int changedPosition,
+  required String? changedBranch,
+}) {
+  if (!original.movementType.isMoving || original.position != changedPosition) {
+    return null;
+  }
+  final originalZhi = zhiOf(original.branch);
+  final changedZhi = zhiOf(changedBranch);
+  if (originalZhi == null || changedZhi == null) return null;
+  if (changedZhi.chong == originalZhi) return RelationType.huiTouChong;
+  if (changedZhi.he == originalZhi) return RelationType.huiTouHe;
+  return null;
+}
+
 String _ruleIdFor(RelationType type) => switch (type) {
   RelationType.huiTouSheng => SystemRuleIds.huiTouSheng,
   RelationType.huiTouKe => SystemRuleIds.huiTouKe,
-  _ => throw StateError('不是回头生克类型：${type.machineName}'),
+  RelationType.huiTouChong => SystemRuleIds.huiTouChong,
+  RelationType.huiTouHe => SystemRuleIds.huiTouHe,
+  _ => throw StateError('不是回头关系类型：${type.machineName}'),
 };
 
 RelationInstance _huiTou(

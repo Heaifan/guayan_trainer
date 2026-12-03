@@ -17,6 +17,12 @@ class PickerCatalog {
       'stem' || 'stems' => RuleValueCatalog.stems,
       'branch' || 'branches' => RuleValueCatalog.branches,
       'element' || 'elements' => RuleValueCatalog.elements,
+      'position' || 'positions' => RuleValueCatalog.positions,
+      'movement' || 'movements' => RuleValueCatalog.movements,
+      'trigram' || 'trigrams' => RuleValueCatalog.trigrams,
+      'rank' || 'ranks' => RuleValueCatalog.ranks,
+      'strength' || 'strengths' => RuleValueCatalog.strengths,
+      'structure' || 'structures' => RuleValueCatalog.structures,
       'spirit' || 'six_spirits' => RuleValueCatalog.sixSpirits,
       'kinship' || 'six_relatives' => RuleValueCatalog.sixRelatives,
       'nayin' => RuleValueCatalog.naYin,
@@ -34,15 +40,34 @@ class PickerCatalog {
     PickerOption('stem', '天干'),
     PickerOption('branch', '地支'),
     PickerOption('element', '五行'),
+    PickerOption('position', '爻位'),
+    PickerOption('movement', '动静'),
+    PickerOption('trigram', '卦象'),
+    PickerOption('has_branch', '含地支'),
+    PickerOption('tomb_san_he', '库逢三合'),
+    PickerOption('rank_is', '卦位'),
+    PickerOption('missing_element', '缺五行'),
+    PickerOption('guashen_palace', '卦身临宫'),
+    PickerOption('strength', '旺衰'),
   ];
 
-  static List<PickerOption> conditionKinds() => [...properties(), ...states()];
+  static List<PickerOption> conditionKinds() => [
+    ...properties(),
+    ...states(),
+    ...relations('wuxing_relations'),
+    ...relations('branch_relations'),
+  ];
 
   static List<PickerOption> states() => const [
+    PickerOption('always', '直接成立'),
     PickerOption('xun_kong', '旬空'),
     PickerOption('yue_po', '月破'),
     PickerOption('ri_po', '日破'),
     PickerOption('in_tomb', '在库'),
+    PickerOption('chu_ku', '已出库'),
+    PickerOption('in_san_he', '逢三合'),
+    PickerOption('hua_jue', '化绝'),
+    PickerOption('fei_fu', '有伏神'),
     PickerOption('ru_mu', '入库于'),
     PickerOption('chong_mu', '冲库'),
     PickerOption('chu_mu', '出库'),
@@ -70,6 +95,10 @@ class PickerCatalog {
     PickerOption('line/4', '四爻'),
     PickerOption('line/5', '五爻'),
     PickerOption('line/6', '上爻'),
+    PickerOption('trigram/inner', '内卦'),
+    PickerOption('trigram/outer', '外卦'),
+    PickerOption('hexagram/base', '本卦'),
+    PickerOption('hexagram/changed', '变卦'),
   ];
 
   static List<PickerOption> objectChoices() => [

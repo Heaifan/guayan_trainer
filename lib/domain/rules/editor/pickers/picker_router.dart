@@ -42,6 +42,15 @@ class PickerRouter {
       'stem_is': 'stems',
       'branch_is': 'branches',
       'element_is': 'elements',
+      'position_is': 'positions',
+      'moving_is': 'movements',
+      'trigram_is': 'trigrams',
+      'has_branch': 'branches',
+      'tomb_san_he': 'six_relatives',
+      'rank_is': 'ranks',
+      'missing_element': 'elements',
+      'guashen_palace': 'trigrams',
+      'strength_is': 'strengths',
     };
     final catalogId = values[operatorId];
     if (catalogId == null) {

@@ -1,5 +1,542 @@
 # GUAYAN Trainer file tree
 
+## GUAYAN-FIX-REVIEW-SHENSHA-AND-RULE-EDITOR — 2026-12-04
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/domain/relation_resolution.dart`、`relation_resolution_model.dart`、`lib/presentation/review/sanhe_relations.dart`、`lib/domain/rules/facts/canonical_derived_facts.dart` | 补齐「合不能冲、不能空」规则（含六合、回头合、三合）：任一参与爻被月/日/他爻相冲或空亡则不成合且不显示 |
+| `lib/domain/shensha/shensha_engine.dart`、`lib/services/calendar/casting_calendar_service.dart` | 神煞「卦身（及香闺/床帐）」「天喜」对齐明易文化口径 |
+| `lib/presentation/review/widgets/review_hexagram_result_table.dart` | 静卦（0 动爻）时隐藏右侧 `【变卦】` 标题，保持右侧留白 |
+| `lib/domain/rules/editor/rule_visual_renderer.dart`、`rule_value_catalog.dart`、`condition_catalog.dart`、`pickers/picker_catalog.dart` | 规则编辑器只保留最顶层唯一 `若`、去掉多余 `状态/关系` 积木、`sanHe.*` 中文化、统一条件词表与 `已出库`/`直接成立` 命名 |
+| `lib/presentation/rules/rule_editor_page.dart` | 支持 `仅选对象` 与 `空白积木（逐个拼接）` 手搓流；修复 `[选择对象]`、`添加范围` 叠层与多行共享 `A` 绑定互相覆盖 |
+| `docs/rule_editor_guide.md` | 规则编辑器使用说明书（含 6 个实战例子） |
+| `test/presentation/rules/rule_editor_exhaustive_test.dart`、`test/domain/shensha/shensha_engine_test.dart`、`shensha_golden_fixture.dart`、`test/domain/relation_resolution_fix7_test.dart`、`test/presentation/review/sanhe_relations_test.dart`、`review_page_test.dart`、`test/domain/rules/editor/rule_visual_renderer_test.dart` | 新增及更新对应单元测试与全按键组合测试 |
+| `pubspec.yaml` | FIX Counter `2.0.6+98 → 2.0.6+99`（下次产品阶段起版本推进至 `3.0.0`） |
+
+## GUAYAN-EDITOR-QUANTIFIED-CRASH-FIX-AND-PARALLEL-BRANCHES — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/domain/rules/dsl/condition_formatter.dart`、`guayan_dsl_formatter.dart`、`editor/custom_rule_service.dart` | 补全 `QuantifiedExpr` 与 `DynamicBindingSelector` 格式化及校验，修复保存/列表渲染时的无限递归栈溢出闪退与灰屏 |
+| `lib/domain/rules/editor/rule_expr_editor_ops.dart`、`rule_visual_renderer.dart` | 纯 AST 编辑算子：支持 `QuantifiedExpr` 内节点替换、单连接词独立切换 `且/或/非`、嵌套 `若` 条件组及积木占位检测 |
+| `lib/presentation/rules/rule_editor_page.dart` | 名称框失焦防卡顿；每个独立积木块右上角新增 `×` 清空/解除/删除；支持单条件切换 `且/或/非`、嵌套 `若` 组与多组并列 `若…则…` 分支 |
+| `lib/presentation/rules/rule_folder_tree_page.dart`、`widgets/rule_folder_tree.dart` | 文件夹新增「在此新建规则」、新建子文件夹自动展开父节点、树形缩进选择弹窗，以及并列分支卡片聚合展示与联动操作 |
+| `test/domain/rules/rule_expr_editor_ops_test.dart` | `ConditionFormatter`（`QuantifiedExpr` 无栈溢出）与 `RuleExprEditorOps` 回归测试 |
+
+## GUAYAN-EDITOR-BLANK-CURSOR-AND-YONGSHEN-MODE — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/rules/rule_editor_page.dart`、`lib/domain/rules/editor/rule_visual_renderer.dart` | 新建规则默认仅保留空白「若 / 则」骨架与闪烁光标插入提示；每条条件与结果积木块右上角新增独立 `×` 删除按钮 |
+| `lib/domain/rules/facts/canonical_derived_facts.dart`、`canonical_fact_snapshot_builder.dart`、`condition_id.dart`、`condition_registry.dart`、`operator_registry.dart`、`condition_catalog.dart`、`rule_value_catalog.dart`、`picker_catalog.dart`、`picker_router.dart` | 新增八纯/游魂/归魂卦位（`卦位为`）、主卦缺五行（`缺五行`）、卦身临宫（`卦身临宫`）与客观旺衰（`旺衰为`：旺相/休囚）事实与条件算子 |
+| `lib/presentation/review/yongshen_relations.dart`、`review_page.dart`、`widgets/review_relation_toolbar.dart` | 审卦页新增「定用神」模式：点选六亲自动推导元神与忌神，并聚焦绘制元神生用神、忌神克用神及月日生克用神连线 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+97 → 2.0.6+98` |
+
+- AUTOMATED: PASS（`flutter analyze lib/domain/rules/ lib/presentation/rules/ lib/presentation/review/` 0 问题；`rule_editor_page_test.dart` 7/7、`rule_folder_tree_page_test.dart` 2/2、`review_page_test.dart` 全部通过）
+- Identity: `2.0.6.98@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-RULES-ENGINE-AND-EDITOR-WENWANG-UPGRADE — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/domain/rules/facts/semantic_ref.dart`、`canonical_derived_facts.dart`、`canonical_fact_snapshot_builder.dart` | 扩展规则事实快照：新增内卦/外卦（八卦名与地支集合）、爻位（1..6）、旬空/月破/日破、三合局、官鬼/父母库逢三合、化绝、出库态与伏神（飞伏）派生事实 |
+| `lib/domain/rules/vocabulary/condition_id.dart`、`condition_registry.dart`、`engine/operators/state_operators.dart`、`operator_registry.dart`、`fact_operators.dart` | 新增 10 个内置条件算子（`恒成立`、`爻位为`、`动静为`、`卦象为`、`含地支`、`逢三合`、`化绝`、`出库态`、`有伏神`、`库逢三合`）及六亲别名归一化 |
+| `lib/domain/rules/editor/condition_catalog.dart`、`rule_value_catalog.dart`、`rule_visual_renderer.dart`、`pickers/picker_catalog.dart`、`picker_router.dart` | 编辑器目录接入内卦/外卦与全部新条件、新值目录；`VisualToken` 精确绑定所在条件节点以支持多条件独立编辑与 `B` 关联对象修改 |
+| `lib/presentation/rules/widgets/rule_editor_dialogs.dart`、`rule_editor_page.dart` | 升级底部选择面板与弹窗为 XYUI 风格；支持「且 ⇄ 或」逻辑切换、删除最后条件降级为「恒成立」、`任一爻/发动之爻` 自动包量词及 `B` 对象点选 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+97 → 2.0.6+98` |
+
+- AUTOMATED: PASS（`flutter analyze lib/domain/rules/ lib/presentation/rules/` 0 问题；`test/domain/rules/` + `test/presentation/rules/` 224/224 全部通过）
+- Identity: `2.0.6.98@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-RULES-CATALOG-AND-CUSTOM-DSL-EDIT — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/domain/rules/knowledge/review_rule_specs.dart`、`review_rule_catalog_data.dart`、`system_knowledge_rule_catalog.dart` | 移除占位「考试取象」规则；将审卦页 11 项核心规则（出库与冲库、普通生克、回头生克、六冲六合、月合日合、三合局、三刑与六害、进神退神、动爻化绝、飞伏生克与出伏、伏吟与反吟）全部纳入系统知识规则目录（共 17 条） |
+| `lib/presentation/rules/widgets/rule_folder_tree.dart`、`rule_folder_tree_page.dart` | 自定义规则树支持点击行或 `...` 菜单「编辑规则 / 复制规则」直达编辑器，并在卡片内展示中文 DSL 规则表达式 |
+| `lib/presentation/rules/rule_center_page.dart`、`rule_list_item.dart` | 升级自定义规则列表为 XYUI 台账卡片：去除内部 ID 与原始枚举文案，展示中文 DSL 规则表达式并支持点击编辑 |
+| `lib/presentation/rules/knowledge_rule_detail_page.dart`、`system_rule_list_page.dart`、`rule_library_page.dart` | 移除知识规则详情页「高级信息」调试 ID 折叠区；系统规则筛选条同步调整为 `全部/状态/时令/生克冲合/动变飞伏` |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+97 → 2.0.6+98` |
+
+- AUTOMATED: PASS（`flutter analyze` 0 问题；`test/domain/rules/knowledge/` + `test/presentation/rules/` 38/38 全部通过）
+- Identity: `2.0.6.98@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-RULES-LIBRARY-XYUI-UPGRADE — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/rules/widgets/rule_app_bar.dart`、`rule_ui_components.dart`、`rule_search_bar.dart`、`rule_entry_card.dart`、`rule_dsl_preview.dart`、`rule_folder_tree.dart`、`rule_trace_tree.dart` | 规则库公共 XYUI 组件：54dp 居中双行顶栏（对齐 `ReviewAppBar`）、4dp 语义色条台账卡壳、语义胶囊、底部安全操作栏、40dp 紧凑搜索条与 `CastingTokens` 追踪树 |
+| `lib/presentation/rules/rule_library_page.dart`、`system_rule_list_page.dart`、`knowledge_rule_detail_page.dart`、`rule_detail_page.dart`、`rule_package_page.dart`、`rule_folder_tree_page.dart`、`rule_editor_page.dart`、`rule_test_result_page.dart` | 规则库全部 8 个页面全面对齐排卦/审卦 XYUI 视觉体系：新增当前生效规则包卡、胶囊筛选条、2×2 规则概览格、语义分色 DSL/积木画布、2×3 紧凑积木操作栏与沙盒测试结果页 |
+| `test/presentation/rules/rule_library_page_test.dart` | 适配规则文件夹页底部安全操作栏（替代原悬浮 FAB） |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+97 → 2.0.6+98` |
+
+- AUTOMATED: PASS（`flutter analyze lib/presentation/rules/ test/presentation/rules/` 0 问题；`test/presentation/rules/` 27/27 全部通过）
+- Identity: `2.0.6.98@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-FIX-KU-TOMB-AND-EXACT-ENDPOINT-RELATIVE — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/widgets/relation_overlay.dart` | 修复 `visibleTombs` 悬空 `else if` 导致「库」图层全空的缺陷，恢复入库/出库/导致出库之冲线绘制；将六亲筛选升级为主/变爻精确端点 `Set<YaoEndpoint>` 匹配，避免同行异亲串线 |
+| `lib/presentation/review/review_page.dart`、`lib/presentation/relations/relations_page.dart` | 审卦页与关系页六亲筛选统一改为 `_endpointsForRelative`（区分 `LineScope.original` 与 `LineScope.changed`） |
+| `pubspec.yaml` | FIX Counter `2.0.6+96 → 2.0.6+97` |
+
+- AUTOMATED: PASS（`flutter analyze` 3 个目标文件 0 问题；审卦与关系台账 44/44 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.97` 实机核验：`坎为水 → 水雷屯` 点击「库 3」完整绘制 3 条出库虚线及导致出库的日破/辰戌冲/子午冲连线；点击「子孙 × 冲合」仅精确绘制 `子孙戊寅木`/`子孙庚寅木` 的 3 条寅申冲连线，彻底消除同行 `官鬼戊辰土` 串线）
+- Identity: `2.0.6.97@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-FILTER-COMPOSITION-AND-VOID-ORIGIN-HE — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/review_case_adapter.dart`、`month_day_special_relations.dart`、`sanhe_relations.dart` | 补齐「空爻化出的变爻同样不能合」拦截（六合/回头合/月合/日合/三合），冲不受影响 |
+| `lib/presentation/review/widgets/review_relation_toolbar.dart`、`relation_overlay.dart`、`review_page.dart` | 审卦关系栏重排为「先六亲，后关系」；支持「六亲 × 关系分类」组合筛选（如子孙 + 生克）；「全部」改为全选/撤销双态切换；全选与六亲聚焦时完整绘制关联胶囊连线；「库」完整显示入库/出库/导致出库的冲线 |
+| `lib/presentation/relations/widgets/relation_filter_panel.dart` | 关系页筛选重排为「先六亲 → 再各种关系 → 最后爻位」 |
+| `pubspec.yaml` | FIX Counter `2.0.6+95 → 2.0.6+96` |
+
+- AUTOMATED: PASS（`flutter analyze` 7 个目标文件 0 问题；审卦与关系台账专项 54/54 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.96` 实机核验：空爻 `丁卯木` 化出之 `乙巳火` 已拦截 `巳申合`（冲合 8→6）；「全部」支持撤销清空/全选双态切换；「子孙 × 生克」组合筛选生效；审卦与关系页均已调整为「先六亲 → 后关系 → 最后爻位」层级；全选与库筛选完整绘制关联胶囊及出库冲线）
+- Identity: `2.0.6.96@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-REVIEW-ISOLATION-RELATIVE-FILTER-AND-RELATIONS-REDESIGN — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/month_day_special_relations.dart` | 落实「合不能空，冲可以空」：月合/日合增加 `!isVoid` 拦截，月破/日冲保留旬空参与 |
+| `lib/presentation/review/widgets/review_hexagram_line_row.dart`、`review_hexagram_result_table.dart` | 新增 `showHiddenBadges` 开关，仅当审卦关系筛选处于「飞伏」时显示伏神微标与出伏黄框 |
+| `lib/presentation/review/widgets/review_relation_toolbar.dart`、`relation_overlay.dart`、`review_page.dart` | 审卦关系栏改为两栏（`全部/生克/冲合/库` + `飞伏/三合/刑害/特殊`）并新增六亲筛选行（`父母/兄弟/子孙/妻财/官鬼`）；点击「全部」清空所有连线；各类关系严格按分类独占显示（仅「库」保留冲库辅助连线） |
+| `lib/presentation/relations/relations_extra_projection.dart` | 将审卦高阶关系（库、三合、进退、化绝、伏反吟、刑害）投影为关系台账 `RelationRecord` |
+| `lib/presentation/relations/widgets/relation_filter_panel.dart`、`relations_page.dart` | 重构关系页筛选区：横向可滚动分类胶囊（含计数）+ 直达六亲筛选条（`父母/兄弟/子孙/妻财/官鬼`） |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+94 → 2.0.6+95` |
+
+- AUTOMATED: PASS（`flutter analyze` 目标文件 0 问题；审卦与关系台账专项 56/56 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.95` 实机核验：审卦「全部」全清零线、「飞伏」微标与黄框仅在飞伏态显示、六亲直达聚焦生效、主变爻逢空均拦截日合/月合、关系页多分类胶囊与六亲筛选条就绪）
+- Identity: `2.0.6.95@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-HUAJUE-FUFANYIN-XINGHAI-SANHE-V2 — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/sanhe_relations.dart` | 补齐「一动两变」三合局，强制参与三合的每个成员均不能旬空且不能被月建/日辰冲破 |
+| `lib/presentation/review/hua_jue_relations.dart` | 动爻化绝判定（水土同宫：木绝申、火绝亥、金绝寅、水/土绝巳） |
+| `lib/presentation/review/fuyin_fanyin_relations.dart` | 内卦/外卦/全卦伏吟（地支全同）与反吟（两两六冲）结构判定 |
+| `lib/presentation/review/xing_hai_relations.dart` | 三刑/二刑/自刑与六害（两两相见即算）判定 |
+| `lib/presentation/review/widgets/review_hexagram_line_row.dart`、`review_hexagram_result_table.dart`、`review_relation_toolbar.dart`、`relation_overlay.dart`、`review_page.dart` | 新增动爻 `化绝` 微胶囊与虚线止步杠 solo 箭弧、表头下条伏吟/反吟胶囊与平行/双向对冲箭、底部 `刑害` 筛选标签与独立图层（左紫点划线=刑，右棕点线=害） |
+| `test/presentation/review/sanhe_relations_test.dart`、`advanced_relations_test.dart` | 一动两变、空破不合负例、水土同宫化绝、伏吟反吟与刑害单元测试 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+93 → 2.0.6+94` |
+
+- AUTOMATED: PASS（`flutter analyze` 11 个目标文件 0 问题；审卦与高阶关系专项 53/53 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.94` 实机核验：「刑害」独立图层紫点划线 `丑戌刑`/`巳申刑`/`卯子刑` 清晰绘制、三合空破排除生效、化绝与伏吟/反吟胶囊与 Solo 箭线就绪）
+- Identity: `2.0.6.94@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-REVIEW-SANHE-POLISH-AND-FILTERS — 2026-12-03
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/widgets/review_hexagram_result_table.dart` | 恢复【主卦】居中原位；三合胶囊移至表头下方左对齐 `_SanHeStrip`（含世爻关系） |
+| `lib/presentation/review/widgets/review_relation_toolbar.dart`、`relation_overlay.dart`、`review_page.dart` | 关系筛选栏新增「飞伏」「三合」标签及对应独占图层；时间卡与卦盘间距统一固定为 `6dp`；移除三合虚线三角形中央胶囊 |
+| `pubspec.yaml` | FIX Counter `2.0.6+92 → 2.0.6+93` |
+
+- AUTOMATED: PASS（`flutter analyze` 4 个目标文件 0 问题；`sanhe_relations_test.dart`、`jin_tui_shen_test.dart`、`line_corner_badges_test.dart`、`review_page_test.dart`、`relation_overlay_test.dart` 49/49 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.93` 实机核验：【主卦】居中原位不动、三合胶囊置于表头下方、时间卡与卦盘间距统一 `6dp`、三角形中央胶囊已移除、底部关系栏已新增「飞伏」「三合」标签）
+- Identity: `2.0.6.93@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-03
+
+## GUAYAN-SANHE-TRIANGLE-SHI-YAO — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/sanhe_relations.dart` | 三合局判定（仅三爻齐动 + 两动一变，不做半合）及合局与世爻生克关系（生世/克世/比世/泄世/世克局） |
+| `lib/presentation/review/widgets/review_hexagram_result_table.dart` | 在【主卦】标题旁显示五行色三合胶囊（如 `亥卯未·三合木局`），支持点击切换 |
+| `lib/presentation/review/widgets/relation_overlay.dart`、`review_page.dart` | 缓存三合局并支持点击进入 solo 模式：高亮三成员五行边框 + 虚线三角形 + 质心世爻关系标签与指向世爻虚线 |
+| `test/presentation/review/sanhe_relations_test.dart` | 两动一变、三爻齐动、不做半合负例及世爻关系单元测试 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+91 → 2.0.6+92` |
+
+- AUTOMATED: PASS（`flutter analyze` 5 个目标文件 0 问题；`sanhe_relations_test.dart`、`jin_tui_shen_test.dart`、`line_corner_badges_test.dart`、`review_page_test.dart`、`relation_overlay_test.dart` 49/49 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.92` 实机排入「坤为地 → 地火明夷」验证：【主卦】旁显示绿色 `亥卯未·三合木局` 胶囊；点击进入 solo 模式，三成员亮起绿色五行边框并由绿色虚线连成闭合三角形，中心展示 `亥卯未·三合木局 · 世克局` 并有虚线箭头指向上爻世爻 `子孙癸酉金`）
+- Identity: `2.0.6.92@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-02
+
+## GUAYAN-JIN-TUI-SHEN-PILL — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/jin_tui_shen.dart` | 动变进神/退神（6 对化进、6 对化退）判定纯逻辑与标签文案 |
+| `lib/presentation/review/widgets/review_hexagram_line_row.dart`、`review_hexagram_result_table.dart` | 在动爻 `○`/`×` 上方新增行内 `进→`（绿）/ `←退`（红）微胶囊，支持点击切换选中 |
+| `lib/presentation/review/widgets/relation_overlay.dart`、`review_page.dart` | 缓存进退神结果，点击 `进→` / `←退` 胶囊进入 solo 模式并绘制前向/回向大箭弧与 `化进神`/`化退神` 标签 |
+| `test/presentation/review/jin_tui_shen_test.dart` | 全部 6 对化进/化退及静爻负例单元测试 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+90 → 2.0.6+91` |
+
+- AUTOMATED: PASS（`flutter analyze` 6 个目标文件 0 问题；`jin_tui_shen_test.dart`、`line_corner_badges_test.dart`、`review_page_test.dart`、`relation_overlay_test.dart` 47/47 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.91` 实机排「泽天夬 → 天泽履」验证：上爻 `×` 上方显示绿色 `进→`、三爻 `○` 上方显示红色 `←退`；点击 `进→` 进入 solo 模式，清空杂线并绘制翠绿拱弧箭头 + `化进神 未→戌` 标签）
+- Identity: `2.0.6.91@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-02
+
+## GUAYAN-REVIEW-PERF-OPT — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/review_page.dart` | 在 `initState`/`didUpdateWidget` 缓存日月特殊、入库出库、角标与动爻集合，避免 `setState` 重复计算；为 `ReviewHexagramResultTable` 增加 `RepaintBoundary` |
+| `lib/presentation/review/widgets/relation_overlay.dart` | 为 `CustomPaint` 增加 `RepaintBoundary`；`shouldRepaint` 改为 `listEquals`/`setEquals` 值比较；`relationIdAt` 增加 O(1) 包围盒剪枝并将 `_distanceToPath` 步长调至 6px |
+| `pubspec.yaml` | PERF Counter `2.0.6+89 → 2.0.6+90` |
+
+- AUTOMATED: PASS（`flutter analyze` 2 个目标文件 0 问题；`line_corner_badges_test.dart`、`review_page_test.dart`、`relation_overlay_test.dart` 45/45 全部通过）
+- VISUAL: PASS（`emulator-5554` 安装 AOT `app-profile.apk` `2.0.6.90` 实机核验：冷启动、切页、滚动与点击角标零 ANR、响应流畅）
+- Identity: `2.0.6.90@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-02
+
+## GUAYAN-BADGE-SOLO-FEIFU-LINE — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/hidden_deity_badges.dart`、`line_corner_badges.dart` | 新增 `HiddenRelationLink`（飞生伏/飞克伏/伏生飞/伏克飞方向与月日出伏触发源），接入伏神左上角微胶囊点击 |
+| `lib/presentation/review/widgets/review_hexagram_line_row.dart`、`review_page.dart` | 支持点击任意主伏/旁伏/主卦/变卦角标互斥选中，按需展开顶部走廊 |
+| `lib/presentation/review/widgets/relation_overlay.dart` | 角标点击进入 solo 模式（清空其他普通线，只绘当前选中关系）；新增 `_drawHiddenLink` 绘制粉色克线/绿色生线与月日出伏虚线 |
+| `test/presentation/review/line_corner_badges_test.dart` | 补充 `HiddenRelationLink` 方向、生克属性与出伏触发源断言 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+88 → 2.0.6+89` |
+
+- AUTOMATED: PASS（`flutter analyze` 6 个目标文件 0 问题；`line_corner_badges_test.dart`、`review_page_test.dart`、`relation_overlay_test.dart` 45/45 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机验证点击三爻旁伏「伏克」胶囊进入 solo 模式：清空其余无关连线，仅绘制粉色「伏克飞」箭头线与「值月出伏」虚线）
+- Identity: `2.0.6.89@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-02
+
+## GUAYAN-CORNER-BADGES-FEIFU-CHUFU — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/hidden_deity_badges.dart` | 飞伏生克（飞生/飞克/伏生/伏克）与出伏（飞空/值月/临日/冲飞/冲伏）判定逻辑 |
+| `lib/presentation/review/line_corner_badges.dart` | 汇总主伏、旁伏、主卦、变卦四列左上角微胶囊角标（含日月破合、入库/出库优先级排序） |
+| `lib/presentation/review/widgets/corner_badge_strip.dart` | 槽位左上角微胶囊角标条组件（最多显示 2 枚 + `+N` 折叠，支持点击切换高亮与实心/浅底态） |
+| `lib/presentation/review/widgets/hexagram_line_cell.dart`、`review_hexagram_line_row.dart`、`review_hexagram_result_table.dart` | 主伏/旁伏出伏点亮与左上角飞伏角标，主/变卦左上角日月及入库出库角标（不遮纳音） |
+| `lib/presentation/review/widgets/relation_overlay.dart`、`review_relation_toolbar.dart`、`review_page.dart` | 默认全盘隐藏日月线与入库/出库线，保留回头生/克小拱弧与动爻生克线；点击角标或关系条按需显示对应连线 |
+| `test/presentation/review/line_corner_badges_test.dart` | 飞伏生克、出伏判定及主/变卦角标聚合单元测试 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 9 个目标文件 0 问题；`line_corner_badges_test.dart`、`review_page_test.dart`、`relation_overlay_test.dart`、`return_relation_glyph_test.dart`、`tomb_and_mingyi_rules_test.dart` 53/53 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机打开「坎为水 → 坤为地」多动爻卦例验证：默认态隐藏日月线与出库线、保留回头生小拱弧、四列左上角微胶囊不挡纳音；点击二爻「日破」角标后单条高亮绘制「庚戌日 → 日破·冲脱」连线）
+- Identity: `2.0.6.88@e931af7e`（Dirty=YES，保留既有工作区未提交修改）
+- Last edited: 2026-12-02
+
+## GUAYAN-30DP-CORRIDORS-BIG-ARROWS — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/widgets/board_column_layout.dart` | 调整列宽至 `432dp`，左生走廊与右克走廊各宽 `30dp`，中间爻区右移避让旁伏与世/应 |
+| `lib/presentation/review/widgets/hexagram_line_cell.dart`、`review_hexagram_line_row.dart` | 支持 `textShiGap` 可配，主/变卦文本槽位等宽 `62dp`，动爻标记相对 `BoardColumnLayout` 定位 |
+| `lib/presentation/review/ordinary_relation_route.dart`、`widgets/relation_overlay.dart` | 弧线外凸适配 `30dp` 走廊，箭头放大至 `8.5×7dp` 并增加白色外描边 |
+| `pubspec.yaml` | FIX Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 5 个目标文件 0 问题；`ordinary_relation_routing_test.dart`、`relation_overlay_test.dart`、`return_relation_glyph_test.dart`、`review_page_test.dart` 52/52 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机打开多动爻卦例验证，截图 `review-corridors-30dp.png`）
+- Last edited: 2026-12-02
+
+## GUAYAN-MAIN-COLUMN-SHENG-KE-ARCS — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/ordinary_relation_route.dart` | 新增 `mainColumnArc`：主卦文本左侧走绿色左拱「生」弧线，右侧走红色右拱「克」弧线 |
+| `lib/presentation/review/widgets/relation_overlay.dart` | 常驻绘制全部动爻发出的「生/克」嵌套弧线，避让行中心点击焦点 |
+| `test/presentation/review/ordinary_relation_routing_test.dart` | 锁定 `mainColumnArc` 左生右克弧向与嵌套分轨 |
+| `pubspec.yaml` | FIX Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 2 个目标文件 0 问题；`ordinary_relation_routing_test.dart`、`relation_overlay_test.dart`、`return_relation_glyph_test.dart`、`review_page_test.dart` 52/52 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机打开多动爻卦例验证，截图 `review-main-left-right-arcs.png`）
+- Last edited: 2026-12-02
+
+## GUAYAN-RETURN-ARCH-UPGRADE — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/return_relation_glyph.dart` | 回头生/克改为变爻起笔（实心源点）→ 拱形贝塞尔弧线绕过动爻标记 → 实心箭头指回本位动爻 |
+| `lib/presentation/review/widgets/relation_overlay.dart` | 绘制变爻源点、清晰实心箭头与外侧空白区标签 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 更新回头生/克拱弧起止点、箭头方向与镜像布局回归用例 |
+| `pubspec.yaml` | FIX Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 2 个目标文件 0 问题；`return_relation_glyph_test.dart`、`relation_overlay_test.dart`、`relation_visual_protocol_test.dart`、`review_page_test.dart` 51/51 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机打开含回头关系卦例验证，截图 `review-return-arc.png`）
+- Last edited: 2026-12-02
+
+## GUAYAN-CASES-UI-UPGRADE — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/cases/widgets/case_archive_card.dart` | 卦例档案卡片（收藏高亮/暖金星标、主变卦与动爻胶囊、时间与审卦入口） |
+| `lib/presentation/cases/cases_page.dart` | 统一豆青胶囊筛选条、内置排序/批量/回收站工具条、接入档案卡片列表 |
+| `lib/presentation/casting/casting_page.dart` | 移除点击爻行弹出的「选择爻象」弹窗，仅切换行焦点 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 3 个目标文件 0 问题；`cases_page_test.dart` + `casting_page_test.dart` 27/27 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机安装并切至卦例页验证，截图 `cases-new.png`）
+- Last edited: 2026-12-02
+
+## GUAYAN-RELATIONS-UI-UPGRADE — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/relations/widgets/relation_filter_panel.dart` | 三段直选胶囊（全部/关系/状态）+ 可展开爻位（上～初单行）与分类筛选面板 |
+| `lib/presentation/relations/widgets/relation_ledger_card.dart` | 关系台账卡片：左侧 4dp 语义色条（生豆青/克暖红/状态青/手动铜金）、端点对齐与底部标签 |
+| `lib/presentation/relations/relations_page.dart` | 新增当前卦上下文条、胶囊「手动连线」入口、空状态重置引导及接入新筛选/卡片组件 |
+| `test/presentation/relation/relation_page_test.dart` | 适配三段直选分段按钮回归用例 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 3 个目标文件 0 问题；`relations_page_theme_test.dart`、`relation_page_test.dart`、`manual_relation_test.dart` 5/5 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机安装并切至关系页验证，截图 `relations-new.png`）
+- Last edited: 2026-12-02
+
+## GUAYAN-CASTING-UI-QUICK-ENTRY — 2026-12-02
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/casting/widgets/casting_question_row.dart` | 问事信息改为卡片内直接输入文本（去掉 4 字段弹窗） |
+| `lib/presentation/casting/widgets/six_yao_input_row.dart`、`six_yao_input_panel.dart` | 每行内直接提供「少阳/少阴/老阳/老阴」四个快选按钮，无需弹窗 |
+| `lib/presentation/casting/widgets/casting_generate_row.dart` | 新增 6 爻完成度底部进度条与就绪边框强调 |
+| `lib/presentation/casting/casting_page.dart` | 接入问事内联输入、行内快选自动推进与清空、收紧底部留白 |
+| `test/presentation/casting/casting_page_test.dart` | 更新为内联文本输入与每行四态快选回归用例 |
+| `pubspec.yaml` | FIX Counter `2.0.6+87 → 2.0.6+88` |
+
+- AUTOMATED: PASS（`flutter analyze` 4 个目标文件 0 问题；`test/presentation/casting/casting_page_test.dart` 25/25 全部通过）
+- VISUAL: PASS（`emulator-5554` 实机安装并重启验证：问事直接输入框 + 每行内四态快选按钮排版清晰无溢出；截图 `casting-inline-final.png`）
+- Identity: `2.0.6.88@e931af7e`（Dirty=YES，保留此前已有工作区改动，不标记 FINAL ACCEPTED）
+- Last edited: 2026-12-02
+
+## GUAYAN-ORDINARY-RELATION-ROUTING — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/ordinary_relation_route.dart` | 普通生克关系的卡片内沿路径与目标端箭头几何；同侧沿边直连，跨侧沿底边绕行 |
+| `presentation/review/ordinary_relation_direction_label.dart` | 从关系源/目标爻的地支解析五行，展示有向标签（如“土 → 金 · 土生金”） |
+| `presentation/review/widgets/relation_overlay.dart`、`review_page.dart`、`review_relation_toolbar.dart` | 单条选中普通生克关系后显示内沿箭线、来源端点、目标箭头及方向标签；保留原回头生克绘制 |
+| `test/presentation/review/ordinary_relation_routing_test.dart` | 验证同侧/跨侧绕行与源到目标方向标签 |
+| `pubspec.yaml` | FEATURE Counter `2.0.6+86 → 2.0.6+87` |
+
+- AUTOMATED: PASS（路径/箭头方向/“土 → 金 · 土生金”定向用例 3/3；5 个相关 Dart 文件定向 analyze 无问题；Debug APK 构建成功）
+- VISUAL: PASS（emulator-5554 安装 versionCode 87 / versionName 2.0.6.87；以动爻戌土生五爻申金的实际卦例选择“上→五”，看见绿色边缘线、上爻源点、五爻目标箭头；截图 `C:\Users\Heai\AppData\Local\Temp\guayan-v87-visual.png`）
+- Identity: `2.0.6.87@e931af7e`（Dirty=YES；保留本任务前已有的其他工作区改动，不标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RETURN-LINES-ONLY-FIX — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/widgets/relation_overlay.dart` | 移除普通生克线的路由、标签、箭头、锚点与避让绘制，只绘制回头生、回头克专属回环 |
+| `presentation/relations/widgets/relation_glyph.dart` | 普通关系仅保留文字；只有回头生、回头克绘制方向箭头 |
+| `presentation/review/review_page.dart`、`widgets/review_hexagram_result_table.dart`、`widgets/review_hexagram_line_row.dart`、`widgets/hexagram_line_cell.dart`、`widgets/review_time_card.dart` | 移除仅供普通生克路由使用的锚点与障碍框采集，保留回头关系爻象/行锚点 |
+| `relation_geometry.dart`、`relation_obstacle_map.dart`、`relation_render_plan.dart`、`relation_orthogonal_router.dart`、`relation_route_cache.dart`、`relation_label_placer.dart`、`relation_debug_painter.dart`、`routing/` | 删除普通生克连线专属路由、标签、避让、缓存与调试绘制模块 |
+| `test/presentation/review/` 路由、避障、普通线绘制测试；`test/presentation/relation/relation_glyph_test.dart`、`relation_overlay_test.dart` | 验证普通生克不再绘线、回头箭线仍可绘制且关系数据保留 |
+| `pubspec.yaml` | Process Counter `2.0.6+85 → 2.0.6+86` |
+
+- AUTOMATED: PASS（回头/关系 Glyph、Overlay、关系数据管线与审卦页面专项 56/56；全量 dart analyze exit 0，仅有既有 review_relation_toolbar 信息提示；v86 Debug APK 构建、资源核验、emulator-5554 覆盖安装与 versionCode/versionName 核对通过）
+- VISUAL: PASS（emulator-5554 实际卦例仍显示绿色回头生、红色回头克完整回环；12 条普通关系线已消失，关系记录仍为 14 条；截图 C:\Users\Heai\AppData\Local\Temp\guayan-v86-review-lower.png）
+- Identity: `2.0.6.86@e931af7`（Dirty=YES，不能标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RETURN-RELATION-FULL-LOOP-RESTORE — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/return_relation_glyph.dart` | 恢复本爻侧长线、完整半圆回环、回程段小箭头；绿色在上、红色在下，支持镜像方向 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定完整回环长度、起点/转弯边界、箭头方向尺寸、标签上下位置和镜像布局 |
+| `pubspec.yaml` | Process Counter `2.0.6+84 → 2.0.6+85` |
+
+- AUTOMATED: PASS（回头 Glyph、Overlay、视觉协议及关系路径专项 20/20；目标代码与测试 dart analyze 无问题；v85 Debug APK 构建并覆盖安装，versionCode 85 / versionName 2.0.6.85）
+- VISUAL: PASS（emulator-5554 实际打开含 14 条关系、同时含回头生和回头克的卦例；v85 显示本爻侧长线、完整半圆回环和回程段小箭头；截图 C:\Users\Heai\AppData\Local\Temp\guayan-v85-review-lower.png）
+- Identity: `2.0.6.85@e931af7`（Dirty=YES，不能标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RELATION-CROSSING-MASK-REMOVAL — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/widgets/relation_overlay.dart` | 删除交叉处透明挖空、关系选中淡化与回头箭线半透明内外描边，所有关系按原路径和语义色实绘 |
+| `presentation/review/routing/relation_crossing_gap.dart` | 删除已废弃的交叉挖空绘制工具 |
+| `presentation/review/relation_visual_tokens.dart`、`presentation/review/return_relation_glyph.dart` | 删除淡化与旧胶囊遮挡遗留参数 |
+| `test/presentation/review/relation_path_display_test.dart`、`test/presentation/review/relation_visual_protocol_test.dart` | 移除挖空/淡化效果旧断言，保留路线分流、颜色、方向和关系点击回归 |
+| `pubspec.yaml` | Process Counter `2.0.6+79 → 2.0.6+80` |
+
+- AUTOMATED: PARTIAL（审卦/关系绘制专项原记录 70/70；复查发现 v80 APK 缺少 Flutter 资源，之前的 APK 构建与安装证据无效）
+- VISUAL: PARTIAL（用户复核截图仍有浅色纱感；源码虽已删除挖空/淡化绘制，但 v80 的运行效果不能作为证据）
+- Identity: `2.0.6.80@e931af7e`（Dirty=YES，APK 验收证据撤回）
+- Last edited: 2026-11-16
+
+## GUAYAN-RELATION-STROKE-THINNING-FIX — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/relation_visual_tokens.dart` | 普通箭线由 2dp/2.5dp 收细至 1dp/1.5dp |
+| `presentation/review/return_relation_glyph.dart` | 回头关系线收细至 1dp，与普通关系线同宽 |
+| `test/presentation/review/relation_visual_protocol_test.dart`、`test/presentation/review/return_relation_glyph_test.dart` | 锁定普通/回头关系线统一细线宽 |
+| `pubspec.yaml` | Process Counter `2.0.6+80 → 2.0.6+81` |
+
+- AUTOMATED: PASS（关系绘制专项 31/31；Android Debug 构建成功，APK 含 Flutter kernel/assets，模拟器安装并启动，versionCode 81 / versionName 2.0.6.81）
+- VISUAL: PENDING（模拟器中的审卦页无排盘数据；尚未以含回头关系的实际盘面确认纱感是否消失）
+- Identity: `2.0.6.81@e931af7e`（Dirty=YES，不能标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RETURN-RELATION-STROKE-RESTORE — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/return_relation_glyph.dart` | 回头生、回头克线宽恢复至原来的 2dp；普通关系线、路径方向与箭头尺寸保持原状 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定回头关系 2dp 原线宽及生克线宽一致 |
+| `pubspec.yaml` | Process Counter `2.0.6+81 → 2.0.6+82` |
+
+- AUTOMATED: PASS（线宽回归先以 1dp 失败、恢复 2dp 后关系绘制专项 31/31；目标文件 analyze 无问题；官方 Flutter Debug APK 构建成功并含 Flutter kernel/assets，模拟器安装版本 2.0.6.82）
+- VISUAL: PENDING（需在含回头关系的实际排盘中复核）
+- Identity: `2.0.6.82@e931af7e`（Dirty=YES，不能标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RETURN-RELATION-RIBBON-RESTORE — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/return_relation_glyph.dart`、`presentation/review/widgets/relation_overlay.dart` | 按参考图恢复回头关系彩色内芯、外描边与箭头描边；保留 2dp 主线、原箭头尺寸和方向 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定回头线/箭头描边尺寸及颜色透明度协议 |
+| `pubspec.yaml` | Process Counter `2.0.6+82 → 2.0.6+83` |
+
+- AUTOMATED: PASS（关系绘制专项 31/31；3 个目标 Dart 文件 analyze 无问题；官方 Flutter Debug APK 构建成功且含 Flutter kernel/assets，模拟器已安装 2.0.6.83）
+- VISUAL: PENDING（需在含回头关系的实际排盘中与用户参考图逐项复核）
+- Identity: `2.0.6.83@e931af7e`（Dirty=YES，不能标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RETURN-ARROW-VERTICAL-RESTORE — 2026-11-16
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/return_relation_glyph.dart` | 回头生箭尖恢复到本爻上侧，回头克箭尖恢复到本爻下侧，避免两者退化为横向箭头 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定回头生向上、回头克向下的箭尖位置及关系线几何 |
+| `pubspec.yaml` | Process Counter `2.0.6+83 → 2.0.6+84` |
+
+- AUTOMATED: PENDING
+- VISUAL: PASS（emulator-5554 覆盖安装 v84 后，从本地卦例打开含回头生、回头克的实际盘面；截图确认回头生箭尖上挑、回头克箭尖下指，完整弧线及标签位置可辨）
+- Identity: `2.0.6.84@e931af7e`（Dirty=YES，不能标记 FINAL ACCEPTED）
+- Last edited: 2026-11-16
+
+## GUAYAN-RELATION-CONTENT-CLEARANCE-FIX — 2026-11-15
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/widgets/relation_overlay.dart` | 移除内容周围的路径淡化遮挡；排线路由只使用真实内容边界，不把整行空白单元当障碍；文本/爻象与行区域优先接收点击 |
+| `presentation/review/relation_render_plan.dart`、`presentation/review/relation_orthogonal_router.dart`、`presentation/review/relation_obstacle_map.dart` | 将文字、世应与爻象作为硬避让区域；普通关系箭线与内容保持 4dp 安全间距，选不到安全路线时不穿过内容 |
+| `presentation/review/return_relation_glyph.dart` | 回头箭线与本爻、变爻爻象各留 2dp 间距，保留箭头方向 |
+| `presentation/review/relation_visual_tokens.dart` | 删除遮挡羽化透明度参数 |
+| `test/presentation/review/relation_overlay_test.dart`、`test/presentation/review/relation_orthogonal_router_test.dart`、`test/presentation/review/relation_visual_protocol_test.dart`、`test/presentation/review/relation_path_display_test.dart` | 锁定真实内容避让、空白单元过滤、无安全路线时不穿过内容、点击区域不抢文本/爻位，以及遮挡参数移除 |
+| `pubspec.yaml` | Process Counter `2.0.6+78 → 2.0.6+79` |
+
+- AUTOMATED: PASS（审卦/关系绘制专项 73/73；目标文件静态分析无问题；v79 Debug APK 构建安装与版本映射通过）
+- VISUAL: PASS（Android 模拟器 1080×1920；多关系卦例中白色遮挡条已移除，箭线避开文字/世应/爻象，内容区域点击不再被箭线热区抢占；截图见 Codex visualization app-acceptance/review-final79.png）
+- Last edited: 2026-11-15
+
+## GUAYAN-RETURN-ARROW-DIRECTION-FIX — 2026-11-15
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/return_relation_glyph.dart` | 回头关系箭线从变爻边缘起笔，跨过本行后以箭尖落到本爻边缘；镜像布局仍按变爻→本爻定向 |
+| `test/presentation/review/return_relation_glyph_test.dart` | 锁定起点、目标箭尖、两种回头关系及镜像方向 |
+| `pubspec.yaml` | Process Counter `2.0.6+77 → 2.0.6+78` |
+
+- AUTOMATED: PASS（回头关系源/目标几何专测 6/6；审卦与关系绘图专项 68/68；方向领域专测 1/1；目标文件 analyze 无问题；Android v78 APK 构建、安装与版本映射通过）
+- VISUAL: PARTIAL（Android 模拟器复现含多条生克/回头关系的审卦图；回头箭头按变爻→本爻绘制，尖端朝向本爻；多条跨行线仍密集交错，整体易读性未达到清晰验收）
+- Identity: `2.0.6.78@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-15
+
+## GUAYAN-RELATION-OCCLUSION-BOUNDS-FIX — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/widgets/review_hexagram_line_row.dart`、`presentation/review/widgets/hexagram_line_cell.dart` | 关系端点、避让与淡化 GlobalKey 绑定实际文字 RenderBox，不再包含整行/整列及 Baseline 留白 |
+| `presentation/review/relation_visual_tokens.dart` | 将文字和爻象周围的路由留白由 5dp 收紧至 2dp |
+| `presentation/review/review_page.dart` | 为伏神、伏神纳音各自提供紧贴内容的绘制边界 |
+| `test/presentation/review/relation_content_bounds_test.dart`、`test/presentation/review/relation_obstacle_map_test.dart`、`test/presentation/review/review_page_test.dart` | 锁定遮挡框贴合内容、关系端点不含 Baseline 留白且路线安全留白为 2dp |
+| `pubspec.yaml` | Process Counter `2.0.6+76 → 2.0.6+77` |
+
+- AUTOMATED: PASS（关系绘制、端点/爻位布局与审卦专项 91/91；8 个目标 Dart 文件 analyze 无问题；v77 Debug APK 构建、安装与版本映射通过）
+- VISUAL: PASS（Android 模拟器 1080×1920；录入六爻产生含 6 条关系的实际卦例，文字/爻象保持清晰、完整回头箭头可辨；截图存于 Codex visualization app-acceptance/relations-arrows-v77.png）
+- Identity: `2.0.6.77@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-14
+
+## GUAYAN-RELATION-ARROW-OCCLUSION — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/widgets/relation_overlay.dart` | 保留整行布局框供路径路由避让，但只把实际文字、爻象、标签作为绘制淡化区域 |
+| `test/presentation/review/relation_overlay_test.dart` | 确认透明主/变卦单元留白不会把关系箭身压暗，实际内容仍保持保护 |
+| `pubspec.yaml` | Process Counter `2.0.6+75 → 2.0.6+76` |
+
+- AUTOMATED: PASS（审卦页面与关系绘制专项 78/78；目标文件 analyze 无问题；v76 Debug APK 构建、安装与版本映射通过）
+- VISUAL: PARTIAL（v76 模拟器审卦页加载正常；本机无当前卦例，0 条关系，无法目视确认箭线清晰度）
+- Identity: `2.0.6.76@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-14
+
+## GUAYAN-RELATION-ARROW-READABILITY — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/review/relation_render_plan.dart` | 生关系默认走左侧通道、克关系默认走右侧通道；同一来源同类多线仍交替分叉，并按标签/已占用路线避让 |
+| `presentation/review/routing/relation_crossing_gap.dart` | 为后绘制的交叉关系线在下层路线切出小段透明缺口 |
+| `presentation/review/widgets/relation_overlay.dart`、`presentation/review/relation_visual_tokens.dart` | 点击关系线或关系列表后高亮选中路线及两端锚点，并淡化其他关系；非线段区域仍可点爻/滚动 |
+| `presentation/review/review_page.dart` | 将箭头点击与关系列表选择接入同一选中/详情行为 |
+| `test/presentation/review/relation_path_display_test.dart` | 锁定生克分流、选择强调、交叉缺口、无交叉连续性和直接点线选择 |
+| `pubspec.yaml` | Process Counter `2.0.6+74 → 2.0.6+75` |
+
+- AUTOMATED: PASS（审卦页面 46/46；关系路由、线点击、交叉/标签避让、回头箭头与关系冻结专项 35/35；目标文件 analyze 无问题；v75 Debug APK 构建/安装通过）
+- VISUAL: PARTIAL（v75 模拟器确认关系页加载/导航正常；当前本地卦例为空，无法在实机截图中复核多条关系交叉效果）
+- Identity: `2.0.6.75@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-14
+
+## GUAYAN-FONT-SCALE-AUDIT — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/rules/rule_detail_page.dart`、`presentation/rules/knowledge_rule_detail_page.dart` | 规则详情主标题使用共享 18sp 标题字级，不再引用未定义的 `headlineSmall` |
+| `test/presentation/rules/rule_detail_page_test.dart`、`test/presentation/rules/knowledge_rule_detail_page_test.dart` | 锁定两类规则详情标题为 18sp |
+| `pubspec.yaml` | Process Counter `2.0.6+73 → 2.0.6+74` |
+
+- AUTOMATED: PASS（规则详情/知识规则详情/共享主题 3/3；变更文件 analyze 无问题；v74 Android Debug APK 构建并安装成功）
+- VISUAL: PASS（v74 模拟器对照排卦与规则库：共享 AppBar 18sp、卡片标题 16sp、说明 14sp、底部导航 10/12sp；高密度六爻内容保留 9–12sp）
+- Identity: `2.0.6.74@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-14
+
+## GUAYAN-SHARED-APP-UI-THEME — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `app/guayan_theme.dart` | 以排卦/审卦色板统一全局背景、文字、AppBar、卡片、输入框、按钮、开关与弹窗样式 |
+| `app/app.dart` | 将共享浅色主题应用到全部主页面与推入页面 |
+| `app/app_shell.dart`、`presentation/shared/module_placeholder.dart`、`presentation/training/training_page.dart` | 主导航统一使用主题 AppBar；关系和训练内容不再重复显示顶部栏标题 |
+| `presentation/rules/rule_editor_page.dart` | 取消独立米色与蓝色芯片，统一页面、卡片、字体、说明和操作控件 |
+| `presentation/relations/relations_page.dart` | 对齐标题字体、筛选控件、卡片表面和中性色 |
+| `presentation/cases/cases_page.dart`、`presentation/review/review_page.dart` | 共享页面底色 Token |
+| `test/app/guayan_theme_test.dart`、`test/presentation/relations_page_theme_test.dart`、`test/presentation/training_page_theme_test.dart`、`test/presentation/rules/rule_editor_page_test.dart` | 锁定全局色板/控件字级、主页面主题继承与单标题规则 |
+| `pubspec.yaml` | Process Counter `2.0.6+72 → 2.0.6+73` |
+
+- AUTOMATED: PASS（共享主题/编辑器/规则库/关系/训练/卦例定向 Widget 22/22；16 个目标 Dart 文件 analyze 无问题；Android Debug APK 构建成功）
+- VISUAL: PARTIAL（v73 APK 已安装并检查排卦、关系、训练；排卦和整体色板统一，关系/训练标题去重与截图仍有不一致，需进一步确认运行画面）
+- Identity: `2.0.6.73@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-14
+
+## GUAYAN-CUSTOM-RULES-UI-FLOW — 2026-11-14
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `presentation/rules/rule_folder_tree_page.dart` | 统一规则树页色板与空状态，新增创建自定义规则入口并保存后刷新列表 |
+| `presentation/rules/widgets/rule_folder_tree.dart` | 规则文件夹与规则项使用规则库的白色圆角卡片、浅边框与文字色板 |
+| `presentation/rules/rule_editor_page.dart` | 保存校验失败时显示错误提示，保持编辑页不退出 |
+| `test/presentation/rules/rule_folder_tree_page_test.dart` | 覆盖统一色板、自定义规则创建、保存与启停持久化 |
+| `pubspec.yaml` | Process Counter `2.0.6+71 → 2.0.6+72` |
+
+- AUTOMATED: PASS（定向 Widget/编辑器/保存边界/规则库 17 项；4 个目标 Dart 文件 analyze 无问题；v72 Debug APK 构建成功）
+- VISUAL: PASS（Android API 35 模拟器安装 v2.0.6.72；实际新建保存并删除测试规则，页面留在空状态，卡片与留白显示正常）
+- Identity: `2.0.6.72@e931af7e`（Dirty=YES，未做正式验收签署）
+- Last edited: 2026-11-14 18:12:00 +08:00
+
 ## GUAYAN-RULES-LIBRARY-STYLE — 2026-11-14
 
 | 文件/目录 | 职责 |

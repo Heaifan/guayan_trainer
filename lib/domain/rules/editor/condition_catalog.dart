@@ -55,6 +55,20 @@ class RuleConditionCatalog {
     ..._runtime('branch_harms', '害', '关系', RuleConditionShape.relation),
     ..._runtime('branch_breaks', '破', '关系', RuleConditionShape.relation),
     ..._runtime('structure_formed', '成结构', '结构', RuleConditionShape.property),
+    ..._runtime('always', '恒成立', '通用', RuleConditionShape.state),
+    ..._runtime('position_is', '爻位为', '属性', RuleConditionShape.property),
+    ..._runtime('moving_is', '动静为', '属性', RuleConditionShape.property),
+    ..._runtime('trigram_is', '卦象为', '卦象', RuleConditionShape.property),
+    ..._runtime('has_branch', '含地支', '卦象', RuleConditionShape.property),
+    ..._runtime('in_san_he', '逢三合', '结构', RuleConditionShape.state),
+    ..._runtime('hua_jue', '化绝', '状态', RuleConditionShape.state),
+    ..._runtime('chu_ku', '已出库', '状态', RuleConditionShape.state),
+    ..._runtime('fei_fu', '有伏神', '飞伏', RuleConditionShape.state),
+    ..._runtime('tomb_san_he', '库逢三合', '结构', RuleConditionShape.property),
+    ..._runtime('rank_is', '卦位为', '卦象', RuleConditionShape.property),
+    ..._runtime('missing_element', '缺五行', '卦象', RuleConditionShape.property),
+    ..._runtime('guashen_palace', '卦身临宫', '卦象', RuleConditionShape.property),
+    ..._runtime('strength_is', '旺衰为', '旺衰', RuleConditionShape.property),
   ];
 
   static List<RuleConditionDescriptor> search(String query) {

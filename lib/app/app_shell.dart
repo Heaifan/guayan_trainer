@@ -181,6 +181,7 @@ class AppShellState extends State<AppShell> {
         latestCase: _latestCase,
         annotationStore: _relationAnnotations,
         manualStore: _manualRelations,
+        showSectionTitle: false,
       ),
       3 => CasesPage(
         repository: _caseRepository,

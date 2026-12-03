@@ -22,9 +22,16 @@ class RelationDisplayModel {
   String get title => record.title;
   bool get isOrdinaryWuxing =>
       type == RelationType.sheng || type == RelationType.ke;
+  bool get isChongHe =>
+      type == RelationType.liuChong ||
+      type == RelationType.liuHe ||
+      type == RelationType.huiTouChong ||
+      type == RelationType.huiTouHe;
   bool get isSpecial => switch (type) {
     RelationType.huiTouSheng ||
     RelationType.huiTouKe ||
+    RelationType.huiTouChong ||
+    RelationType.huiTouHe ||
     RelationType.flyingGeneratesHidden ||
     RelationType.flyingOvercomesHidden ||
     RelationType.hiddenGeneratesFlying ||
@@ -66,6 +73,7 @@ Map<String, int> relationFilterCounts(Iterable<RelationRecord> records) {
   return {
     '全部': models.length,
     '生克': models.where((model) => model.isOrdinaryWuxing).length,
+    '冲合': models.where((model) => model.isChongHe).length,
     '特殊': models.where((model) => model.isSpecial).length,
   };
 }
@@ -73,15 +81,22 @@ Map<String, int> relationFilterCounts(Iterable<RelationRecord> records) {
 bool _isReviewRendererType(RelationType type) => switch (type) {
   RelationType.sheng ||
   RelationType.ke ||
+  RelationType.liuChong ||
+  RelationType.liuHe ||
   RelationType.huiTouSheng ||
-  RelationType.huiTouKe => true,
+  RelationType.huiTouKe ||
+  RelationType.huiTouChong ||
+  RelationType.huiTouHe => true,
   _ => false,
 };
 
 String _category(RelationType type) => switch (type) {
   RelationType.sheng || RelationType.ke => '生克',
+  RelationType.liuChong || RelationType.liuHe => '冲合',
   RelationType.huiTouSheng ||
   RelationType.huiTouKe ||
+  RelationType.huiTouChong ||
+  RelationType.huiTouHe ||
   RelationType.flyingGeneratesHidden ||
   RelationType.flyingOvercomesHidden ||
   RelationType.hiddenGeneratesFlying ||
@@ -104,6 +119,10 @@ List<String> _evidence(RelationType type, RelationRecord record) {
   return switch (type) {
     RelationType.huiTouSheng => ['变爻生同位原动爻', '原动爻得助，保留主动作用资格'],
     RelationType.huiTouKe => ['变爻克同位原动爻', '原动爻受制，主动生克已被抑制'],
+    RelationType.huiTouChong => ['变爻冲同位原动爻', '变爻与原动爻地支六冲'],
+    RelationType.huiTouHe => ['变爻合同位原动爻', '变爻与原动爻地支六合'],
+    RelationType.liuChong => ['两爻地支六冲'],
+    RelationType.liuHe => ['两爻地支六合'],
     RelationType.flyingGeneratesHidden => ['飞神生伏神', '生扶证据，不自动出伏'],
     RelationType.flyingOvercomesHidden => ['飞神克伏神', '飞神压制证据，不自动永久封锁'],
     RelationType.hiddenGeneratesFlying => ['伏神生飞神', '飞伏作用事实，不直接决定出伏'],

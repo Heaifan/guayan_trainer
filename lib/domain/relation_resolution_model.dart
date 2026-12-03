@@ -13,6 +13,7 @@ abstract final class RelationResolutionReason {
   static const movingPairCombinedSource = 'MOVING_PAIR_COMBINED_SOURCE';
   static const calendarCombinedSource = 'CALENDAR_COMBINED_SOURCE';
   static const emptyCombination = 'EMPTY_COMBINATION';
+  static const clashedCombination = 'CLASHED_COMBINATION';
 }
 
 class RelationCandidate {

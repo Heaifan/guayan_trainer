@@ -21,13 +21,14 @@ void main() {
     await tester.pump();
 
     expect(find.text('系统规则'), findsWidgets);
-    expect(find.text('共 10 个知识规则'), findsOneWidget);
+    expect(find.text('共 17 个知识规则'), findsOneWidget);
     expect(find.text('旬空'), findsOneWidget);
     expect(find.text('通用判法'), findsOneWidget);
     expect(find.text('common.line.1.xun_kong'), findsNothing);
     await tester.drag(find.byType(ListView), const Offset(0, -600));
     await tester.pump();
-    expect(find.text('考试取象'), findsOneWidget);
+    expect(find.text('审卦判法'), findsOneWidget);
+    expect(find.text('考试取象'), findsNothing);
 
     await tester.drag(find.byType(ListView), const Offset(0, 600));
     await tester.pump();

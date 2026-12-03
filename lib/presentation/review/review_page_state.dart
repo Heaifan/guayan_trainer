@@ -396,7 +396,9 @@ bool _matchesReviewFilter(RelationInstance relation, String filter) =>
             relation.type == RelationType.huiTouKe,
       '冲合' =>
         relation.type == RelationType.liuChong ||
-            relation.type == RelationType.liuHe,
+            relation.type == RelationType.liuHe ||
+            relation.type == RelationType.huiTouChong ||
+            relation.type == RelationType.huiTouHe,
       '月日' =>
         relation.source is MonthEndpoint ||
             relation.source is DayEndpoint ||
@@ -405,7 +407,9 @@ bool _matchesReviewFilter(RelationInstance relation, String filter) =>
       '动变' =>
         relation.type == RelationType.dongBian ||
             relation.type == RelationType.huiTouSheng ||
-            relation.type == RelationType.huiTouKe,
+            relation.type == RelationType.huiTouKe ||
+            relation.type == RelationType.huiTouChong ||
+            relation.type == RelationType.huiTouHe,
       '库' => false,
       _ => true,
     };

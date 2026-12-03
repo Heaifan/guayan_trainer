@@ -15,6 +15,7 @@ class TrainingPage extends StatelessWidget {
       title: '训练',
       description: '旧卦眼的学习与训练能力将在后续阶段统一迁移到这里。',
       features: ['学习', '练习', '测试', '错题', '进度'],
+      showTitle: false,
     );
   }
 }

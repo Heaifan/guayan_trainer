@@ -9,6 +9,7 @@ import '../domain/calendar/store/calendar_data_store.dart';
 import '../domain/calendar/store/stored_solar_term_provider.dart';
 import '../services/calendar/casting_calendar_service.dart';
 import 'app_shell.dart';
+import 'guayan_theme.dart';
 
 /// 卦眼 2.0 应用根组件。
 ///
@@ -43,11 +44,7 @@ class _GuayanAppState extends State<GuayanApp> {
     return MaterialApp(
       title: AppInfo.appName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Color(AppInfo.seedColor)),
-        scaffoldBackgroundColor: const Color(0xFFFAF7F2),
-      ),
+      theme: GuayanTheme.light,
       home: FutureBuilder<CastingCalendarService>(
         future: _calendarService,
         builder: (context, snapshot) {

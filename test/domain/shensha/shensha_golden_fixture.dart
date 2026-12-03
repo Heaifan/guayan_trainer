@@ -6,7 +6,7 @@ const goldenShenShaContext = ShenShaContext(
   dayGanZhi: '癸巳',
   hourGanZhi: '壬戌',
   shiPosition: 4,
-  shiIsYang: false,
+  shiIsYang: true,
 );
 
 const goldenDateMonthDayExpected = <String, String>{

@@ -59,7 +59,8 @@ class CastingCalendarService {
         dayGanZhi: snapshot.dayGanZhi,
         hourGanZhi: hourGanZhi,
         shiPosition: hexagram.shiPosition,
-        shiIsYang: hexagram.isYangAt(hexagram.shiPosition),
+        // 对齐明易文化卦身口径：按自上而下对称位 (7 - shiPosition) 的阴阳起午/子
+        shiIsYang: hexagram.isYangAt(7 - hexagram.shiPosition),
       ),
     );
     return snapshot.copyWith(shenShaResults: results);

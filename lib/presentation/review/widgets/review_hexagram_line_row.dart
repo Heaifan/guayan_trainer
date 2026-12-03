@@ -5,7 +5,11 @@ import '../../../domain/casting/double_fucang.dart';
 import '../../../domain/line_state.dart';
 import '../../../presentation/shared/moving_marker.dart';
 import '../../../presentation/shared/yao_glyph.dart';
+import '../hua_jue_relations.dart';
+import '../jin_tui_shen.dart';
+import '../line_corner_badges.dart';
 import '../review_page_state.dart';
+import 'corner_badge_strip.dart';
 import 'line_identity_text.dart';
 import 'board_column_layout.dart';
 import 'hexagram_line_cell.dart';
@@ -27,24 +31,38 @@ class ReviewHexagramLineRow extends StatelessWidget {
     required this.line,
     this.selected = false,
     this.onTap,
-    this.mainAnchorKey,
-    this.changedAnchorKey,
     this.mainYaoAnchorKey,
     this.changedYaoAnchorKey,
     this.rowKey,
-    this.obstacleKeys = const {},
+    this.cornerBadges = const LineRowCornerBadges(),
+    this.showHiddenBadges = false,
+    this.isBadgeSelected,
+    this.onBadgeTap,
+    this.jinTuiLink,
+    this.jinTuiSelected = false,
+    this.onJinTuiTap,
+    this.huaJueLink,
+    this.huaJueSelected = false,
+    this.onHuaJueTap,
   });
 
   final ReviewLineView line;
   final bool selected;
   final VoidCallback? onTap;
-  /// 普通生克使用正文锚点；回头生克单独使用真实爻象锚点。
-  final GlobalKey? mainAnchorKey;
-  final GlobalKey? changedAnchorKey;
+
   final GlobalKey? mainYaoAnchorKey;
   final GlobalKey? changedYaoAnchorKey;
   final GlobalKey? rowKey;
-  final Map<String, GlobalKey> obstacleKeys;
+  final LineRowCornerBadges cornerBadges;
+  final bool showHiddenBadges;
+  final bool Function(LineCornerBadge badge)? isBadgeSelected;
+  final ValueChanged<LineCornerBadge>? onBadgeTap;
+  final JinTuiLink? jinTuiLink;
+  final bool jinTuiSelected;
+  final ValueChanged<JinTuiLink>? onJinTuiTap;
+  final HuaJueLink? huaJueLink;
+  final bool huaJueSelected;
+  final ValueChanged<HuaJueLink>? onHuaJueTap;
 
   static const double _designW = BoardColumnLayout.width;
   static const double _rowH = 44;
@@ -73,7 +91,6 @@ class ReviewHexagramLineRow extends StatelessWidget {
             _spiritBaseline,
             width: BoardColumnLayout.sixSpiritWidth,
             slotKey: Key('six_spirit_slot_${line.position}'),
-            obstacleKey: obstacleKeys['six_spirit_slot_${line.position}'],
           ),
           if (line.hiddenSpirit1 != null || line.hiddenSpirit2 != null) ...[
             if (line.hiddenSpirit1 != null)
@@ -83,8 +100,6 @@ class ReviewHexagramLineRow extends StatelessWidget {
                 _hiddenStyle,
                 _spiritBaseline,
                 width: BoardColumnLayout.primaryHiddenWidth,
-                obstacleKey:
-                    obstacleKeys['legacy_hidden_slot_${line.position}_0'],
               ),
             if (line.hiddenSpirit2 != null)
               _leftText(
@@ -93,32 +108,28 @@ class ReviewHexagramLineRow extends StatelessWidget {
                 _hiddenStyle,
                 _spiritBaseline,
                 width: BoardColumnLayout.oppositeHiddenWidth,
-                obstacleKey:
-                    obstacleKeys['legacy_hidden_slot_${line.position}_1'],
               ),
           ],
           for (var i = 0; i < line.hiddenSpiritFacts.length && i < 2; i++)
             _hiddenIdentity(
               BoardColumnLayout.primaryHiddenLeft + i * 44,
               line.hiddenSpiritFacts[i],
-                index: i,
-                key: Key('hidden_slot_${line.position}_$i'),
-                obstacleKey: obstacleKeys['hidden_slot_${line.position}_$i'],
+              index: i,
+              key: Key('hidden_slot_${line.position}_$i'),
             ),
           if (line.primaryHidden != null)
             _hiddenPalaceIdentity(
               BoardColumnLayout.primaryHiddenLeft,
               line.primaryHidden!,
+              slotBadge: cornerBadges.primaryHidden,
               key: Key('main_hidden_slot_${line.position}'),
-              obstacleKey: obstacleKeys['main_hidden_slot_${line.position}'],
             ),
           if (line.oppositeHidden != null)
             _hiddenPalaceIdentity(
               BoardColumnLayout.oppositeHiddenLeft,
               line.oppositeHidden!,
+              slotBadge: cornerBadges.oppositeHidden,
               key: Key('opposite_hidden_slot_${line.position}'),
-              obstacleKey:
-                  obstacleKeys['opposite_hidden_slot_${line.position}'],
             ),
 
           // 主卦与变卦复用同一固定 Cell，避免弹性空白改变爻象位置。
@@ -126,47 +137,138 @@ class ReviewHexagramLineRow extends StatelessWidget {
             left: BoardColumnLayout.mainTextLeft,
             top: 0,
             child: SizedBox(
-              child: KeyedSubtree(
-                key: obstacleKeys['main_line_cell_${line.position}'],
-                child: HexagramLineCell(
+              child: HexagramLineCell(
                 key: Key('main_line_cell_${line.position}'),
                 text: line.mainPrimary,
                 identity: line.identity,
                 naYin: line.displayExtra,
                 naYinKey: Key('main_nayin_${line.position}'),
-                naYinObstacleKey:
-                    obstacleKeys['main_nayin_obstacle_${line.position}'],
                 onNaYinTap: onTap,
                 textContentKey: Key('main_text_${line.position}'),
                 shiYing: line.shiYing,
+                textWidth: BoardColumnLayout.mainTextWidth,
+                textShiGap: BoardColumnLayout.rightCorridorWidth,
                 shiYingKey: Key('shi_ying_${line.position}'),
-                shiYingObstacleKey:
-                    obstacleKeys['main_shi_ying_obstacle_${line.position}'],
                 yaoKey: Key('yao_glyph_${line.position}'),
                 textKey: Key('main_text_slot_${line.position}'),
-                textAnchorKey: mainAnchorKey,
                 shiYingSlotKey: Key('main_shi_ying_slot_${line.position}'),
                 yaoSlotKey: Key('main_yao_slot_${line.position}'),
                 yaoAnchorKey: mainYaoAnchorKey,
                 yaoKind: _mainYaoKind,
-                ),
+                badges: cornerBadges.mainBadges,
+                isBadgeSelected: isBadgeSelected,
+                onBadgeTap: onBadgeTap,
               ),
             ),
           ),
           // 动爻标记
           if (line.movementType.isMoving)
             Positioned(
-              left: 260 - MovingMarker.markerSize / 2,
+              left: BoardColumnLayout.movingMarkerCenterX - MovingMarker.markerSize / 2,
               top: _yaoCenterY - MovingMarker.markerSize / 2,
               width: MovingMarker.markerSize,
               height: MovingMarker.markerSize,
-            child: KeyedSubtree(
-              key: obstacleKeys['moving_marker_${line.position}'],
               child: MovingMarker(
-              key: Key('moving_marker_${line.position}'),
-              isYin: line.movementType == MovementType.laoYang,
+                key: Key('moving_marker_${line.position}'),
+                isYin: line.movementType == MovementType.laoYang,
               ),
             ),
+          // 化进神 / 化退神行内胶囊（紧贴 ○/× 上方）
+          if (line.movementType.isMoving && jinTuiLink != null)
+            Positioned(
+              left: BoardColumnLayout.movingMarkerCenterX - 15,
+              top: 1.5,
+              width: 30,
+              child: Center(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onJinTuiTap == null
+                      ? null
+                      : () => onJinTuiTap!(jinTuiLink!),
+                  child: Container(
+                    key: Key('jin_tui_pill_${line.position}'),
+                    height: 11.5,
+                    padding: const EdgeInsets.symmetric(horizontal: 3.5),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: jinTuiSelected
+                          ? (jinTuiLink!.isJin
+                                ? const Color(0xFF16A34A)
+                                : const Color(0xFFDC2626))
+                          : (jinTuiLink!.isJin
+                                ? const Color(0xFFECFDF5)
+                                : const Color(0xFFFEF2F2)),
+                      borderRadius: BorderRadius.circular(5.75),
+                      border: Border.all(
+                        color: jinTuiLink!.isJin
+                            ? const Color(0xFF16A34A)
+                            : const Color(0xFFDC2626),
+                        width: jinTuiSelected ? 1.0 : 0.75,
+                      ),
+                    ),
+                    child: Text(
+                      jinTuiLink!.pillLabel,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 7.0,
+                        fontWeight: FontWeight.w700,
+                        color: jinTuiSelected
+                            ? Colors.white
+                            : (jinTuiLink!.isJin
+                                  ? const Color(0xFF15803D)
+                                  : const Color(0xFFDC2626)),
+                        height: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+          // 化绝行内胶囊（与进退神互斥，紧贴 ○/× 上方）
+          if (line.movementType.isMoving &&
+              jinTuiLink == null &&
+              huaJueLink != null)
+            Positioned(
+              left: BoardColumnLayout.movingMarkerCenterX - 15,
+              top: 1.5,
+              width: 30,
+              child: Center(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onHuaJueTap == null
+                      ? null
+                      : () => onHuaJueTap!(huaJueLink!),
+                  child: Container(
+                    key: Key('hua_jue_pill_${line.position}'),
+                    height: 11.5,
+                    padding: const EdgeInsets.symmetric(horizontal: 3.5),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: huaJueSelected
+                          ? const Color(0xFF475569)
+                          : const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(5.75),
+                      border: Border.all(
+                        color: const Color(0xFF475569),
+                        width: huaJueSelected ? 1.0 : 0.75,
+                      ),
+                    ),
+                    child: Text(
+                      huaJueLink!.pillLabel,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 7.0,
+                        fontWeight: FontWeight.w700,
+                        color: huaJueSelected
+                            ? Colors.white
+                            : const Color(0xFF334155),
+                        height: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
 
           Positioned(
@@ -174,36 +276,32 @@ class ReviewHexagramLineRow extends StatelessWidget {
             left: BoardColumnLayout.changedYaoLeft,
             top: 0,
             child: SizedBox(
-              child: KeyedSubtree(
-                key: obstacleKeys['changed_line_cell_${line.position}'],
-                child: HexagramLineCell(
+              child: HexagramLineCell(
                 key: Key('changed_line_cell_${line.position}'),
                 text: line.changed?.primaryLabel ?? '',
                 identity: line.changed?.identity,
                 naYin: line.changed?.displayExtra,
                 naYinKey: Key('changed_nayin_${line.position}'),
-                naYinObstacleKey:
-                    obstacleKeys['changed_nayin_obstacle_${line.position}'],
                 onNaYinTap: onTap,
                 textContentKey: Key('changed_text_${line.position}'),
                 shiYing: line.changedShiYing,
+                textWidth: BoardColumnLayout.changedTextWidth,
                 yaoShiGap: BoardColumnLayout.changedYaoShiGap,
                 shiYingKey: Key('changed_shi_ying_${line.position}'),
-                shiYingObstacleKey:
-                    obstacleKeys['changed_shi_ying_obstacle_${line.position}'],
                 yaoKey: Key('changed_yao_glyph_${line.position}'),
                 textKey: Key('changed_text_slot_${line.position}'),
-                textAnchorKey: changedAnchorKey,
                 shiYingSlotKey: Key('changed_shi_ying_slot_${line.position}'),
                 yaoSlotKey: Key('changed_yao_slot_${line.position}'),
                 yaoAnchorKey: changedYaoAnchorKey,
                 reverse: true,
+                badges: cornerBadges.changedBadges,
+                isBadgeSelected: isBadgeSelected,
+                onBadgeTap: onBadgeTap,
                 yaoKind: line.changed?.movementType == null
                     ? null
                     : line.changed!.isVoid
                     ? YaoKind.voidYao
                     : (line.changed!.isYang ? YaoKind.yang : YaoKind.yin),
-                ),
               ),
             ),
           ),
@@ -242,7 +340,6 @@ class ReviewHexagramLineRow extends StatelessWidget {
     double? width,
     Key? textKey,
     Key? slotKey,
-    Key? obstacleKey,
   }) {
     return Positioned(
       key: slotKey,
@@ -250,16 +347,13 @@ class ReviewHexagramLineRow extends StatelessWidget {
       width: width,
       top: 0,
       bottom: 0,
-      child: KeyedSubtree(
-        key: obstacleKey,
-        child: Align(
-          // 有列宽封顶时左对齐（列左缘即文本起点），否则按内容自适应。
-          alignment: width == null ? Alignment.topCenter : Alignment.topLeft,
-          child: Baseline(
-            baseline: baseline,
-            baselineType: TextBaseline.alphabetic,
-            child: Text(text, key: textKey, maxLines: 1, style: style),
-          ),
+      child: Align(
+        // 有列宽封顶时左对齐（列左缘即文本起点），否则按内容自适应。
+        alignment: width == null ? Alignment.topCenter : Alignment.topLeft,
+        child: Baseline(
+          baseline: baseline,
+          baselineType: TextBaseline.alphabetic,
+          child: Text(text, key: textKey, maxLines: 1, style: style),
         ),
       ),
     );
@@ -270,7 +364,6 @@ class ReviewHexagramLineRow extends StatelessWidget {
     FushenResult result, {
     required int index,
     Key? key,
-    Key? obstacleKey,
   }) {
     return Positioned(
       key: key,
@@ -278,9 +371,7 @@ class ReviewHexagramLineRow extends StatelessWidget {
       width: 42,
       top: 0,
       bottom: 0,
-      child: KeyedSubtree(
-        key: obstacleKey,
-        child: Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -312,7 +403,6 @@ class ReviewHexagramLineRow extends StatelessWidget {
             ),
           ),
         ],
-        ),
       ),
     );
   }
@@ -320,50 +410,82 @@ class ReviewHexagramLineRow extends StatelessWidget {
   Widget _hiddenPalaceIdentity(
     double left,
     HiddenPalaceLine line, {
+    required HiddenSlotBadge slotBadge,
     Key? key,
-    Key? obstacleKey,
   }) {
+    final emerged = showHiddenBadges && slotBadge.emerged;
+    final visibleBadge = showHiddenBadges ? slotBadge.badge : null;
     return Positioned(
       key: key,
       left: left,
       width: 42,
       top: 0,
       bottom: 0,
-      child: KeyedSubtree(
-        key: obstacleKey,
-        child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Baseline(
-            key: Key('hidden_text_slot_${this.line.position}_palace'),
-            baseline: _spiritBaseline,
-            baselineType: TextBaseline.alphabetic,
-            child: LineIdentityText.buildText(
-              ReviewLineIdentity(
-                relative: line.relative.label,
-                ganZhi: line.ganZhi,
-                element: line.element.label,
+          if (emerged)
+            Positioned(
+              left: -2,
+              right: 0,
+              top: 6,
+              bottom: 3,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFBEB),
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(
+                    color: const Color(0xFFFCD34D),
+                    width: 0.65,
+                  ),
+                ),
               ),
-              compact: true,
-              style: _hiddenStyle,
             ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Baseline(
+                key: Key('hidden_text_slot_${this.line.position}_palace'),
+                baseline: _spiritBaseline,
+                baselineType: TextBaseline.alphabetic,
+                child: LineIdentityText.buildText(
+                  ReviewLineIdentity(
+                    relative: line.relative.label,
+                    ganZhi: line.ganZhi,
+                    element: line.element.label,
+                  ),
+                  compact: true,
+                  style: emerged ? _hiddenEmergedStyle : _hiddenStyle,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Semantics(
+                key: Key('hidden_nayin_${this.line.position}_palace'),
+                label: '纳音：${line.naYin}',
+                hint: '伏藏 ${this.line.position}爻，可点击查看备注',
+                button: true,
+                onTap: onTap,
+                child: Baseline(
+                  baseline: 10,
+                  baselineType: TextBaseline.alphabetic,
+                  child: Text(line.naYin, style: _naYinStyle),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 2),
-          Semantics(
-            key: Key('hidden_nayin_${this.line.position}_palace'),
-            label: '纳音：${line.naYin}',
-            hint: '伏藏 ${this.line.position}爻，可点击查看备注',
-            button: true,
-            onTap: onTap,
-            child: Baseline(
-              baseline: 10,
-              baselineType: TextBaseline.alphabetic,
-              child: Text(line.naYin, style: _naYinStyle),
+          if (visibleBadge != null)
+            Positioned(
+              left: -1,
+              top: 0.5,
+              child: CornerBadgeStrip(
+                badges: [visibleBadge],
+                maxVisible: 1,
+                isSelected: isBadgeSelected,
+                onBadgeTap: onBadgeTap,
+              ),
             ),
-          ),
         ],
-        ),
       ),
     );
   }
@@ -379,6 +501,13 @@ class ReviewHexagramLineRow extends StatelessWidget {
     fontSize: 9,
     fontWeight: FontWeight.w400,
     color: Color(0xFF71838B),
+    height: 1.2,
+  );
+
+  static const TextStyle _hiddenEmergedStyle = TextStyle(
+    fontSize: 9,
+    fontWeight: FontWeight.w700,
+    color: Color(0xFF243744),
     height: 1.2,
   );
 
