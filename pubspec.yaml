@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.0.6+98
+version: 3.0.0+38
 
 environment:
   sdk: ^3.11.5
@@ -41,6 +41,7 @@ dependencies:
   file_picker: ^8.3.7
 
 dev_dependencies:
+  crypto: ^3.0.7
   flutter_test:
     sdk: flutter
 
@@ -66,6 +67,8 @@ flutter:
   # 不存在「内置年份走 Dart 常量」的第二套体系。
   assets:
     - assets/calendar/
+    - assets/shensha/standard.v1.json
+    - assets/shensha/bazi.v1.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/hexagram_case.dart';
+import '../../domain/calendar_snapshot.dart';
 import '../../domain/line_state.dart';
 import '../../domain/rule_execution_context.dart';
 import '../../domain/rules/packages/global_rule_pack_registry.dart';
 import '../../domain/rules/packages/rule_package_store.dart';
+import '../../domain/rules/natural_rules/natural_rule_runtime.dart';
+import '../../domain/rules/natural_rules/natural_rule_store.dart';
+import '../../domain/rules/natural_rules/natural_system_rules.dart';
+import '../../domain/rules/library/natural_rule_access.dart';
+import '../../domain/rules/library/rule_library_store.dart';
 import '../../domain/casting/casting_engine.dart';
 import '../../domain/calendar/day/ganzhi_day.dart';
 import '../../domain/tian_gan.dart';
@@ -45,6 +51,7 @@ class CastingPage extends StatefulWidget {
     this.onGenerated,
     this.onSelectTab,
     this.globalRegistry,
+    this.modeSwitch,
   });
 
   /// 初始草稿；null 时按 [useDemoDraft] 决定是否使用视觉定稿演示草稿。
@@ -65,6 +72,7 @@ class CastingPage extends StatefulWidget {
   final ValueChanged<HexagramCase>? onGenerated;
   final ValueChanged<int>? onSelectTab;
   final GlobalRulePackRegistry? globalRegistry;
+  final Widget? modeSwitch;
 
   @override
   State<CastingPage> createState() => _CastingPageState();
@@ -90,8 +98,8 @@ class _CastingPageState extends State<CastingPage> {
   @override
   void initState() {
     super.initState();
-    _globalRegistry = widget.globalRegistry ??
-        GlobalRulePackRegistry(RulePackageStore());
+    _globalRegistry =
+        widget.globalRegistry ?? GlobalRulePackRegistry(RulePackageStore());
     _loadGlobalPacks();
     _repository = widget.repository ?? InMemoryDraftRepository();
     final isDemo = widget.initialDraft == null && widget.useDemoDraft;
@@ -199,9 +207,23 @@ class _CastingPageState extends State<CastingPage> {
     final chart = CastingEngine.cast([
       for (final line in input) line.movementType,
     ], dayGan: dayGan);
-    final calendarForCase = calendar == null
-        ? null
-        : widget.calendarService!.withHexagram(calendar, chart.original);
+    CalendarSnapshot? calendarForCase;
+    try {
+      calendarForCase = calendar == null
+          ? null
+          : await widget.calendarService!.withCustomHexagram(
+              calendar,
+              chart.original,
+            );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('神煞计算失败：$error')));
+      }
+      return;
+    }
+    if (!mounted) return;
     final caseLines = [
       for (final line in chart.lines)
         LineState(
@@ -217,20 +239,40 @@ class _CastingPageState extends State<CastingPage> {
       category: _questionTitle,
       lines: caseLines,
       createdAt: castingAt,
-      ruleContext: RuleExecutionContext(
-        [_ruleRef],
-        packRefs: _globalRegistry.enabledPackRefs,
-      ),
+      ruleContext: RuleExecutionContext([
+        _ruleRef,
+      ], packRefs: _globalRegistry.enabledPackRefs),
       calendar: calendarForCase,
     );
-    _update(() {
-      _generated = true;
-      _regenerateNeeded = false;
-      _generatedCase = generated;
-    });
-    final caseRepository = widget.caseRepository ?? await JsonCaseRepository.open();
-    await GeneratedCaseRecorder(caseRepository).record(generated, chart);
-    widget.onGenerated?.call(generated);
+    final caseRepository =
+        widget.caseRepository ?? await JsonCaseRepository.open();
+    try {
+      final ruleStore = NaturalRuleStore();
+      await ruleStore.load();
+      final index = await RuleLibraryStore().load();
+      final record = await GeneratedCaseRecorder(caseRepository).record(
+        generated,
+        chart,
+        naturalRuntime: NaturalRuleRuntime(
+          ruleStore,
+          systemRules: NaturalSystemRules.common(),
+          allowedRuleIds: enabledNaturalRuleIds(index, ruleStore.rules),
+        ),
+      );
+      if (!mounted) return;
+      final saved = record.toHexagramCase();
+      _update(() {
+        _generated = true;
+        _regenerateNeeded = false;
+        _generatedCase = saved;
+      });
+      widget.onGenerated?.call(saved);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('规则计算失败：$error')));
+    }
   }
 
   void _selectLineFocus(int position) {
@@ -241,6 +283,7 @@ class _CastingPageState extends State<CastingPage> {
     return showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
+      isScrollControlled: true,
       builder: (_) => TimeEditorSheet(
         initial: _castingTime,
         onSave: _saveTime,
@@ -294,7 +337,10 @@ class _CastingPageState extends State<CastingPage> {
         bottom: false,
         child: Column(
           children: [
-            CastingAppBar(onSelectTab: widget.onSelectTab),
+            CastingAppBar(
+              onSelectTab: widget.onSelectTab,
+              modeSwitch: widget.modeSwitch,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),

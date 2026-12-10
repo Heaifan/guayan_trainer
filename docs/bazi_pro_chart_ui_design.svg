@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="932" viewBox="0 0 430 932">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 17px; font-weight: 700; fill: #243744; }
+      .sub-title { font-size: 10.5px; fill: #71838B; }
+      .row-lbl { font-size: 9.5px; font-weight: 600; fill: #71838B; }
+      .col-hdr { font-size: 10px; font-weight: 700; fill: #71838B; }
+      .col-luck { font-size: 10px; font-weight: 700; fill: #B0905F; }
+      .star { font-size: 10px; font-weight: 600; fill: #405E6C; }
+      .gz { font-size: 21px; font-weight: 800; }
+      .hid { font-size: 9px; font-weight: 600; }
+      .cell { font-size: 9.5px; fill: #405E6C; }
+      .ss-g { font-size: 8.5px; fill: #567866; }
+      .ss-b { font-size: 8.5px; fill: #B66F6F; }
+      .ss-n { font-size: 8.5px; fill: #405E6C; }
+      .tab-txt { font-size: 10px; font-weight: 600; fill: #71838B; }
+      .tab-txt-act { font-size: 10.5px; font-weight: 700; fill: #567866; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#243744" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arrowRed" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <polygon points="0 0, 6 3, 0 6" fill="#B66F6F"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <polygon points="0 0, 6 3, 0 6" fill="#567866"/>
+    </marker>
+  </defs>
+
+  <rect width="430" height="932" rx="28" fill="#F5F8F6"/>
+
+  <!-- 状态栏 -->
+  <rect x="0" y="0" width="430" height="32" fill="#FFFFFF"/>
+  <text x="24" y="21" class="font" font-size="11.5" font-weight="600" fill="#243744">11:30</text>
+  <rect x="358" y="12" width="22" height="10" rx="2" fill="none" stroke="#243744" stroke-width="1.1"/>
+  <rect x="360" y="14" width="16" height="6" rx="1" fill="#567866"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="32" width="430" height="48" fill="#FFFFFF"/>
+  <line x1="0" y1="80" x2="430" y2="80" stroke="#E5ECE8" stroke-width="1"/>
+  <text x="16" y="61" class="font title">卦眼</text>
+  <text x="58" y="60" class="font sub-title">四柱八字 · 专业细盘</text>
+  <rect x="312" y="42" width="102" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="1"/>
+  <text x="328" y="59" class="font" font-size="10.5" fill="#71838B">六爻</text>
+  <rect x="362" y="44" width="50" height="22" rx="11" fill="#567866"/>
+  <text x="376" y="59" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">八字</text>
+
+  <!-- 三段子页切换：专业细盘 | 旺衰详析 | 断事笔记 -->
+  <rect x="10" y="86" width="410" height="30" rx="9" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  <rect x="13" y="89" width="134" height="24" rx="7" fill="#E6F0EB" stroke="#83A491" stroke-width="0.8"/>
+  <text x="56" y="105" class="font" font-size="11.5" font-weight="700" fill="#567866">专业细盘</text>
+  <text x="192" y="105" class="font" font-size="11.5" font-weight="600" fill="#71838B">旺衰详析</text>
+  <text x="326" y="105" class="font" font-size="11.5" font-weight="600" fill="#71838B">断事笔记</text>
+
+  <!-- 命主信息 + 胎命身开关 -->
+  <rect x="10" y="122" width="410" height="38" rx="10" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  <rect x="18" y="131" width="32" height="18" rx="5" fill="#E6F0EB"/>
+  <text x="23" y="143.5" class="font" font-size="9.5" font-weight="700" fill="#567866">乾造</text>
+  <text x="56" y="140" class="font" font-size="11" font-weight="700" fill="#243744">2001-07-06 22:35</text>
+  <text x="56" y="153" class="font" font-size="9.5" fill="#71838B">辛巳年五月十六 · 夏至后15天 · 丁司令</text>
+  <text x="328" y="144" class="font" font-size="10" font-weight="600" fill="#405E6C">胎命身</text>
+  <rect x="364" y="131" width="42" height="20" rx="10" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="1"/>
+  <circle cx="374" cy="141" r="7.5" fill="#71838B"/>
+
+  <!-- 专业细盘主表（岁运在左：流年 | 大运 | 年 | 月 | 日 | 时） -->
+  <!-- 列中心: 流年74, 大运134, 年194, 月254, 日314, 时374 -->
+  <g filter="url(#cardShadow)">
+    <rect x="10" y="166" width="410" height="444" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <!-- 岁运两列浅暖金背景 -->
+  <rect x="46" y="167" width="120" height="442" rx="6" fill="#FBF8F1"/>
+
+  <!-- 表头 -->
+  <text x="16" y="184" class="font row-lbl">日期</text>
+  <text x="64" y="184" class="font col-luck">流年</text>
+  <text x="124" y="184" class="font col-luck">大运</text>
+  <text x="184" y="184" class="font col-hdr">年柱</text>
+  <text x="244" y="184" class="font col-hdr">月柱</text>
+  <text x="304" y="184" class="font col-hdr">日柱</text>
+  <text x="364" y="184" class="font col-hdr">时柱</text>
+  <line x1="16" y1="190" x2="414" y2="190" stroke="#E5ECE8" stroke-width="1"/>
+
+  <!-- 主星 -->
+  <text x="16" y="205" class="font row-lbl">主星</text>
+  <text x="64" y="205" class="font star">七杀</text>
+  <text x="124" y="205" class="font star">食神</text>
+  <text x="184" y="205" class="font star">劫财</text>
+  <text x="244" y="205" class="font star">偏财</text>
+  <text x="304" y="205" class="font" font-size="10" font-weight="700" fill="#567866">元男</text>
+  <text x="364" y="205" class="font star">正官</text>
+
+  <!-- 天干上走廊（参考六爻贝塞尔拱弧 + 有向箭头） -->
+  <!-- 丁壬合木（大运壬 - 时干丁，豆青实线拱弧） -->
+  <path d="M 134 234 Q 254 205 374 234" fill="none" stroke="#567866" stroke-width="1.7"/>
+  <circle cx="134" cy="234" r="2.5" fill="#567866"/>
+  <circle cx="374" cy="234" r="2.5" fill="#567866"/>
+  <rect x="232" y="210" width="44" height="12" rx="4" fill="#FFFFFF"/>
+  <text x="235" y="219" class="font" font-size="8.5" font-weight="700" fill="#567866">丁壬合木</text>
+
+  <!-- 甲庚冲（月干甲 - 日干庚，暖红拱弧 + 双向点） -->
+  <path d="M 254 234 Q 284 221 314 234" fill="none" stroke="#B66F6F" stroke-width="1.6"/>
+  <circle cx="254" cy="234" r="2.3" fill="#B66F6F"/>
+  <circle cx="314" cy="234" r="2.3" fill="#B66F6F"/>
+  <rect x="266" y="220" width="36" height="11" rx="3" fill="#FFFFFF"/>
+  <text x="270" y="229" class="font" font-size="8.5" font-weight="700" fill="#B66F6F">甲庚冲</text>
+
+  <!-- 天干 -->
+  <text x="16" y="256" class="font row-lbl">天干</text>
+  <text x="64" y="261" class="font gz" fill="#CE3E30">丙</text>
+  <text x="124" y="261" class="font gz" fill="#3E7DBF">壬</text>
+  <text x="184" y="261" class="font gz" fill="#888888">辛</text>
+  <text x="244" y="261" class="font gz" fill="#528747">甲</text>
+  <text x="304" y="261" class="font gz" fill="#E1AC24">庚</text>
+  <text x="364" y="261" class="font gz" fill="#CE3E30">丁</text>
+
+  <!-- 地支 -->
+  <text x="16" y="289" class="font row-lbl">地支</text>
+  <text x="64" y="294" class="font gz" fill="#CE3E30">午</text>
+  <text x="124" y="294" class="font gz" fill="#E1AC24">辰</text>
+  <text x="184" y="294" class="font gz" fill="#CE3E30">巳</text>
+  <text x="244" y="294" class="font gz" fill="#CE3E30">午</text>
+  <text x="304" y="294" class="font gz" fill="#CE3E30">午</text>
+  <text x="364" y="294" class="font gz" fill="#3E7DBF">亥</text>
+  <text x="387" y="280" class="font" font-size="8" font-weight="700" fill="#7C8D94">空</text>
+
+  <!-- 地支下走廊（巳亥冲 暖红实线 + 午午自刑 暖金点划线 + 午亥暗合 豆青虚线） -->
+  <path d="M 194 301 Q 284 323 374 301" fill="none" stroke="#B66F6F" stroke-width="1.5"/>
+  <circle cx="194" cy="301" r="2.3" fill="#B66F6F"/>
+  <circle cx="374" cy="301" r="2.3" fill="#B66F6F"/>
+  <rect x="268" y="305" width="34" height="11" rx="3" fill="#FFFFFF"/>
+  <text x="271" y="314" class="font" font-size="8.5" font-weight="700" fill="#B66F6F">巳亥冲</text>
+
+  <path d="M 254 301 Q 284 333 314 301" fill="none" stroke="#B0905F" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="263" y="317" width="44" height="11" rx="3" fill="#FFFFFF"/>
+  <text x="266" y="326" class="font" font-size="8.5" font-weight="700" fill="#B0905F">午午自刑</text>
+
+  <path d="M 74 301 Q 224 345 374 301" fill="none" stroke="#567866" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="202" y="328" width="44" height="11" rx="3" fill="#FFFFFF"/>
+  <text x="205" y="337" class="font" font-size="8.5" font-weight="600" fill="#567866">午亥暗合</text>
+
+  <line x1="16" y1="344" x2="414" y2="344" stroke="#E5ECE8" stroke-width="1"/>
+
+  <!-- 藏干（完整十神名） -->
+  <text x="16" y="366" class="font row-lbl">藏干</text>
+  <text x="58" y="359" class="font hid" fill="#CE3E30">丁正官</text>
+  <text x="58" y="372" class="font hid" fill="#E1AC24">己正印</text>
+
+  <text x="118" y="359" class="font hid" fill="#E1AC24">戊偏印</text>
+  <text x="118" y="372" class="font hid" fill="#528747">乙正财</text>
+  <text x="118" y="385" class="font hid" fill="#3E7DBF">癸伤官</text>
+
+  <text x="178" y="359" class="font hid" fill="#CE3E30">丙七杀</text>
+  <text x="178" y="372" class="font hid" fill="#888888">庚比肩</text>
+  <text x="178" y="385" class="font hid" fill="#E1AC24">戊偏印</text>
+
+  <text x="238" y="359" class="font hid" fill="#CE3E30">丁正官</text>
+  <text x="238" y="372" class="font hid" fill="#E1AC24">己正印</text>
+
+  <text x="298" y="359" class="font hid" fill="#CE3E30">丁正官</text>
+  <text x="298" y="372" class="font hid" fill="#E1AC24">己正印</text>
+
+  <text x="358" y="359" class="font hid" fill="#3E7DBF">壬食神</text>
+  <text x="358" y="372" class="font hid" fill="#528747">甲偏财</text>
+
+  <!-- 星运 / 自坐 / 空亡 / 纳音 -->
+  <text x="16" y="405" class="font row-lbl">星运</text>
+  <text x="64" y="405" class="font cell">沐浴</text>
+  <text x="128" y="405" class="font cell">养</text>
+  <text x="184" y="405" class="font cell">长生</text>
+  <text x="244" y="405" class="font cell">沐浴</text>
+  <text x="304" y="405" class="font cell">沐浴</text>
+  <text x="369" y="405" class="font cell">病</text>
+
+  <text x="16" y="422" class="font row-lbl">自坐</text>
+  <text x="64" y="422" class="font cell">帝旺</text>
+  <text x="128" y="422" class="font cell">墓</text>
+  <text x="189" y="422" class="font cell">死</text>
+  <text x="249" y="422" class="font cell">死</text>
+  <text x="304" y="422" class="font cell">沐浴</text>
+  <text x="369" y="422" class="font cell">胎</text>
+
+  <text x="16" y="439" class="font row-lbl">空亡</text>
+  <text x="64" y="439" class="font cell">寅卯</text>
+  <text x="124" y="439" class="font cell">午未</text>
+  <text x="184" y="439" class="font cell">申酉</text>
+  <text x="244" y="439" class="font cell">辰巳</text>
+  <text x="304" y="439" class="font cell">戌亥</text>
+  <text x="364" y="439" class="font cell">午未</text>
+
+  <text x="16" y="456" class="font row-lbl">纳音</text>
+  <text x="59" y="456" class="font cell">天河水</text>
+  <text x="119" y="456" class="font cell">长流水</text>
+  <text x="179" y="456" class="font cell">白蜡金</text>
+  <text x="239" y="456" class="font cell">沙中金</text>
+  <text x="299" y="456" class="font cell">路旁土</text>
+  <text x="359" y="456" class="font cell">屋上土</text>
+
+  <line x1="16" y1="464" x2="414" y2="464" stroke="#E5ECE8" stroke-width="1"/>
+
+  <!-- 神煞竖排直出（对齐问真细盘，无 +N 遮挡） -->
+  <text x="16" y="482" class="font row-lbl">神煞 ▾</text>
+  <!-- 流年 -->
+  <text x="55" y="480" class="font ss-g">天乙贵人</text>
+  <text x="55" y="493" class="font ss-g">月德贵人</text>
+  <text x="55" y="506" class="font ss-g">福星贵人</text>
+  <text x="55" y="519" class="font ss-n">将星</text>
+  <text x="55" y="532" class="font ss-n">桃花</text>
+  <!-- 大运 -->
+  <text x="115" y="480" class="font ss-g">国印贵人</text>
+  <text x="115" y="493" class="font ss-b">寡宿</text>
+  <text x="115" y="506" class="font ss-g">天喜</text>
+  <!-- 年柱 -->
+  <text x="175" y="480" class="font ss-g">福星贵人</text>
+  <text x="175" y="493" class="font ss-g">国印贵人</text>
+  <text x="175" y="506" class="font ss-g">天医</text>
+  <text x="175" y="519" class="font ss-b">亡神</text>
+  <!-- 月柱 -->
+  <text x="235" y="480" class="font ss-g">天乙贵人</text>
+  <text x="235" y="493" class="font ss-g">福星贵人</text>
+  <text x="235" y="506" class="font ss-n">将星</text>
+  <text x="235" y="519" class="font ss-n">桃花</text>
+  <!-- 日柱 -->
+  <text x="295" y="480" class="font ss-g">天乙贵人</text>
+  <text x="295" y="493" class="font ss-g">福星贵人</text>
+  <text x="295" y="506" class="font ss-n">桃花</text>
+  <!-- 时柱 -->
+  <text x="355" y="480" class="font ss-g">太极贵人</text>
+  <text x="355" y="493" class="font ss-g">文昌贵人</text>
+  <text x="355" y="506" class="font ss-g">天德贵人</text>
+  <text x="355" y="519" class="font ss-g">天厨贵人</text>
+  <text x="355" y="532" class="font ss-n">驿马</text>
+  <text x="355" y="545" class="font ss-g">金舆</text>
+  <text x="355" y="558" class="font ss-b">劫煞</text>
+  <text x="355" y="571" class="font ss-b">空亡</text>
+
+  <!-- 细盘底部：截脚 & 旺相休囚死条 -->
+  <text x="184" y="596" class="font" font-size="8.5" fill="#B0905F">截脚</text>
+  <text x="304" y="596" class="font" font-size="8.5" fill="#B0905F">截脚</text>
+  <text x="364" y="596" class="font" font-size="8.5" fill="#B0905F">截脚</text>
+
+  <!-- 四维连线工具栏（把问真VIP 干支/流通/宫位/六亲 融进六爻Solo聚焦栏） -->
+  <g filter="url(#cardShadow)">
+    <rect x="10" y="616" width="410" height="68" rx="11" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <!-- 4维视角切换 -->
+  <rect x="18" y="623" width="44" height="21" rx="10.5" fill="#567866"/>
+  <text x="29" y="637" class="font" font-size="10.5" font-weight="700" fill="#FFFFFF">干支</text>
+  <rect x="67" y="623" width="44" height="21" rx="10.5" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="78" y="637" class="font" font-size="10.5" font-weight="600" fill="#405E6C">流通</text>
+  <rect x="116" y="623" width="44" height="21" rx="10.5" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="127" y="637" class="font" font-size="10.5" font-weight="600" fill="#405E6C">宫位</text>
+  <rect x="165" y="623" width="44" height="21" rx="10.5" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="176" y="637" class="font" font-size="10.5" font-weight="600" fill="#405E6C">六亲</text>
+  <text x="322" y="637" class="font" font-size="9.5" fill="#7C8D94">点击胶囊 Solo 聚焦</text>
+
+  <!-- 关系聚焦胶囊 -->
+  <rect x="18" y="651" width="66" height="22" rx="7" fill="#E6F0EB" stroke="#567866" stroke-width="0.9"/>
+  <text x="24" y="665.5" class="font" font-size="10" font-weight="700" fill="#567866">干·丁壬合</text>
+  <rect x="89" y="651" width="62" height="22" rx="7" fill="#FAEFEF" stroke="#D9ABAB" stroke-width="0.8"/>
+  <text x="95" y="665.5" class="font" font-size="10" fill="#B66F6F">干·甲庚冲</text>
+  <rect x="156" y="651" width="62" height="22" rx="7" fill="#FAEFEF" stroke="#D9ABAB" stroke-width="0.8"/>
+  <text x="162" y="665.5" class="font" font-size="10" fill="#B66F6F">支·巳亥冲</text>
+  <rect x="223" y="651" width="70" height="22" rx="7" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.8"/>
+  <text x="229" y="665.5" class="font" font-size="10" fill="#B0905F">支·午午自刑</text>
+  <rect x="298" y="651" width="70" height="22" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="304" y="665.5" class="font" font-size="10" fill="#567866">支·午亥暗合</text>
+
+  <!-- 起运交运 + 大运/流年/流月联动区 -->
+  <g filter="url(#cardShadow)">
+    <rect x="10" y="690" width="410" height="162" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <text x="18" y="707" class="font" font-size="10" fill="#405E6C">起运：出生后10年3月27天起运 · 2011-11-04 交运</text>
+  <text x="364" y="707" class="font" font-size="10" font-weight="700" fill="#567866">26岁·丁</text>
+
+  <!-- 大运行（含小运） -->
+  <text x="18" y="737" class="font row-lbl">大运</text>
+  <rect x="50" y="715" width="46" height="44" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="58" y="727" class="font" font-size="8.5" fill="#7C8D94">1~11岁</text>
+  <text x="59" y="746" class="font" font-size="11.5" font-weight="700" fill="#405E6C">小运</text>
+
+  <rect x="101" y="715" width="56" height="44" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="109" y="727" class="font" font-size="8.5" fill="#7C8D94">2011·11</text>
+  <text x="113" y="746" class="font" font-size="12" font-weight="800" fill="#3E7DBF">癸<tspan fill="#CE3E30">巳</tspan></text>
+
+  <rect x="162" y="715" width="56" height="44" rx="7" fill="#E6F0EB" stroke="#567866" stroke-width="1.2"/>
+  <text x="170" y="727" class="font" font-size="8.5" fill="#567866">2021·21</text>
+  <text x="174" y="746" class="font" font-size="12" font-weight="800" fill="#3E7DBF">壬<tspan fill="#E1AC24">辰</tspan></text>
+
+  <rect x="223" y="715" width="56" height="44" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="231" y="727" class="font" font-size="8.5" fill="#7C8D94">2031·31</text>
+  <text x="235" y="746" class="font" font-size="12" font-weight="800" fill="#888888">辛<tspan fill="#528747">卯</tspan></text>
+
+  <rect x="284" y="715" width="56" height="44" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="292" y="727" class="font" font-size="8.5" fill="#7C8D94">2041·41</text>
+  <text x="296" y="746" class="font" font-size="12" font-weight="800" fill="#888888">庚<tspan fill="#528747">寅</tspan></text>
+
+  <rect x="345" y="715" width="56" height="44" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="353" y="727" class="font" font-size="8.5" fill="#7C8D94">2051·51</text>
+  <text x="357" y="746" class="font" font-size="12" font-weight="800" fill="#E1AC24">己丑</text>
+
+  <!-- 流年行（含小运） -->
+  <text x="18" y="786" class="font row-lbl">流年</text>
+  <rect x="50" y="765" width="54" height="40" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="64" y="777" class="font" font-size="8.5" fill="#7C8D94">2024</text>
+  <text x="61" y="795" class="font" font-size="12" font-weight="800" fill="#528747">甲<tspan fill="#E1AC24">辰</tspan></text>
+
+  <rect x="109" y="765" width="54" height="40" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="123" y="777" class="font" font-size="8.5" fill="#7C8D94">2025</text>
+  <text x="120" y="795" class="font" font-size="12" font-weight="800" fill="#528747">乙<tspan fill="#CE3E30">巳</tspan></text>
+
+  <rect x="168" y="765" width="54" height="40" rx="7" fill="#E6F0EB" stroke="#567866" stroke-width="1.2"/>
+  <text x="182" y="777" class="font" font-size="8.5" fill="#567866">2026</text>
+  <text x="179" y="795" class="font" font-size="12" font-weight="800" fill="#CE3E30">丙午</text>
+
+  <rect x="227" y="765" width="54" height="40" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="241" y="777" class="font" font-size="8.5" fill="#7C8D94">2027</text>
+  <text x="238" y="795" class="font" font-size="12" font-weight="800" fill="#CE3E30">丁<tspan fill="#E1AC24">未</tspan></text>
+
+  <rect x="286" y="765" width="54" height="40" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="300" y="777" class="font" font-size="8.5" fill="#7C8D94">2028</text>
+  <text x="297" y="795" class="font" font-size="12" font-weight="800" fill="#E1AC24">戊<tspan fill="#888888">申</tspan></text>
+
+  <rect x="345" y="765" width="56" height="40" rx="7" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="360" y="777" class="font" font-size="8.5" fill="#7C8D94">2029</text>
+  <text x="357" y="795" class="font" font-size="12" font-weight="800" fill="#E1AC24">己<tspan fill="#888888">酉</tspan></text>
+
+  <!-- 旺相休囚死底条 -->
+  <rect x="18" y="815" width="394" height="28" rx="7" fill="#F5F8F6" stroke="#E5ECE8" stroke-width="0.8"/>
+  <text x="36" y="833" class="font" font-size="10.5" font-weight="700" fill="#CE3E30">火旺</text>
+  <text x="112" y="833" class="font" font-size="10.5" font-weight="700" fill="#E1AC24">土相</text>
+  <text x="188" y="833" class="font" font-size="10.5" font-weight="600" fill="#528747">木休</text>
+  <text x="264" y="833" class="font" font-size="10.5" font-weight="600" fill="#3E7DBF">水囚</text>
+  <text x="340" y="833" class="font" font-size="10.5" font-weight="600" fill="#888888">金死</text>
+
+  <!-- 底部导航栏 -->
+  <rect x="0" y="856" width="430" height="76" fill="#FFFFFF"/>
+  <line x1="0" y1="856" x2="430" y2="856" stroke="#E5ECE8" stroke-width="1"/>
+  <line x1="60" y1="871" x2="84" y2="871" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="60" y1="877" x2="70" y2="877" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="74" y1="877" x2="84" y2="877" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="60" y1="883" x2="70" y2="883" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="74" y1="883" x2="84" y2="883" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="61" y="906" class="font tab-txt">排盘</text>
+
+  <rect x="189" y="863" width="52" height="28" rx="14" fill="#E6F0EB"/>
+  <ellipse cx="215" cy="877" rx="9" ry="5.5" fill="none" stroke="#567866" stroke-width="1.8"/>
+  <circle cx="215" cy="877" r="2.3" fill="#567866"/>
+  <text x="204" y="906" class="font tab-txt-act">命盘</text>
+
+  <rect x="349" y="868" width="18" height="16" rx="2" fill="none" stroke="#71838B" stroke-width="1.8"/>
+  <line x1="353" y1="874" x2="363" y2="874" stroke="#71838B" stroke-width="1.5"/>
+  <line x1="353" y1="879" x2="363" y2="879" stroke="#71838B" stroke-width="1.5"/>
+  <text x="348" y="906" class="font tab-txt">命例</text>
+
+  <rect x="148" y="919" width="134" height="4" rx="2" fill="#DCE5E1"/>
+</svg>

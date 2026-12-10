@@ -1,5 +1,117 @@
 # GUAYAN Trainer file tree
 
+## GUAYAN-BAZI-V1 — 2026-12-10
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `docs/bazi_input_ui_design.svg`、`bazi_chart_ui_design.svg`、`bazi_pro_chart_ui_design.svg`、`bazi_detail_ui_design.svg`、`bazi_cases_ui_design.svg`、`bazi_rule_editor_ui_design.svg` | 四柱八字板块（排盘输入、基本命盘、问真专业细盘、旺衰详析、命例台账及二期规则编辑器）XYUI 430×932 SVG 设计稿 |
+| `lib/domain/calendar/lunar_calendar.dart` | 补充 `isLeapMonth`、`leapMonthOf`、`daysInMonth` 与 `solarFor`（公历 ↔ 农历双向往返） |
+| `lib/data/bazi_city_longitudes.dart` | 常用城市东经度表（供真太阳时校正） |
+| `lib/domain/bazi/bazi_input_models.dart`、`bazi_models.dart`、`bazi_luck_models.dart` | 八字输入参数、命盘柱位与大运流年流月纯 Dart 模型 |
+| `lib/domain/bazi/bazi_ten_gods.dart`、`bazi_hidden_stems.dart`、`bazi_twelve_stages.dart`、`bazi_true_solar_time.dart`、`bazi_auxiliary.dart` | 十神、问真正宗地支藏干、十干十二长生（火土同宫）、离线均时差真太阳时及胎命身/人元司令 |
+| `lib/domain/bazi/bazi_chart_engine.dart`、`bazi_luck_engine.dart`、`bazi_reverse_lookup.dart` | 立春换年、十二节换月、区分早晚子时、精准起运推演及 1900–2100 四柱反查引擎 |
+| `lib/domain/bazi/bazi_relations.dart`、`bazi_relation_tables.dart`、`bazi_relations_engine.dart`、`bazi_strength_analyzer.dart`、`bazi_pro_analysis.dart`、`bazi_liuqin_analysis.dart` | 原局/岁运干支合冲刑害破（含暗合与方向箭头）、五行旺衰透视及专业细盘流通/宫位/六亲与盖头截脚/旺相休囚死分析 |
+| `assets/shensha/bazi.v1.json`、`lib/domain/bazi/bazi_shensha_engine.dart` | 30 项问真口径八字神煞 JSON 资产与逐柱匹配引擎 |
+| `lib/services/bazi/bazi_case_record.dart`、`bazi_case_repository.dart` | 独立于六爻的本地 JSON 命例档案模型与持久化仓库 |
+| `lib/app/navigation/divination_mode.dart`、`lib/app/app_shell.dart`、`lib/presentation/casting/casting_page.dart`、`widgets/casting_app_bar.dart`、`lib/presentation/review/review_page.dart`、`widgets/review_app_bar.dart` | 顶部「六爻 \| 八字」模式切换胶囊与八字 3 Tab 工作台壳层接入（默认六爻路径零破坏） |
+| `lib/presentation/bazi/bazi_input_page.dart`、`bazi_chart_page.dart`、`bazi_cases_page.dart`、`widgets/` | 八字排盘输入（滚轮+年份直输、城市真太阳、四柱反查、最近排盘）、基本命盘/专业详析双子页（6 列岁运联动、Solo 关系弧线走廊、大运流年流月、五行旺衰、胎命身、神煞总览）及命例台账页 |
+| `test/domain/bazi/`、`test/services/bazi/`、`test/presentation/bazi/`、`test/domain/calendar/lunar_calendar_test.dart` | 立春/清明/早晚子时/真太阳时/四柱反查/起运大运/干支关系/神煞 JSON/命例仓库及端到端 Widget 流测试 |
+| `pubspec.yaml` | 注册 `assets/shensha/bazi.v1.json`；FEATURE Counter `3.0.0+37 → 3.0.0+38` |
+
+- AUTOMATED: PASS（`flutter analyze` 4 个八字目标目录 0 issues；八字专项 15/15 + `casting_page_test.dart` 26/26 联合回归 41/41 全部通过；纯 Dart 域单文件均 `<= 147` 行）
+- VISUAL: PASS（`emulator-5554` 安装 `app-profile.apk` `3.0.0.38` / `versionCode=38` 实机核验 6 屏全过：六爻首页顶栏 `六爻|八字` 胶囊无遮挡、八字排盘页滚轮时间卡片与口径开关对齐、4 列/6 列联动命盘（年/月/日/时+浅暖金大运/流年）无溢出、Solo 聚焦「午寅半合火局」拱弧与高亮清晰、专业详析五行旺衰/胎命身/神煞总览完整、命例台账五行彩字预览与筛选正常）
+- Identity: `3.0.0.38@7af8fcd7`（Dirty=YES）
+- Last edited: 2026-12-10
+
+## GUAYAN-FIX-SANXING-AND-YONGSHEN-FEIFU — 2026-12-06
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/review/xing_hai_relations.dart`、`lib/domain/rules/engine/operators/foundational_operators.dart`、`lib/presentation/relations/relations_extra_projection.dart` | 寅巳申、丑戌未改为仅三支全见时构成三刑（禁止两两相刑），同步更新规则算子与关系台账投影 |
+| `lib/presentation/review/hidden_deity_badges.dart`、`line_corner_badges.dart`、`review_page.dart`、`widgets/relation_overlay.dart`、`widgets/review_hexagram_result_table.dart`、`widgets/review_hexagram_line_row.dart` | 保持默认「全部」隐藏飞伏，选择用神或六亲时显示对应伏藏角标与生克/出伏连线 |
+| `test/presentation/review/advanced_relations_test.dart`、`review_page_test.dart` | 补充三刑（正/反例）及用神父母/子孙飞伏联动展示测试 |
+| `docs/training_ui_design.svg` | 第 5 页「训练」模块 2.0 XYUI 界面 SVG 设计稿（430×932） |
+| `docs/wuxing_training_ui_design.svg` | 五行生克专题训练 2.0 XYUI 界面 SVG 设计稿（430×932） |
+| `pubspec.yaml` | FIX Counter `3.0.0+26 → 3.0.0+27` |
+
+- AUTOMATED: PASS（`flutter test` 51/51 通过；`flutter analyze` 0 error；`--split-per-abi` Release APK 已构建）
+- Identity: `3.0.0.27@7af8fcd7`（Dirty=YES）
+- Last edited: 2026-12-06
+
+## SHENSHA-JSON-AND-CUSTOM-LOOKUP — 2026-12-05
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `assets/shensha/standard.v1.json`、`lib/domain/shensha/shensha_engine.dart`、`shensha_rule_validation.dart` | 神煞标准表迁移至 JSON 资产与规则校验（移除旧 `lib/domain/shensha/shensha_tables.dart`） |
+| `lib/presentation/rules/widgets/custom_shen_sha_page.dart`、`lib/domain/rules/editor/custom_shen_sha_definition.dart`、`custom_shen_sha_store.dart` | 自定义神煞编辑、导入与持久化 |
+| `test/domain/shensha/custom_lookup_test.dart`、`custom_snapshot_test.dart`、`shensha_json_test.dart`、`shensha_legacy_matrix_test.dart`、`test/presentation/rules/custom_shen_sha_editor_test.dart`、`custom_shen_sha_import_test.dart` | 神煞 JSON 口径、旧表矩阵等价性及自定义神煞编辑/导入测试 |
+
+## NATURAL-RULES-UNIFICATION — 2026-12-05
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `docs/governance/规则结构替换-执行计划.md` | 记录统一新结构、迁移验证与旧结构移除的执行步骤 |
+| `lib/domain/rules/natural_rules/` | 新规则对象查询、版本化 JSON 与引用执行核心，尚未替换现有生产入口 |
+| `test/domain/rules/natural/natural_rule_query_test.dart`、`natural_rule_store_test.dart`、`natural_rule_runtime_test.dart` | 新规则示例、固定引用、JSON、存储保护及系统与个人规则联合执行验证 |
+| `lib/domain/rules/natural_rules/natural_rule_analysis.dart`、`lib/services/cases/formal_case_recompute_service.dart`、`lib/app/app_shell.dart`、`lib/presentation/review/widgets/review_evidence_card.dart` | 新规则接入正式重算、取象记录及审卦刷新，取象对象显示中文，旧规则执行路径暂时并行 |
+| `test/services/cases/natural_formal_recompute_test.dart` | 新规则卦例重算、档案往返、取象显示及失败保护验证 |
+| `lib/services/cases/generated_case_recorder.dart`、`lib/presentation/casting/casting_page.dart` | 排卦时读取用户已保存的新规则并自动执行，保存原排盘信息及规则结果 |
+| `test/services/cases/generated_natural_rules_test.dart` | 排卦自动运行用户规则、取象和规则版本持久化验证 |
+| `lib/domain/rules/natural_rules/natural_editor_draft.dart`、`natural_editor_relations.dart`、`test/domain/rules/natural/natural_editor_draft_test.dart` | 新编辑器草稿（含同源多动作且/或关系）与新规则结构的双向转换及防止复杂规则丢失验证 |
+| `lib/domain/rules/natural_rules/natural_editor_options.dart`、`natural_reference_validation.dart` | 新编辑器对象词表及引用身份、循环校验 |
+| `lib/presentation/rules/natural_rule_editor_page.dart`、`widgets/natural_rule_palette.dart`、`rule_folder_tree_page.dart`、`widgets/rule_folder_tree.dart` | 新规则编辑、积木分类、列表和文件夹接入；仅已实现的部分语法可用 |
+| `lib/domain/rules/library/natural_rule_access.dart`、`rule_library_service.dart` | 新规则文件夹归属和有效启用范围 |
+| `lib/domain/rules/facts/trigram_facts.dart`、`state_completeness_facts.dart`、`ganzhi_property_facts.dart` | 卦地支顺序、旬空计算完整性及本变伏干支属性事实 |
+| `lib/domain/rules/facts/derived_state_fact.dart`、`hidden_state_facts.dart`、`strength_hexagram_facts.dart`、`sanhe_facts.dart` | 归集状态事实、伏神状态、旺衰和三合事实，保持既有计算口径 |
+| `lib/domain/rules/natural_rules/natural_editor_scope.dart`、`natural_rule_preview.dart` | 对象范围限定和仅执行引用依赖的规则试算 |
+| `lib/domain/rules/natural_rules/legacy_rule_migration.dart`、`legacy_rule_expr_mapper.dart`、`legacy_rule_migration_runner.dart`、`natural_rule_bundle_codec.dart`、`natural_system_rules.dart` | 旧用户规则离线迁移、原库备份、新旧引擎等价检查、失败报告、新规则 JSON 导入导出及首批内置系统规则 |
+| `test/domain/rules/facts/trigram_facts_test.dart`、`natural_ganzhi_facts_test.dart`、`test/domain/rules/library/natural_rule_folder_test.dart`、`test/domain/rules/natural/natural_reference_validation_test.dart` | 对应事实、文件夹与引用校验 |
+| `test/presentation/rules/natural_rule_editor_test.dart`、`natural_rule_end_to_end_test.dart` | 新编辑器保存、引用、窄屏及排卦自动匹配验证 |
+| `test/domain/rules/natural/natural_rule_preview_test.dart`、`legacy_rule_migration_test.dart`、`natural_rule_bundle_and_combine_test.dart`、`tomb_unification_test.dart`、`strength_and_relations_test.dart`、`natural_system_rules_test.dart`、`hidden_and_sanhe_test.dart`、`fuyin_and_twelve_stages_test.dart` | 试算隔离无关规则、旧规则迁移正反例与等价验证、六合/刑/害/破/飞伏/出伏关系、新规则 JSON 导入导出、墓库、五档旺衰、三合、伏反吟、十二长生及系统规则验证 |
+
+## RULE-EDITOR-MOVEMENT-AND-FLYING — 2026-12-05
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/domain/casting/hidden_emergence.dart`、`jin_tui.dart`、`tomb.dart`、`fuyin_fanyin.dart`、`twelve_stages.dart` | 审卦与规则引擎共用出伏、进退、墓库（入库/出库）、伏反吟及水土同宫十二长生判法 |
+| `lib/domain/rules/facts/changed_line_states.dart`、`canonical_derived_facts.dart` | 实际变爻状态、回头关系及出伏事实 |
+| `lib/domain/rules/objects/dynamic_object_resolver.dart` | 按已绑定源对象解析实际变爻与同位飞伏对象 |
+| `lib/domain/rules/engine/operators/element_generate_operator.dart`、`flying_hidden_operator.dart` | 五行相生及同位飞伏条件运算 |
+| `lib/domain/rules/engine/rule_input_missing.dart`、`rule_test_runner.dart`、`stage_iteration_runner.dart` | 回头合缺少日月时报告输入不足，而不是判作未命中 |
+| `lib/domain/rules/editor/rule_visual_renderer.dart`、`lib/presentation/rules/rule_editor_page.dart`、`widgets/rule_block_palette.dart` | 动变、飞伏、出伏及关系动作分行编辑 |
+| `lib/domain/rules/editor/rule_visual_types.dart`、`rule_visual_objects.dart`、`rule_visual_object_properties.dart` | 可视积木类型及新对象、属性、动变和关系的布局投影 |
+| `test/domain/casting/hidden_emergence_test.dart`、`test/domain/rules/facts/changed_line_facts_test.dart`、`test/domain/rules/objects/rule_object_candidates_test.dart`、`test/presentation/rules/rule_block_palette_test.dart` | 对应算法、反例、关系方向和编辑流程验证 |
+
+## RULE-EDITOR-OBJECT-MATCHING — 2026-12-04
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/domain/rules/objects/rule_object_candidates.dart`、`dynamic_object_catalog.dart`、`dynamic_object_resolver.dart` | 根据属性和范围查找候选对象，供量词条件执行 |
+| `lib/domain/rules/editor/matched_object_edit.dart`、`lib/domain/rules/engine/predicate_evaluator.dart` | 维护当前候选对象及嵌套关系的两端命中绑定 |
+| `lib/domain/rules/editor/alternative_object_bindings.dart` | 为或连接的候选对象统一结果绑定 |
+| `lib/domain/rules/editor/rule_reference_validation.dart`、`lib/domain/rules/engine/rule_test_runner.dart` | 校验引用目标与环路，测试时执行引用依赖 |
+| `lib/domain/rules/facts/canonical_fact_snapshot_builder.dart` | 增加实际变爻及日月地支事实 |
+| `lib/presentation/rules/widgets/rule_block_palette.dart`、`lib/presentation/rules/rule_editor_page.dart` | 支持直接添加六亲、六神、爻位候选条件 |
+| `test/domain/rules/objects/rule_object_candidates_test.dart`、`test/domain/rules/facts/changed_line_facts_test.dart` | 候选范围、关系及实际变爻事实验证 |
+| `test/domain/rules/objects/rule_reference_validation_test.dart`、`test/presentation/rules/rule_road_example_test.dart` | 引用校验和用户道路示例端到端验证 |
+
+## RULE-EDITOR-PALETTE — 2026-12-04
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/rules/widgets/rule_block_palette.dart` | 单行分类与已接入规则选项的积木面板 |
+| `lib/presentation/rules/rule_editor_page.dart` | 将面板选项接入现有编辑操作 |
+| `test/presentation/rules/rule_block_palette_test.dart` | 窄屏分类布局与五爻直接添加验证 |
+
+## RULE-DETAIL-JSON — 2026-12-04
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `lib/presentation/rules/knowledge_rule_detail_page.dart` | 展示现有通用执行规则定义 JSON，注明底层事实算法与审卦未统一边界 |
+| `test/presentation/rules/knowledge_rule_json_detail_test.dart` | 验证实际定义展示与审卦占位提示 |
+| `docs/reports/通用规则引擎接入核查-20261204.md` | 通用引擎现状、测试证据与未完成接入事项 |
+
+
 ## GUAYAN-FIX-REVIEW-SHENSHA-AND-RULE-EDITOR — 2026-12-04
 
 | 文件/目录 | 职责 |
@@ -9,7 +121,9 @@
 | `lib/presentation/review/widgets/review_hexagram_result_table.dart` | 静卦（0 动爻）时隐藏右侧 `【变卦】` 标题，保持右侧留白 |
 | `lib/domain/rules/editor/rule_visual_renderer.dart`、`rule_value_catalog.dart`、`condition_catalog.dart`、`pickers/picker_catalog.dart` | 规则编辑器只保留最顶层唯一 `若`、去掉多余 `状态/关系` 积木、`sanHe.*` 中文化、统一条件词表与 `已出库`/`直接成立` 命名 |
 | `lib/presentation/rules/rule_editor_page.dart` | 支持 `仅选对象` 与 `空白积木（逐个拼接）` 手搓流；修复 `[选择对象]`、`添加范围` 叠层与多行共享 `A` 绑定互相覆盖 |
-| `docs/rule_editor_guide.md` | 规则编辑器使用说明书（含 6 个实战例子） |
+| `docs/rule_editor_guide.md` | 旧版规则编辑器使用说明，保留历史写法并标明局限 |
+| `docs/规则编辑器语法说明书.md` | 已确认的目标积木语法、对象范围与表达语义 |
+| `docs/规则编辑器使用规范.md` | 目标操作、JSON 导入、测试与实现状态 |
 | `test/presentation/rules/rule_editor_exhaustive_test.dart`、`test/domain/shensha/shensha_engine_test.dart`、`shensha_golden_fixture.dart`、`test/domain/relation_resolution_fix7_test.dart`、`test/presentation/review/sanhe_relations_test.dart`、`review_page_test.dart`、`test/domain/rules/editor/rule_visual_renderer_test.dart` | 新增及更新对应单元测试与全按键组合测试 |
 | `pubspec.yaml` | FIX Counter `2.0.6+98 → 2.0.6+99`（下次产品阶段起版本推进至 `3.0.0`） |
 
@@ -1126,7 +1240,13 @@
 | lib/domain/rules/facts/fact_snapshot.dart | 不可变快照承载结构事实与派生事实 |
 | lib/domain/rules/engine/operators/structure_operators.dart | 结构成立事实的 Runtime 消费 |
 | lib/domain/rules/editor/rule_mapping_table.dart | 稳定规则值到用户取象文本的只读映射 |
-| lib/domain/rules/editor/custom_shen_sha_definition.dart | USER 神煞定义模型 |
+| lib/domain/rules/editor/custom_shen_sha_definition.dart | 自定义神煞查表校验、计算与旧定义兼容 |
+| lib/domain/rules/facts/shen_sha_facts.dart | 将神煞快照投影到本爻、变爻和月日对象 |
+| lib/presentation/rules/widgets/custom_shen_sha_page.dart | 自定义神煞查表、导入与保存预览 |
+| test/domain/shensha/custom_lookup_test.dart | 自定义神煞查表计算及负例 |
+| test/domain/shensha/custom_snapshot_test.dart | 自定义神煞快照与规则事实匹配 |
+| test/presentation/rules/custom_shen_sha_import_test.dart | JSON 导入、预览与错误路径 |
+| test/presentation/rules/custom_shen_sha_editor_test.dart | 已保存神煞的规则选择 |
 | lib/domain/rules/editor/custom_shen_sha_store.dart | USER 神煞 JSON 持久化与引用删除保护 |
 | test/domain/rules/derived_fact_test.dart | 派生事实 ID、类型、值与证据回归 |
 | test/domain/rules/structure_operator_test.dart | StructureFact 到 Runtime 条件闭环 |
@@ -1151,8 +1271,9 @@
 | 文件/目录 | 职责 |
 | --- | --- |
 | lib/domain/shensha/shensha_models.dart | 神煞计算上下文与可序列化结果模型 |
-| lib/domain/shensha/shensha_tables.dart | 已确认的天干、三合局、月支规则表 |
-| lib/domain/shensha/shensha_engine.dart | 纯 Dart 神煞确定性计算引擎 |
+| assets/shensha/standard.v1.json | 19 项内置神煞的版本化查表定义 |
+| lib/domain/shensha/shensha_rule_validation.dart | JSON 神煞定义的完整性及依赖校验 |
+| lib/domain/shensha/shensha_engine.dart | 根据 JSON 规则计算神煞并保留结果依据 |
 | lib/domain/calendar_snapshot.dart | 保存神煞结果快照并支持序列化 |
 | lib/services/calendar/casting_calendar_service.dart | 生成排盘时计算并回写神煞快照 |
 | lib/presentation/review/review_case_adapter.dart | 将快照结果投影为审卦展示模型 |
@@ -1171,6 +1292,8 @@
 | lib/presentation/review/widgets/hexagram_line_cell.dart | 主卦与变卦共用的镜像固定文本、世应与爻象槽 |
 | test/domain/shensha/shensha_golden_fixture.dart | Golden A/B 输入与期望值 |
 | test/domain/shensha/shensha_engine_test.dart | 引擎规则、顺序、序列化回归测试 |
+| test/domain/shensha/shensha_json_test.dart | JSON 输入、资源与错误拒绝测试 |
+| test/domain/shensha/shensha_legacy_matrix_test.dart | 旧引擎 8640 组结果指纹回归 |
 | test/presentation/review/review_shensha_adapter_test.dart | 生成快照到审卦展示接线测试 |
 | test/presentation/review/review_shensha_card_test.dart | 神煞固定高度与 4×5 同屏 UI 测试 |
 | docs/r5/shensha-catalog-audit.md | 神煞 Catalog 确认状态与验证记录 |

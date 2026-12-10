@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="932" viewBox="0 0 430 932">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #243744; }
+      .sub-title { font-size: 11px; fill: #71838B; }
+      .card-name { font-size: 14.5px; font-weight: 700; fill: #243744; }
+      .card-sub { font-size: 11px; fill: #71838B; }
+      .pillars { font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+      .tab-txt { font-size: 10px; font-weight: 600; fill: #71838B; }
+      .tab-txt-act { font-size: 10.5px; font-weight: 700; fill: #567866; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#243744" flood-opacity="0.04"/>
+    </filter>
+  </defs>
+
+  <rect width="430" height="932" rx="28" fill="#F5F8F6"/>
+
+  <!-- 状态栏 -->
+  <rect x="0" y="0" width="430" height="36" fill="#FFFFFF"/>
+  <text x="24" y="24" class="font" font-size="12" font-weight="600" fill="#243744">10:08</text>
+  <rect x="358" y="14" width="22" height="11" rx="2.5" fill="none" stroke="#243744" stroke-width="1.2"/>
+  <rect x="360" y="16" width="16" height="7" rx="1" fill="#567866"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="36" width="430" height="54" fill="#FFFFFF"/>
+  <line x1="0" y1="90" x2="430" y2="90" stroke="#E5ECE8" stroke-width="1"/>
+  <text x="18" y="69" class="font title">卦眼</text>
+  <text x="64" y="68" class="font sub-title">四柱八字 · 命例</text>
+  <rect x="308" y="49" width="104" height="28" rx="14" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="1"/>
+  <text x="325" y="67" class="font" font-size="11" font-weight="500" fill="#71838B">六爻</text>
+  <rect x="360" y="51" width="50" height="24" rx="12" fill="#567866"/>
+  <text x="374" y="67" class="font" font-size="11" font-weight="700" fill="#FFFFFF">八字</text>
+
+  <!-- 搜索条 -->
+  <rect x="14" y="102" width="402" height="40" rx="10" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  <circle cx="32" cy="122" r="6" fill="none" stroke="#71838B" stroke-width="1.6"/>
+  <line x1="36.5" y1="126.5" x2="40" y2="130" stroke="#71838B" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="48" y="126" class="font" font-size="12.5" fill="#7C8D94">搜索姓名、干支或批注…</text>
+
+  <!-- 胶囊筛选条 -->
+  <rect x="14" y="152" width="54" height="26" rx="13" fill="#567866"/>
+  <text x="29" y="169" class="font" font-size="11.5" font-weight="700" fill="#FFFFFF">全部</text>
+  <rect x="74" y="152" width="54" height="26" rx="13" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  <text x="89" y="169" class="font" font-size="11.5" font-weight="600" fill="#405E6C">收藏</text>
+  <rect x="134" y="152" width="54" height="26" rx="13" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  <text x="149" y="169" class="font" font-size="11.5" font-weight="600" fill="#405E6C">乾造</text>
+  <rect x="194" y="152" width="54" height="26" rx="13" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  <text x="209" y="169" class="font" font-size="11.5" font-weight="600" fill="#405E6C">坤造</text>
+  <text x="364" y="169" class="font" font-size="11" fill="#7C8D94">共 4 例</text>
+
+  <!-- 命例台账卡 1 (乾造 · 豆青色条) -->
+  <g filter="url(#cardShadow)">
+    <rect x="14" y="190" width="402" height="110" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <rect x="14" y="190" width="4" height="110" rx="2" fill="#567866"/>
+  <rect x="28" y="203" width="38" height="18" rx="6" fill="#E6F0EB"/>
+  <text x="35" y="216" class="font" font-size="10" font-weight="700" fill="#567866">乾造</text>
+  <text x="74" y="217" class="font card-name">演示命例</text>
+  <polygon points="392,203 394.5,208.5 400.5,209 396,213 397.2,219 392,216 386.8,219 388,213 383.5,209 389.5,208.5" fill="#B0905F"/>
+  <!-- 四柱五行预览 -->
+  <text x="28" y="246" class="font pillars">
+    <tspan fill="#528747">甲</tspan><tspan fill="#E1AC24">辰</tspan>  <tspan fill="#CE3E30">丙</tspan><tspan fill="#528747">寅</tspan>  <tspan fill="#528747">甲</tspan><tspan fill="#E1AC24">辰</tspan>  <tspan fill="#E1AC24">己</tspan><tspan fill="#CE3E30">巳</tspan>
+  </text>
+  <text x="28" y="268" class="font card-sub">2024-02-10 10:30 · 农历 甲辰年正月初一</text>
+  <text x="28" y="286" class="font" font-size="11" fill="#405E6C">批注：木火通明，食神吐秀，2032 丁卯运会木局</text>
+
+  <!-- 命例台账卡 2 (坤造 · 暖金色条) -->
+  <g filter="url(#cardShadow)">
+    <rect x="14" y="312" width="402" height="110" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <rect x="14" y="312" width="4" height="110" rx="2" fill="#B0905F"/>
+  <rect x="28" y="325" width="38" height="18" rx="6" fill="#FBF6EC"/>
+  <text x="35" y="338" class="font" font-size="10" font-weight="700" fill="#B0905F">坤造</text>
+  <text x="74" y="339" class="font card-name">陈女士</text>
+  <polygon points="392,325 394.5,330.5 400.5,331 396,335 397.2,341 392,338 386.8,341 388,335 383.5,331 389.5,330.5" fill="none" stroke="#71838B" stroke-width="1.3"/>
+  <text x="28" y="368" class="font pillars">
+    <tspan fill="#E1AC24">戊</tspan><tspan fill="#528747">寅</tspan>  <tspan fill="#888888">辛</tspan><tspan fill="#888888">酉</tspan>  <tspan fill="#528747">乙</tspan><tspan fill="#528747">卯</tspan>  <tspan fill="#3E7DBF">癸</tspan><tspan fill="#E1AC24">未</tspan>
+  </text>
+  <text x="28" y="390" class="font card-sub">1998-09-22 14:15 · 农历 戊寅年八月初二</text>
+  <text x="28" y="408" class="font" font-size="11" fill="#405E6C">标签：事业咨询 · 卯酉相冲重点复盘</text>
+
+  <!-- 命例台账卡 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="14" y="434" width="402" height="110" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <rect x="14" y="434" width="4" height="110" rx="2" fill="#567866"/>
+  <rect x="28" y="447" width="38" height="18" rx="6" fill="#E6F0EB"/>
+  <text x="35" y="460" class="font" font-size="10" font-weight="700" fill="#567866">乾造</text>
+  <text x="74" y="461" class="font card-name">林先生</text>
+  <polygon points="392,447 394.5,452.5 400.5,453 396,457 397.2,463 392,460 386.8,463 388,457 383.5,453 389.5,452.5" fill="#B0905F"/>
+  <text x="28" y="490" class="font pillars">
+    <tspan fill="#528747">乙</tspan><tspan fill="#3E7DBF">亥</tspan>  <tspan fill="#3E7DBF">壬</tspan><tspan fill="#CE3E30">午</tspan>  <tspan fill="#888888">辛</tspan><tspan fill="#CE3E30">巳</tspan>  <tspan fill="#3E7DBF">癸</tspan><tspan fill="#CE3E30">巳</tspan>
+  </text>
+  <text x="28" y="512" class="font card-sub">1995-06-15 10:30 · 真太阳时 · 北京</text>
+  <text x="28" y="530" class="font" font-size="11" fill="#405E6C">批注：巳亥相冲，2025 乙巳年伏吟验证</text>
+
+  <!-- 命例台账卡 4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="14" y="556" width="402" height="110" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <rect x="14" y="556" width="4" height="110" rx="2" fill="#B0905F"/>
+  <rect x="28" y="569" width="38" height="18" rx="6" fill="#FBF6EC"/>
+  <text x="35" y="582" class="font" font-size="10" font-weight="700" fill="#B0905F">坤造</text>
+  <text x="74" y="583" class="font card-name">古籍样本 · 癸卯</text>
+  <polygon points="392,569 394.5,574.5 400.5,575 396,579 397.2,585 392,582 386.8,585 388,579 383.5,575 389.5,574.5" fill="none" stroke="#71838B" stroke-width="1.3"/>
+  <text x="28" y="612" class="font pillars">
+    <tspan fill="#3E7DBF">癸</tspan><tspan fill="#528747">卯</tspan>  <tspan fill="#528747">乙</tspan><tspan fill="#E1AC24">丑</tspan>  <tspan fill="#CE3E30">丁</tspan><tspan fill="#E1AC24">未</tspan>  <tspan fill="#888888">庚</tspan><tspan fill="#3E7DBF">子</tspan>
+  </text>
+  <text x="28" y="634" class="font card-sub">2024-02-04 16:10 · 四柱反查导入</text>
+  <text x="28" y="652" class="font" font-size="11" fill="#405E6C">标签：立春交节边界对照样本</text>
+
+  <!-- 底部导航栏 (3 Tabs: 命例激活) -->
+  <rect x="0" y="852" width="430" height="80" fill="#FFFFFF"/>
+  <line x1="0" y1="852" x2="430" y2="852" stroke="#E5ECE8" stroke-width="1"/>
+
+  <line x1="60" y1="869" x2="84" y2="869" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="60" y1="875" x2="70" y2="875" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="74" y1="875" x2="84" y2="875" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="60" y1="881" x2="70" y2="881" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="74" y1="881" x2="84" y2="881" stroke="#71838B" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="61" y="905" class="font tab-txt">排盘</text>
+
+  <ellipse cx="215" cy="875" rx="9" ry="6" fill="none" stroke="#71838B" stroke-width="1.8"/>
+  <circle cx="215" cy="875" r="2.5" fill="#71838B"/>
+  <text x="205" y="905" class="font tab-txt">命盘</text>
+
+  <rect x="332" y="860" width="52" height="30" rx="15" fill="#E6F0EB"/>
+  <rect x="349" y="866" width="18" height="16" rx="2" fill="none" stroke="#567866" stroke-width="1.8"/>
+  <line x1="353" y1="872" x2="363" y2="872" stroke="#567866" stroke-width="1.5"/>
+  <line x1="353" y1="877" x2="363" y2="877" stroke="#567866" stroke-width="1.5"/>
+  <text x="347" y="905" class="font tab-txt-act">命例</text>
+
+  <rect x="148" y="918" width="134" height="4" rx="2" fill="#DCE5E1"/>
+</svg>

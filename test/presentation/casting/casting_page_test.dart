@@ -6,6 +6,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:guayan_trainer/domain/line_state.dart';
 import 'package:guayan_trainer/presentation/casting/casting_page.dart';
@@ -13,8 +14,14 @@ import 'package:guayan_trainer/presentation/casting/casting_page_state.dart';
 import 'package:guayan_trainer/presentation/casting/widgets/line_editor_sheet.dart';
 import 'package:guayan_trainer/services/draft/casting_draft.dart';
 import 'package:guayan_trainer/services/draft/draft_repository.dart';
+import 'package:guayan_trainer/domain/hexagram_case.dart';
+import 'package:guayan_trainer/domain/rules/core/rule_origin.dart';
+import 'package:guayan_trainer/domain/rules/natural_rules/natural_query.dart';
+import 'package:guayan_trainer/domain/rules/natural_rules/natural_rule.dart';
+import 'package:guayan_trainer/domain/rules/natural_rules/natural_rule_store.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   Future<void> pumpPage(WidgetTester tester, {CastingDraft? draft}) async {
     await tester.pumpWidget(
       MaterialApp(home: CastingPage(initialDraft: draft)),
@@ -23,7 +30,9 @@ void main() {
   }
 
   Future<void> recordLine(WidgetTester tester, int position) async {
-    await tester.ensureVisible(find.byKey(Key('yao_quick_${position}_shaoYang')));
+    await tester.ensureVisible(
+      find.byKey(Key('yao_quick_${position}_shaoYang')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('yao_quick_${position}_shaoYang')));
     await tester.pumpAndSettle();
@@ -46,6 +55,39 @@ void main() {
   });
 
   group('Test B · 六爻 6/6 → Generate ready', () {
+    testWidgets('生成后自动匹配用户保存的规则并传给审卦', (tester) async {
+      final rules = NaturalRuleStore();
+      await rules.load();
+      await rules.upsert(
+        const NaturalRule(
+          id: 'mine',
+          title: '我写的规则',
+          condition: FindObjects(field: 'position', value: '5', scope: 'base'),
+          outputs: [NaturalOutput(id: 'my-image', name: '我的取象')],
+        ),
+      );
+      HexagramCase? sent;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CastingPage(
+            initialDraft: const CastingDraft(),
+            onGenerated: (value) => sent = value,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (var p = 1; p <= 6; p++) {
+        await recordLine(tester, p);
+      }
+      await tester.tap(find.byKey(const Key('generate_button')));
+      await tester.pumpAndSettle();
+      expect(sent, isNotNull);
+      final customEvidence = sent!.ruleRuns.single.derivedEvidence
+          .where((e) => e.ruleOrigin == RuleOrigin.CUSTOM)
+          .single;
+      expect(customEvidence.value, '我的取象');
+      expect(customEvidence.targetRefs.single.key, '5');
+    });
     testWidgets('逐爻录入完成 → 6 / 6、生成排盘可点', (tester) async {
       await pumpPage(tester, draft: const CastingDraft());
 
@@ -251,11 +293,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: LineEditorSheet(
-              position: 1,
-              current: null,
-              onSelect: (_) {},
-            ),
+            body: LineEditorSheet(position: 1, current: null, onSelect: (_) {}),
           ),
         ),
       );

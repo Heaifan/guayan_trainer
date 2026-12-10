@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="932" viewBox="0 0 430 932">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 16.5px; font-weight: 700; fill: #243744; }
+      .sub-title { font-size: 9.5px; fill: #7C8D94; }
+      .sec { font-size: 12px; font-weight: 700; fill: #243744; }
+      .muted { font-size: 10.5px; fill: #7C8D94; }
+      .kw { font-size: 11px; font-weight: 700; }
+      .blk { font-size: 11px; font-weight: 600; }
+      .pal-hdr { font-size: 10.5px; font-weight: 600; fill: #7C8D94; }
+      .pal-chip { font-size: 11px; font-weight: 600; fill: #243744; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#243744" flood-opacity="0.04"/>
+    </filter>
+  </defs>
+
+  <!-- 页面底色 CastingTokens.page -->
+  <rect width="430" height="932" rx="28" fill="#F5F8F6"/>
+
+  <!-- 状态栏 -->
+  <rect x="0" y="0" width="430" height="36" fill="#FFFFFF"/>
+  <text x="24" y="24" class="font" font-size="12" font-weight="600" fill="#243744">10:15</text>
+  <rect x="358" y="14" width="22" height="11" rx="2.5" fill="none" stroke="#243744" stroke-width="1.2"/>
+  <rect x="360" y="16" width="16" height="7" rx="1" fill="#567866"/>
+
+  <!-- 顶栏 (54dp，居中双行标题 + 返回 + 试算/保存) -->
+  <rect x="0" y="36" width="430" height="54" fill="#FFFFFF"/>
+  <line x1="0" y1="90" x2="430" y2="90" stroke="#E5ECE8" stroke-width="1"/>
+  <path d="M26 55 L18 63 L26 71" fill="none" stroke="#405E6C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="163" y="61" class="font title">八字规则编辑</text>
+  <text x="161" y="76" class="font sub-title">自然积木 · 格局与象法</text>
+
+  <!-- 试算 / 保存 -->
+  <rect x="306" y="49" width="48" height="28" rx="9" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="319" y="67" class="font" font-size="11.5" font-weight="700" fill="#567866">试算</text>
+  <rect x="360" y="49" width="56" height="28" rx="9" fill="#567866"/>
+  <text x="376" y="67" class="font" font-size="11.5" font-weight="700" fill="#FFFFFF">保存</text>
+
+  <!-- 规则头部卡片 -->
+  <g filter="url(#cardShadow)">
+    <rect x="12" y="98" width="406" height="60" rx="12" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <rect x="22" y="108" width="224" height="40" rx="9" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="1"/>
+  <text x="32" y="122" class="font" font-size="9.5" fill="#71838B">规则名称</text>
+  <text x="32" y="139" class="font" font-size="13" font-weight="700" fill="#243744">食神制杀（清格）</text>
+
+  <rect x="254" y="108" width="76" height="40" rx="9" fill="#E6F0EB" stroke="#AAC4B5" stroke-width="0.8"/>
+  <text x="266" y="122" class="font" font-size="9.5" fill="#567866">所属目录</text>
+  <text x="266" y="139" class="font" font-size="11.5" font-weight="700" fill="#567866">子平格局</text>
+
+  <rect x="336" y="108" width="72" height="40" rx="9" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.8"/>
+  <text x="348" y="122" class="font" font-size="9.5" fill="#B0905F">作用范围</text>
+  <text x="344" y="139" class="font" font-size="11" font-weight="700" fill="#B0905F">原局+岁运</text>
+
+  <!-- 自然积木画布卡（组 1：当前编辑分支） -->
+  <g filter="url(#cardShadow)">
+    <rect x="12" y="166" width="406" height="292" rx="12" fill="#FFFFFF" stroke="#91AC9D" stroke-width="1.2"/>
+  </g>
+  <!-- 卡片标题行 -->
+  <rect x="22" y="176" width="54" height="20" rx="6" fill="#E6F0EB"/>
+  <text x="31" y="190" class="font" font-size="10.5" font-weight="700" fill="#567866">分支 1</text>
+  <text x="84" y="190" class="font" font-size="10.5" fill="#71838B">点击积木插入属性，点 × 移除</text>
+  <rect x="342" y="176" width="66" height="20" rx="6" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="350" y="190" class="font" font-size="10" font-weight="600" fill="#405E6C">+ 并列分支</text>
+
+  <line x1="22" y1="203" x2="408" y2="203" stroke="#E5ECE8" stroke-width="1"/>
+
+  <!-- 逻辑行 1：若 [七杀 ×] [月令 ×] [通根 ×] -->
+  <rect x="22" y="213" width="28" height="26" rx="7" fill="#567866"/>
+  <text x="30" y="230" class="font kw" fill="#FFFFFF">若</text>
+
+  <rect x="62" y="213" width="64" height="26" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="72" y="230" class="font blk" fill="#243744">七杀</text>
+  <text x="112" y="229" class="font" font-size="10" fill="#71838B">×</text>
+
+  <rect x="132" y="213" width="64" height="26" rx="8" fill="#EEF5F1" stroke="#AAC4B5" stroke-width="0.9"/>
+  <text x="142" y="230" class="font blk" fill="#567866">月令</text>
+  <text x="182" y="229" class="font" font-size="10" fill="#71838B">×</text>
+
+  <rect x="202" y="213" width="64" height="26" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="212" y="230" class="font blk" fill="#405E6C">通根</text>
+  <text x="252" y="229" class="font" font-size="10" fill="#71838B">×</text>
+
+  <!-- 逻辑行 2：且 [食神 ×] [透干 ×] / [克 ↓] / [七杀 ×] -->
+  <rect x="22" y="249" width="28" height="26" rx="7" fill="#EEF3F7" stroke="#AFC0CF" stroke-width="0.9"/>
+  <text x="30" y="266" class="font kw" fill="#718AA5">且</text>
+
+  <!-- 竖向动作连线引导 -->
+  <line x1="76" y1="275" x2="76" y2="314" stroke="#DCE5E1" stroke-width="1.5"/>
+
+  <rect x="62" y="249" width="64" height="26" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="72" y="266" class="font blk" fill="#243744">食神</text>
+  <text x="112" y="265" class="font" font-size="10" fill="#71838B">×</text>
+
+  <rect x="132" y="249" width="64" height="26" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="142" y="266" class="font blk" fill="#405E6C">透干</text>
+  <text x="182" y="265" class="font" font-size="10" fill="#71838B">×</text>
+
+  <!-- 动作单独成行（对齐语法说明书） -->
+  <rect x="62" y="281" width="52" height="24" rx="7" fill="#FAEFEF" stroke="#D9ABAB" stroke-width="0.9"/>
+  <text x="72" y="297" class="font blk" fill="#B66F6F">克 ↓</text>
+  <text x="101" y="296" class="font" font-size="10" fill="#B66F6F">×</text>
+
+  <rect x="62" y="311" width="64" height="26" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="72" y="328" class="font blk" fill="#243744">七杀</text>
+  <text x="112" y="327" class="font" font-size="10" fill="#71838B">×</text>
+
+  <!-- 逻辑行 3：且 非 （[偏印 ×] [透干 ×] [克 ↓] [食神 ×]） -->
+  <rect x="22" y="347" width="28" height="26" rx="7" fill="#FAEFEF" stroke="#D9ABAB" stroke-width="0.9"/>
+  <text x="30" y="364" class="font kw" fill="#B66F6F">非</text>
+
+  <rect x="60" y="345" width="348" height="30" rx="9" fill="#FDF8F8" stroke="#EED6D6" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <rect x="68" y="349" width="60" height="22" rx="7" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="76" y="364" class="font" font-size="10.5" font-weight="600" fill="#243744">偏印 ×</text>
+  <rect x="134" y="349" width="60" height="22" rx="7" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="142" y="364" class="font" font-size="10.5" font-weight="600" fill="#405E6C">透干 ×</text>
+  <rect x="200" y="349" width="42" height="22" rx="7" fill="#FAEFEF" stroke="#D9ABAB" stroke-width="0.8"/>
+  <text x="208" y="364" class="font" font-size="10.5" font-weight="700" fill="#B66F6F">克</text>
+  <rect x="248" y="349" width="60" height="22" rx="7" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="256" y="364" class="font" font-size="10.5" font-weight="600" fill="#243744">食神 ×</text>
+  <!-- 光标闪烁插入提示 -->
+  <line x1="318" y1="352" x2="318" y2="368" stroke="#567866" stroke-width="1.8"/>
+
+  <!-- 结果行：则 [格局 · 食神制杀（清格） ×] -->
+  <line x1="22" y1="386" x2="408" y2="386" stroke="#E5ECE8" stroke-width="1"/>
+  <rect x="22" y="396" width="28" height="26" rx="7" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.9"/>
+  <text x="30" y="413" class="font kw" fill="#B0905F">则</text>
+
+  <rect x="62" y="396" width="166" height="26" rx="8" fill="#FBF6EC" stroke="#B0905F" stroke-width="1"/>
+  <text x="72" y="413" class="font blk" fill="#927848">格局 · 食神制杀（清格）</text>
+  <text x="214" y="412" class="font" font-size="10" fill="#927848">×</text>
+
+  <rect x="236" y="396" width="98" height="26" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.8"/>
+  <text x="246" y="413" class="font" font-size="10.5" font-weight="600" fill="#567866">联动命盘聚焦</text>
+
+  <text x="62" y="445" class="font" font-size="10.5" fill="#71838B">命中时自动在「命盘」顶部亮起标签，点击直达对应柱位连线</text>
+
+  <!-- 折叠并列分支 2（引用 + 岁运触发示例） -->
+  <g filter="url(#cardShadow)">
+    <rect x="12" y="466" width="406" height="44" rx="10" fill="#FFFFFF" stroke="#DCE5E1" stroke-width="1"/>
+  </g>
+  <rect x="22" y="478" width="48" height="20" rx="6" fill="#EEF3F7"/>
+  <text x="29" y="492" class="font" font-size="10" font-weight="700" fill="#718AA5">分支 2</text>
+  <text x="78" y="492" class="font" font-size="11" fill="#405E6C">若 <tspan fill="#567866" font-weight="700">[引用·有效财库]</tspan> <tspan fill="#B66F6F" font-weight="700">[冲]</tspan> <tspan fill="#B0905F" font-weight="700">[大运或流年支]</tspan> → 开库</text>
+
+  <!-- 实时命盘沙盒试算反馈条 -->
+  <rect x="12" y="518" width="406" height="42" rx="10" fill="#E6F0EB" stroke="#AAC4B5" stroke-width="1"/>
+  <circle cx="28" cy="539" r="5" fill="#567866"/>
+  <text x="40" y="536" class="font" font-size="11" font-weight="700" fill="#243744">沙盒试算 · 演示命例（甲辰 丙寅 甲辰 己巳）</text>
+  <text x="40" y="551" class="font" font-size="10" fill="#567866">分支1 未命中（月令丙寅食神，无七杀）；分支2 戊辰运「戌」可冲开财库</text>
+  <text x="364" y="542" class="font" font-size="10.5" font-weight="700" fill="#567866">换例 ›</text>
+
+  <!-- 底部积木词库面板（对齐 NaturalRulePalette 8 分类） -->
+  <rect x="0" y="570" width="430" height="362" fill="#FFFFFF"/>
+  <line x1="0" y1="570" x2="430" y2="570" stroke="#DCE5E1" stroke-width="1"/>
+
+  <!-- 8 分类胶囊横栏 -->
+  <rect x="12" y="580" width="44" height="26" rx="13" fill="#567866"/>
+  <text x="23" y="597" class="font" font-size="11" font-weight="700" fill="#FFFFFF">对象</text>
+  <rect x="61" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="72" y="597" class="font" font-size="11" fill="#405E6C">范围</text>
+  <rect x="110" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="121" y="597" class="font" font-size="11" fill="#405E6C">属性</text>
+  <rect x="159" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="170" y="597" class="font" font-size="11" fill="#405E6C">状态</text>
+  <rect x="208" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="219" y="597" class="font" font-size="11" fill="#405E6C">动作</text>
+  <rect x="257" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="268" y="597" class="font" font-size="11" fill="#405E6C">逻辑</text>
+  <rect x="306" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="317" y="597" class="font" font-size="11" fill="#405E6C">引用</text>
+  <rect x="355" y="580" width="44" height="26" rx="13" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="366" y="597" class="font" font-size="11" fill="#405E6C">结果</text>
+
+  <!-- 组 1：四柱宫位 & 岁运 -->
+  <text x="14" y="628" class="font pal-hdr">四柱宫位与岁运（点击直接添加对象）</text>
+  <rect x="14" y="636" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="29" y="654" class="font pal-chip">年柱</text>
+  <rect x="72" y="636" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="87" y="654" class="font pal-chip">月柱</text>
+  <rect x="130" y="636" width="52" height="28" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="145" y="654" class="font pal-chip" fill="#567866">日主</text>
+  <rect x="188" y="636" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="203" y="654" class="font pal-chip">时柱</text>
+  <rect x="246" y="636" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="261" y="654" class="font pal-chip">月令</text>
+  <rect x="304" y="636" width="58" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="316" y="654" class="font pal-chip">夫妻宫</text>
+  <rect x="368" y="636" width="48" height="28" rx="8" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.9"/>
+  <text x="381" y="654" class="font" font-size="11" font-weight="600" fill="#B0905F">大运</text>
+
+  <rect x="14" y="670" width="48" height="28" rx="8" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.9"/>
+  <text x="27" y="688" class="font" font-size="11" font-weight="600" fill="#B0905F">流年</text>
+  <rect x="68" y="670" width="48" height="28" rx="8" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.9"/>
+  <text x="81" y="688" class="font" font-size="11" font-weight="600" fill="#B0905F">流月</text>
+  <rect x="122" y="670" width="68" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="134" y="688" class="font pal-chip">任意天干</text>
+  <rect x="196" y="670" width="68" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="208" y="688" class="font pal-chip">任意地支</text>
+  <rect x="270" y="670" width="68" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="282" y="688" class="font pal-chip">地支藏干</text>
+
+  <!-- 组 2：十神对象 -->
+  <text x="14" y="720" class="font pal-hdr">十神对象（自动匹配干透或支藏）</text>
+  <rect x="14" y="728" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="29" y="746" class="font pal-chip">比肩</text>
+  <rect x="72" y="728" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="87" y="746" class="font pal-chip">劫财</text>
+  <rect x="130" y="728" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="145" y="746" class="font pal-chip">食神</text>
+  <rect x="188" y="728" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="203" y="746" class="font pal-chip">伤官</text>
+  <rect x="246" y="728" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="261" y="746" class="font pal-chip">偏财</text>
+  <rect x="304" y="728" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="319" y="746" class="font pal-chip">正财</text>
+  <rect x="362" y="728" width="52" height="28" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="377" y="746" class="font pal-chip" fill="#567866">七杀</text>
+
+  <rect x="14" y="762" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="29" y="780" class="font pal-chip">正官</text>
+  <rect x="72" y="762" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="87" y="780" class="font pal-chip">偏印</text>
+  <rect x="130" y="762" width="52" height="28" rx="8" fill="#F8FBF9" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="145" y="780" class="font pal-chip">正印</text>
+  <rect x="188" y="762" width="60" height="28" rx="8" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="200" y="780" class="font pal-chip">官杀混</text>
+  <rect x="254" y="762" width="52" height="28" rx="8" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="269" y="780" class="font pal-chip">财库</text>
+  <rect x="312" y="762" width="52" height="28" rx="8" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.9"/>
+  <text x="327" y="780" class="font pal-chip">官库</text>
+  <rect x="370" y="762" width="46" height="28" rx="8" fill="#E6F0EB" stroke="#83A491" stroke-width="0.9"/>
+  <text x="378" y="780" class="font" font-size="10.5" font-weight="700" fill="#567866">神煞…</text>
+
+  <!-- 组 3：高频状态与动作快捷条 -->
+  <text x="14" y="812" class="font pal-hdr">常用八字限定（可切「状态 / 动作」看全量）</text>
+  <rect x="14" y="820" width="52" height="26" rx="8" fill="#EEF5F1" stroke="#AAC4B5" stroke-width="0.8"/>
+  <text x="28" y="837" class="font" font-size="10.5" font-weight="600" fill="#567866">透干</text>
+  <rect x="72" y="820" width="52" height="26" rx="8" fill="#EEF5F1" stroke="#AAC4B5" stroke-width="0.8"/>
+  <text x="86" y="837" class="font" font-size="10.5" font-weight="600" fill="#567866">通根</text>
+  <rect x="130" y="820" width="52" height="26" rx="8" fill="#EEF5F1" stroke="#AAC4B5" stroke-width="0.8"/>
+  <text x="144" y="837" class="font" font-size="10.5" font-weight="600" fill="#567866">得令</text>
+  <rect x="188" y="820" width="52" height="26" rx="8" fill="#EEF5F1" stroke="#AAC4B5" stroke-width="0.8"/>
+  <text x="202" y="837" class="font" font-size="10.5" font-weight="600" fill="#567866">逢合</text>
+  <rect x="246" y="820" width="52" height="26" rx="8" fill="#FAEFEF" stroke="#D9ABAB" stroke-width="0.8"/>
+  <text x="260" y="837" class="font" font-size="10.5" font-weight="600" fill="#B66F6F">逢冲</text>
+  <rect x="304" y="820" width="52" height="26" rx="8" fill="#FBF6EC" stroke="#E5D3B3" stroke-width="0.8"/>
+  <text x="318" y="837" class="font" font-size="10.5" font-weight="600" fill="#B0905F">开库</text>
+  <rect x="362" y="820" width="52" height="26" rx="8" fill="#F3F7F5" stroke="#DCE5E1" stroke-width="0.8"/>
+  <text x="376" y="837" class="font" font-size="10.5" font-weight="600" fill="#405E6C">伏吟</text>
+
+  <!-- 底部提示条 + Home Indicator -->
+  <text x="14" y="878" class="font" font-size="10.5" fill="#71838B">提示：切换顶部分类「属性/状态/动作」可按当前光标位置智能高亮可用积木</text>
+  <rect x="148" y="918" width="134" height="4" rx="2" fill="#DCE5E1"/>
+</svg>
