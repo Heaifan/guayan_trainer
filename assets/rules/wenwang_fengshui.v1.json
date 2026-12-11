@@ -1,0 +1,3630 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "4d020ae3-db74-44a9-bb68-474b1f031c79",
+      "title": "桥梁取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "trigram",
+            "value": "艮",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "722b7d71-c8ab-40d1-91ea-a0dd1e9d48bd",
+          "name": "桥"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "4d020ae3-db74-44a9-bb68-474b1f031c79__branch_1",
+      "title": "桥梁取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "spirit",
+          "value": "spirit.gou_chen",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "合",
+        "target": {
+          "type": "object",
+          "field": "element",
+          "value": "水",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "d44f6d23-c551-4bd3-b471-4ccb9c7b8959",
+          "name": "桥"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "4d020ae3-db74-44a9-bb68-474b1f031c79__branch_2",
+      "title": "桥梁取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "element",
+                "value": "水",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "a4f02557-b3eb-4e68-b639-50b09124105c",
+          "name": "桥"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "4d020ae3-db74-44a9-bb68-474b1f031c79__branch_3",
+      "title": "桥梁取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "水",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "木",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "5b8fc86c-28d8-4eaf-84eb-1e67d32c48c8",
+          "name": "桥"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "4d020ae3-db74-44a9-bb68-474b1f031c79__branch_4",
+      "title": "桥梁取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "水",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "木",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "052afd59-83bf-4199-a68d-fab6218efb81",
+          "name": "桥"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785",
+      "title": "河流取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "element",
+          "value": "水",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "element",
+          "value": "金",
+          "scope": "changed",
+          "filters": [
+            {
+              "field": "state",
+              "value": "hui_tou_sheng",
+              "negated": false
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "8e76fcf6-db6b-44c5-8edd-c69460bb85d8",
+          "name": "河流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_1",
+      "title": "河流取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "element",
+          "value": "水",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "被冲",
+        "target": {
+          "type": "any",
+          "items": [
+            {
+              "type": "object",
+              "field": "branch",
+              "value": "巳",
+              "scope": "default",
+              "filters": []
+            },
+            {
+              "type": "object",
+              "field": "branch",
+              "value": "午",
+              "scope": "default",
+              "filters": []
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "8c0e90f5-d3e3-4be1-a08a-9687b1befa7b",
+          "name": "河流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_2",
+      "title": "河流取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "element",
+        "value": "水",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "0ee985ab-6645-43cc-a3e2-72115b34a43a",
+          "name": "河流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_3",
+      "title": "河流取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "element",
+          "value": "水",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "被生",
+        "target": {
+          "type": "object",
+          "field": "element",
+          "value": "金",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "77fe25cc-a2b9-4b7d-ae23-e2ec5bb6e1fa",
+          "name": "河流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_4",
+      "title": "河流取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "element",
+              "value": "水",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "被合",
+            "target": {
+              "type": "any",
+              "items": [
+                {
+                  "type": "object",
+                  "field": "branch",
+                  "value": "丑",
+                  "scope": "default",
+                  "filters": []
+                },
+                {
+                  "type": "object",
+                  "field": "branch",
+                  "value": "寅",
+                  "scope": "default",
+                  "filters": []
+                }
+              ]
+            }
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "element",
+              "value": "水",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "被克",
+            "target": {
+              "type": "object",
+              "field": "element",
+              "value": "土",
+              "scope": "default",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "2819749d-8825-4a16-b8a7-56ccade91f4f",
+          "name": "河流被截流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_5",
+      "title": "河流取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "element",
+        "value": "水",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "in_tomb",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "27a311e0-e391-4480-a8b8-d5b6f9a63ebe",
+          "name": "水池，家里有水缸"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_6",
+      "title": "河流取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "element",
+            "value": "水",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.xuan_wu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "element",
+            "value": "水",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.teng_she",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "f66adfc7-0a2c-46a4-a6a1-1c78194c265a",
+          "name": "脏水"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_7",
+      "title": "河流取象（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "element",
+              "value": "水",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "branch",
+              "value": "巳",
+              "scope": "changed",
+              "filters": [
+                {
+                  "field": "state",
+                  "value": "hua_jue",
+                  "negated": false
+                }
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "亥",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "子",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "亥",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "stage.jue",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "子",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "stage.jue",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "5fba1917-e0a6-4132-8643-e381fc73e59d",
+          "name": "河流水变干"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "159f3fc1-7cee-4a8f-bd43-b83fe9abe785__branch_8",
+      "title": "河流取象（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "element",
+        "value": "水",
+        "scope": "hidden",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "dc1d2ca4-7c8f-422a-8619-1137786b777e",
+          "name": "暗流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b",
+      "title": "道路取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.child",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "申",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "cce84280-7a0e-44b5-a276-5f9d5e1abfb0",
+          "name": "道路"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_1",
+      "title": "道路取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "reference",
+          "ruleId": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b",
+          "outputId": "cce84280-7a0e-44b5-a276-5f9d5e1abfb0"
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "3",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "c38797b4-2150-4a77-b7ec-1ec730706d2d",
+          "name": "有路冲门（大凶）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_2",
+      "title": "道路取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "reference",
+          "ruleId": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b",
+          "outputId": "cce84280-7a0e-44b5-a276-5f9d5e1abfb0"
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "2",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "7134fb16-76c9-4e41-b3f6-b7499096a468",
+          "name": "有路冲宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_3",
+      "title": "道路取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "reference",
+          "ruleId": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b",
+          "outputId": "cce84280-7a0e-44b5-a276-5f9d5e1abfb0"
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "1",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "836442bd-0423-4120-a547-5d535fb7d181",
+          "name": "路冲地基"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_4",
+      "title": "道路取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "spirit",
+              "value": "spirit.qing_long",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "生",
+            "target": {
+              "type": "any",
+              "items": [
+                {
+                  "type": "object",
+                  "field": "shi_ying",
+                  "value": "shi",
+                  "scope": "default",
+                  "filters": []
+                },
+                {
+                  "type": "object",
+                  "field": "position",
+                  "value": "2",
+                  "scope": "default",
+                  "filters": []
+                }
+              ]
+            }
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "spirit",
+              "value": "spirit.qing_long",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "合",
+            "target": {
+              "type": "any",
+              "items": [
+                {
+                  "type": "object",
+                  "field": "shi_ying",
+                  "value": "shi",
+                  "scope": "default",
+                  "filters": []
+                },
+                {
+                  "type": "object",
+                  "field": "position",
+                  "value": "2",
+                  "scope": "default",
+                  "filters": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "f7bd1aba-9d6f-4735-858c-fcf0338f81a7",
+          "name": "道路吉利"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_5",
+      "title": "道路取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "spirit",
+          "value": "spirit.qing_long",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "克",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "dd09134d-5aa1-4d21-b93c-f8d85951575b",
+          "name": "道路导致生病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_6",
+      "title": "道路取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_po",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "4cb92f61-e984-4e6a-b891-1799a4e16a39",
+          "name": "道路高低不平，坑坑洼洼"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_7",
+      "title": "道路取象（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_po",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "ri_he",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "4a98971d-dbae-4f6b-a70f-9841850d4afb",
+          "name": "道路高低不平，坑坑洼洼，道路修补过"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_8",
+      "title": "道路取象（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "branch",
+            "value": "申",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "ab2c9c0b-ba02-4b67-b2f8-2a0ad79fbbf7",
+          "name": "丁字路"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fd9d61c8-d17c-4d8c-8393-0228a1c2417b__branch_9",
+      "title": "道路取象（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.brother",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "19107098-da13-4b70-a794-43582c03d423",
+          "name": "反弓路"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_stone_0001",
+      "title": "石头取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "申",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_stone_out_1",
+          "name": "长形石头"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_stone_0001__branch_1",
+      "title": "石头取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "酉",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_stone_out_2",
+          "name": "圆形或加工过的石头"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_stone_0001__branch_2",
+      "title": "石头取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "申",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "酉",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_stone_out_3",
+          "name": "石头裂缝"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_stone_0001__branch_3",
+      "title": "石头取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "申",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "酉",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_stone_out_4",
+          "name": "石头上有洞有坑"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001",
+      "title": "花草树木取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "trigram",
+            "value": "震",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "trigram",
+            "value": "巽",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_1",
+          "name": "花草树木"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_1",
+      "title": "花草树木取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "wang",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xiang",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_2",
+          "name": "花草树木茂盛"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_2",
+      "title": "花草树木取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xiu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "qiu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "si",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_3",
+          "name": "花草树木低矮，稀疏"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_3",
+      "title": "花草树木取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "寅",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_4",
+          "name": "大树"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_4",
+      "title": "花草树木取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "卯",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_5",
+          "name": "花草小木"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_5",
+      "title": "花草树木取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "state",
+        "value": "san_he_mu",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_6",
+          "name": "一片树林"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_6",
+      "title": "花草树木取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "element",
+        "value": "木",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_po",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_7",
+          "name": "树分叉或损折"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_7",
+      "title": "花草树木取象（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "element",
+        "value": "木",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_8",
+          "name": "树有洞"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_8",
+      "title": "花草树木取象（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "element",
+        "value": "木",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_9",
+          "name": "死树"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_9",
+      "title": "花草树木取象（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "卯",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_10",
+          "name": "开花的树"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_tree_0001__branch_10",
+      "title": "花草树木取象（分支11）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "trigram",
+            "value": "艮",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_tree_out_11",
+          "name": "坟上长树（地肥，尽快处理）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001",
+      "title": "地基取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_po",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_1",
+          "name": "地基有损"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_1",
+      "title": "地基取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "1",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "state",
+              "value": "xun_kong",
+              "scope": "changed",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_2",
+          "name": "地基有洞或暗室"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_2",
+      "title": "地基取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "branch",
+            "value": "子",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_3",
+          "name": "地基有洞（鼠洞或水冲引起）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_3",
+      "title": "地基取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "土",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_4",
+          "name": "地基坍塌"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_4",
+      "title": "地基取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "木",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_5",
+          "name": "地基受树根影响"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_5",
+      "title": "地基取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "1",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "合",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "ying",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_6",
+          "name": "地基与邻居相连"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_6",
+      "title": "地基取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "gui_ku",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "fu_ku",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_7",
+          "name": "地基有坟、伏尸"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_7",
+      "title": "地基取象（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "state",
+            "value": "gui_ku",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "in_san_he",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "state",
+            "value": "fu_ku",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "in_san_he",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_8",
+          "name": "多座坟"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_foundation_0001__branch_8",
+      "title": "地基取象（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.parent",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_foundation_out_9",
+          "name": "因地基与邻居争吵"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_shenwei_0001",
+      "title": "神位取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "ordered_trigram",
+        "side": "outer",
+        "branches": [
+          "午",
+          "申",
+          "戌"
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_shenwei_out_1",
+          "name": "神位（家附近有庙、神像）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_shenwei_0001__branch_1",
+      "title": "神位取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "nayin",
+        "value": "佛灯火",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_shenwei_out_2",
+          "name": "神位（佛灯火）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_shenwei_0001__branch_2",
+      "title": "神位取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "any",
+            "items": [
+              {
+                "type": "object",
+                "field": "trigram",
+                "value": "乾",
+                "scope": "default",
+                "filters": []
+              },
+              {
+                "type": "object",
+                "field": "trigram",
+                "value": "兑",
+                "scope": "default",
+                "filters": []
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.officer",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_shenwei_out_3",
+          "name": "神位（乾兑宫官鬼）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_shenwei_0001__branch_3",
+      "title": "神位取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "酉",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_shenwei_out_4",
+          "name": "神佛"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_shenwei_0001__branch_4",
+      "title": "神位取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.officer",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_he",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_shenwei_out_5",
+          "name": "鬼影煞"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_well_0001",
+      "title": "水井取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "branch",
+            "value": "子",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_well_out_1",
+          "name": "水井"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_well_0001__branch_1",
+      "title": "水井取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "辰",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_well_out_2",
+          "name": "水井"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_well_0001__branch_2",
+      "title": "水井取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "state",
+        "value": "cai_ku",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_well_out_3",
+          "name": "水井"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_well_0001__branch_3",
+      "title": "水井取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "any",
+            "items": [
+              {
+                "type": "reference",
+                "ruleId": "wwfs_well_0001",
+                "outputId": "wwfs_well_out_1"
+              },
+              {
+                "type": "reference",
+                "ruleId": "wwfs_well_0001__branch_1",
+                "outputId": "wwfs_well_out_2"
+              },
+              {
+                "type": "reference",
+                "ruleId": "wwfs_well_0001__branch_2",
+                "outputId": "wwfs_well_out_3"
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "items": [
+              {
+                "type": "object",
+                "field": "state",
+                "value": "yue_po",
+                "scope": "default",
+                "filters": []
+              },
+              {
+                "type": "object",
+                "field": "state",
+                "value": "xun_kong",
+                "scope": "default",
+                "filters": []
+              },
+              {
+                "type": "object",
+                "field": "state",
+                "value": "stage.jue",
+                "scope": "default",
+                "filters": []
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_well_out_4",
+          "name": "水井干涸或无井"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_well_0001__branch_4",
+      "title": "水井取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "yue_he",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "ri_he",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "he_ban",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_well_out_5",
+          "name": "井被盖住"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_kiln_0001",
+      "title": "窑或锻造厂取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "branch",
+        "value": "戌",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_kiln_out_1",
+          "name": "窑或锻造厂"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_kiln_0001__branch_1",
+      "title": "窑或锻造厂取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "nayin",
+        "value": "炉中火",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_kiln_out_2",
+          "name": "窑或锻造厂"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_toilet_0001",
+      "title": "厕所取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.xuan_wu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.brother",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.xuan_wu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.brother",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "水",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.teng_she",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_toilet_out_1",
+          "name": "厕所"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_toilet_0001__branch_1",
+      "title": "厕所取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "spirit",
+          "value": "spirit.xuan_wu",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "movement",
+              "value": "moving",
+              "negated": false
+            }
+          ]
+        },
+        "action": "合",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "3",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "wwfs_toilet_out_2",
+          "name": "污浊之气进家"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_toilet_0001__branch_2",
+      "title": "厕所取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "nayin",
+        "value": "沙中金",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "branch",
+            "value": "未",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_toilet_out_3",
+          "name": "厕所"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001",
+      "title": "门取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.brother",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "卯",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "branch",
+            "value": "酉",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_1",
+          "name": "门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_1",
+      "title": "门取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_2",
+          "name": "内门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_2",
+      "title": "门取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_3",
+          "name": "外门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_3",
+      "title": "门取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "state",
+            "value": "yue_po",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_4",
+          "name": "门破"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_4",
+      "title": "门取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "state",
+            "value": "xun_kong",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_5",
+          "name": "门有空隙，无门或者有洞"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_5",
+      "title": "门取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_6",
+          "name": "门豪华"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_6",
+      "title": "门取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_7",
+          "name": "门庭热闹或挂有灯笼"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_7",
+      "title": "门取象（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_8",
+          "name": "门临大路"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_8",
+      "title": "门取象（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.xuan_wu",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_9",
+          "name": "门前暗淡，大门隐蔽"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_9",
+      "title": "门取象（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.teng_she",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_10",
+          "name": "门口怪异"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_10",
+      "title": "门取象（分支11）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_11",
+          "name": "门突出，不好用"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_11",
+      "title": "门取象（分支12）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.parent",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "3",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_12",
+          "name": "有建筑物直对门口"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_12",
+      "title": "门取象（分支13）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "3",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_13",
+          "name": "有大路冲门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_13",
+      "title": "门取象（分支14）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.brother",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "3",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_14",
+          "name": "门对门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_14",
+      "title": "门取象（分支15）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_15",
+          "name": "改门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_15",
+      "title": "门取象（分支16）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_16",
+          "name": "修门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_16",
+      "title": "门取象（分支17）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.officer",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_17",
+          "name": "大门不安全"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_17",
+      "title": "门取象（分支18）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.xuan_wu",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_18",
+          "name": "门临玄武动主风流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_18",
+      "title": "门取象（分支19）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_19",
+          "name": "口舌、官司、火灾"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_door_0001__branch_19",
+      "title": "门取象（分支20）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_door_0001",
+            "outputId": "wwfs_door_out_1"
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_door_out_20",
+          "name": "灾祸疾病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_roof_0001",
+      "title": "屋顶取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_he",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "ri_he",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "he_ban",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_roof_out_1",
+          "name": "屋顶上建有东西或天井上有吊的东西"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_roof_0001__branch_1",
+      "title": "屋顶取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_po",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_roof_out_2",
+          "name": "屋顶有裂缝，屋顶漏水"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_roof_0001__branch_2",
+      "title": "屋顶取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_roof_out_3",
+          "name": "开有天窗，屋顶凹陷，屋顶透明"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001",
+      "title": "床取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.teng_she",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_1",
+          "name": "睡眠不好，噩梦惊恐"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001__branch_1",
+      "title": "床取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "3",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "relative",
+                  "value": "relative.child",
+                  "negated": false
+                },
+                {
+                  "field": "spirit",
+                  "value": "spirit.teng_she",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "relative",
+              "value": "relative.officer",
+              "scope": "changed",
+              "filters": []
+            }
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.child",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.teng_she",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "in_tomb",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_2",
+          "name": "小孩惊恐"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001__branch_2",
+      "title": "床取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_3",
+          "name": "枕头夫妻话语多"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001__branch_3",
+      "title": "床取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_4",
+          "name": "夫妻不相言语"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001__branch_4",
+      "title": "床取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.zhu_que",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.teng_she",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_5",
+          "name": "梦话"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001__branch_5",
+      "title": "床取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_6",
+          "name": "打架争吵"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_bed_0001__branch_6",
+      "title": "床取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.zhu_que",
+                "negated": false
+              },
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "element",
+            "value": "木",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.qing_long",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_bed_out_7",
+          "name": "床上抽烟引火灾"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_wall_0001",
+      "title": "墙壁取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.brother",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_wall_out_1",
+          "name": "墙壁"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_wall_0001__branch_1",
+      "title": "墙壁取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_wall_0001",
+            "outputId": "wwfs_wall_out_1"
+          },
+          {
+            "type": "object",
+            "field": "state",
+            "value": "yue_po",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_wall_out_2",
+          "name": "墙有裂缝"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_wall_0001__branch_2",
+      "title": "墙壁取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_wall_0001",
+            "outputId": "wwfs_wall_out_1"
+          },
+          {
+            "type": "object",
+            "field": "state",
+            "value": "xun_kong",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_wall_out_3",
+          "name": "墙上有洞，或者没有围墙"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_wall_0001__branch_3",
+      "title": "墙壁取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "reference",
+          "ruleId": "wwfs_wall_0001",
+          "outputId": "wwfs_wall_out_1"
+        },
+        "action": "被冲",
+        "target": {
+          "type": "any",
+          "items": [
+            {
+              "type": "object",
+              "field": "movement",
+              "value": "moving",
+              "scope": "default",
+              "filters": []
+            },
+            {
+              "type": "object",
+              "field": "movement",
+              "value": "still",
+              "scope": "default",
+              "filters": []
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "wwfs_wall_out_4",
+          "name": "墙壁倾斜"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_wall_0001__branch_4",
+      "title": "墙壁取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "reference",
+            "ruleId": "wwfs_wall_0001",
+            "outputId": "wwfs_wall_out_1"
+          },
+          {
+            "type": "any",
+            "items": [
+              {
+                "type": "object",
+                "field": "state",
+                "value": "yue_he",
+                "scope": "default",
+                "filters": []
+              },
+              {
+                "type": "object",
+                "field": "state",
+                "value": "ri_he",
+                "scope": "default",
+                "filters": []
+              },
+              {
+                "type": "object",
+                "field": "state",
+                "value": "he_ban",
+                "scope": "default",
+                "filters": []
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_wall_out_5",
+          "name": "墙壁上有装饰物"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_pole_0001",
+      "title": "电线杆/变压器取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "3",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "branch",
+                  "value": "申",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "合",
+            "target": {
+              "type": "object",
+              "field": "position",
+              "value": "6",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "branch",
+                  "value": "巳",
+                  "negated": false
+                }
+              ]
+            }
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "branch",
+              "value": "申",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "合",
+            "target": {
+              "type": "object",
+              "field": "branch",
+              "value": "巳",
+              "scope": "default",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_pole_out_1",
+          "name": "电线杆、发射塔"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_grave_0001",
+      "title": "坟/墓碑取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "state",
+            "value": "fu_ku",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "state",
+            "value": "gui_ku",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_grave_out_1",
+          "name": "坟"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_grave_0001__branch_1",
+      "title": "坟/墓碑取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "wwfs_grave_out_2",
+          "name": "坟有洞或塌陷"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "wwfs_grave_0001__branch_2",
+      "title": "坟/墓碑取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "nayin",
+        "value": "路旁土",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "wwfs_grave_out_3",
+          "name": "坟 / 墓碑"
+        }
+      ]
+    }
+  ]
+}

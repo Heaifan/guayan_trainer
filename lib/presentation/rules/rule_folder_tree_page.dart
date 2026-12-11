@@ -14,10 +14,20 @@ import '../../domain/rules/packages/global_rule_pack_registry.dart';
 import '../../domain/rules/packages/portable_rule_package.dart';
 import '../../domain/rules/packages/rule_package_importer.dart';
 import '../../domain/rules/packages/rule_package_store.dart';
+import '../../domain/rules/natural_rules/natural_rule.dart';
+import '../../domain/rules/natural_rules/natural_rule_bundle_codec.dart';
+import '../../domain/rules/natural_rules/natural_rule_store.dart';
+import '../../domain/rules/natural_rules/natural_reference_validation.dart';
+import '../../domain/rules/natural_rules/natural_editor_draft.dart';
+import '../../domain/rules/natural_rules/legacy_rule_migration.dart';
+import '../../domain/rules/natural_rules/legacy_rule_migration_runner.dart';
+import '../../domain/hexagram_case.dart';
+import '../../services/rules/natural_preset_seeder.dart';
 import '../../services/rules/rule_package_file_adapter.dart';
 import '../casting/casting_tokens.dart';
 import 'rule_detail_page.dart';
 import 'rule_editor_page.dart';
+import 'natural_rule_editor_page.dart';
 import 'widgets/rule_app_bar.dart';
 import 'widgets/rule_folder_tree.dart';
 import 'widgets/rule_search_bar.dart';
@@ -27,9 +37,11 @@ class RuleFolderTreePage extends StatefulWidget {
   const RuleFolderTreePage({
     super.key,
     this.fileAdapter = const RulePackageFileAdapter(),
+    this.testCase,
   });
 
   final RulePackageFileAdapter fileAdapter;
+  final HexagramCase? testCase;
 
   @override
   State<RuleFolderTreePage> createState() => _RuleFolderTreePageState();
@@ -37,12 +49,14 @@ class RuleFolderTreePage extends StatefulWidget {
 
 class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
   late final CustomRuleStore _customStore;
+  final NaturalRuleStore _naturalStore = NaturalRuleStore();
   late final CustomRuleService _customService;
   late final GlobalRulePackRegistry _registry;
   late final RuleLibraryService _library;
   late final RulePackageImporter _importer;
   RuleLibraryService? _loaded;
   List<RuleDefinition> _rules = [];
+  List<NaturalRule> _naturalRules = [];
   String _query = '';
   String _filter = '全部';
 
@@ -65,16 +79,25 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
 
   Future<void> _load() async {
     await _customService.load();
+    await _naturalStore.load();
     await _registry.load();
     await _library.load();
+    await NaturalPresetSeeder.seedAll(
+      store: _naturalStore,
+      library: _library,
+    );
     final packageRules = [
       for (final item in _registry.installedPacks) ...item.package.rules,
     ];
-    await _library.ensureMigrated([..._customStore.getAll(), ...packageRules]);
+    await _library.ensureMigrated([
+      ..._customStore.getAll(),
+      ...packageRules,
+    ], additionalRuleIds: _naturalStore.rules.map((rule) => rule.id));
     if (!mounted) return;
     setState(() {
       _loaded = _library;
       _rules = [..._customStore.getAll(), ...packageRules];
+      _naturalRules = _naturalStore.rules;
     });
   }
 
@@ -141,19 +164,135 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
   }
 
   Future<void> _createRule({String? targetFolderId}) async {
-    await Navigator.push<void>(
+    final savedId = await Navigator.push<String>(
       context,
       MaterialPageRoute(
-        builder: (_) => RuleEditorPage(
-          service: _customService,
-          initialRule: null,
-          targetFolderId: targetFolderId,
-          onSavedRule: targetFolderId == null
-              ? null
-              : (saved) => _library.moveRule(saved.ruleId.id, targetFolderId),
+        builder: (_) => NaturalRuleEditorPage(
+          store: _naturalStore,
+          testCase: widget.testCase,
         ),
       ),
     );
+    if (savedId != null) {
+      await _load();
+      if (targetFolderId != null) {
+        await _library.moveRule(savedId, targetFolderId);
+      }
+    }
+    await _load();
+  }
+
+  Future<void> _editNatural(NaturalRule rule) async {
+    try {
+      NaturalEditorDraft.fromRule(rule);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('无法编辑：$error')));
+      }
+      return;
+    }
+    await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => NaturalRuleEditorPage(
+          store: _naturalStore,
+          initialRule: rule,
+          testCase: widget.testCase,
+        ),
+      ),
+    );
+    await _load();
+  }
+
+  List<NaturalRule> _naturalGroup(NaturalRule root) {
+    final prefix = '${root.id}__branch_';
+    return [
+      root,
+      for (final r in _naturalStore.rules)
+        if (r.id.startsWith(prefix)) r,
+    ];
+  }
+
+  Future<void> _toggleNatural(NaturalRule rule, bool enabled) async {
+    for (final item in _naturalGroup(rule)) {
+      await _naturalStore.upsert(
+        NaturalRule(
+          id: item.id,
+          title: item.title,
+          condition: item.condition,
+          outputs: item.outputs,
+          version: item.version,
+          enabled: enabled,
+        ),
+      );
+    }
+    await _load();
+  }
+
+  Future<void> _naturalAction(NaturalRule rule, String action) async {
+    final group = _naturalGroup(rule);
+    final groupIds = {for (final item in group) item.id};
+    if (action == 'export') {
+      final base = rule.title.trim().isEmpty ? 'guayan_rule' : rule.title.trim();
+      final ok = await widget.fileAdapter.saveJson(
+        exportNaturalRulesJson(group),
+        fileName: '$base.json',
+      );
+      if (mounted) {
+        _message(
+          ok
+              ? '已导出“$base”${group.length > 1 ? '（${group.length} 个分支）' : ''}'
+              : '已取消导出',
+        );
+      }
+      return;
+    } else if (action == 'move') {
+      final folder = await _chooseFolder();
+      if (folder != null) {
+        for (final item in group) {
+          await _library.moveRule(item.id, folder);
+        }
+      }
+    } else if (action == 'delete') {
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(
+            group.length > 1
+                ? '删除“${rule.title}”及其 ${group.length} 个分支？'
+                : '删除“${rule.title}”？',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('取消'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('删除'),
+            ),
+          ],
+        ),
+      );
+      if (confirm == true) {
+        try {
+          validateNaturalReferences(
+            _naturalStore.rules.where((item) => !groupIds.contains(item.id)),
+          );
+          for (final item in group) {
+            await _naturalStore.delete(item.id);
+          }
+        } catch (error) {
+          if (mounted) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text('不能删除：$error')));
+          }
+        }
+      }
+    }
     await _load();
   }
 
@@ -182,8 +321,14 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
     final text = await widget.fileAdapter.pickJson();
     if (!mounted || text == null) return;
     try {
+      final decoded = jsonDecode(text);
+      if (decoded is List ||
+          (decoded is Map && decoded['format'] == 'guayan_natural_rules')) {
+        await _importNaturalRaw(text, targetFolderId: targetFolderId);
+        return;
+      }
       final package = PortableRulePackage.fromJson(
-        Map<String, Object?>.from(jsonDecode(text) as Map),
+        Map<String, Object?>.from(decoded as Map),
       );
       final ok = await showDialog<bool>(
         context: context,
@@ -219,6 +364,93 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
       }
     } catch (error) {
       if (mounted) _message(error.toString());
+    }
+  }
+
+  Future<void> _migrateLegacyRules() async {
+    if (_customStore.getAll().isEmpty) {
+      _message('当前没有需要迁移的旧自定义规则');
+      return;
+    }
+    final report = await migrateLegacyCustomRules(
+      legacyStore: _customStore,
+      naturalStore: _naturalStore,
+    );
+    await _load();
+    if (!mounted) return;
+    final failed = report.items
+        .where((i) => i.status == LegacyMigrationStatus.failed)
+        .toList();
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('旧规则迁移报告'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '已迁移 ${report.migratedCount} 条 · 已跳过 ${report.skippedCount} 条 · 未迁移 ${report.failedCount} 条',
+              ),
+              if (report.backupSaved) const Text('已自动备份原始旧规则存储'),
+              if (failed.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                const Text('未迁移明细（原始规则已保留）：', style: TextStyle(fontWeight: FontWeight.w600)),
+                for (final item in failed)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text('• ${item.title.isEmpty ? item.ruleId : item.title}：${item.reason ?? '不支持'}'),
+                  ),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('确定'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportNaturalRules() async {
+    if (_naturalStore.rules.isEmpty) {
+      _message('当前没有可导出的新规则');
+      return;
+    }
+    final ok = await widget.fileAdapter.saveJson(
+      exportNaturalRulesJson(_naturalStore.rules),
+      fileName: 'guayan_natural_rules.json',
+    );
+    if (mounted) _message(ok ? '已导出 ${_naturalStore.rules.length} 条新规则' : '已取消导出');
+  }
+
+  Future<void> _importNaturalRules() async {
+    final raw = await widget.fileAdapter.pickJson();
+    if (!mounted || raw == null) return;
+    await _importNaturalRaw(raw);
+  }
+
+  Future<void> _importNaturalRaw(String raw, {String? targetFolderId}) async {
+    try {
+      final rules = decodeNaturalRulesBundle(
+        raw,
+        existingIds: {for (final r in _naturalStore.rules) r.id},
+        existingRules: _naturalStore.rules,
+      );
+      for (final rule in rules) {
+        await _naturalStore.upsert(rule);
+        if (targetFolderId != null) {
+          await _library.moveRule(rule.id, targetFolderId);
+        }
+      }
+      await _load();
+      if (mounted) _message('已导入 ${rules.length} 条新规则');
+    } catch (error) {
+      if (mounted) _message('导入失败：$error');
     }
   }
 
@@ -279,7 +511,9 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
   }
 
   Future<void> _editRule(RuleDefinition rule, {bool isCopy = false}) async {
-    final isCustom = _customStore.getAll().any((item) => item.ruleId == rule.ruleId);
+    final isCustom = _customStore.getAll().any(
+      (item) => item.ruleId == rule.ruleId,
+    );
     if (!isCustom && !isCopy) {
       await Navigator.push<void>(
         context,
@@ -362,9 +596,7 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
               onPressed: () => Navigator.pop(context, folder.folderId),
               child: Padding(
                 padding: EdgeInsets.only(left: depth * 16.0),
-                child: Text(
-                  depth == 0 ? folder.name : '└ ${folder.name}',
-                ),
+                child: Text(depth == 0 ? folder.name : '└ ${folder.name}'),
               ),
             ),
         ],
@@ -375,11 +607,17 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
   @override
   Widget build(BuildContext context) {
     final loaded = _loaded;
-    final enabledCount = _rules.where((r) => r.enabled).length;
-    final customCount = _rules
-        .where((r) => _customStore.getAll().any((c) => c.ruleId == r.ruleId))
-        .length;
-    final importedCount = _rules.length - customCount;
+    final enabledCount =
+        _rules.where((r) => r.enabled).length +
+        _naturalRules.where((r) => r.enabled).length;
+    final customCount =
+        _rules
+            .where(
+              (r) => _customStore.getAll().any((c) => c.ruleId == r.ruleId),
+            )
+            .length +
+        _naturalRules.length;
+    final importedCount = _rules.length + _naturalRules.length - customCount;
 
     return Scaffold(
       backgroundColor: CastingTokens.page,
@@ -405,6 +643,20 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
             ),
             tooltip: '新建规则',
           ),
+          PopupMenuButton<String>(
+            key: const Key('folder-more-menu'),
+            tooltip: '更多操作',
+            onSelected: (value) {
+              if (value == 'migrate_legacy') _migrateLegacyRules();
+              if (value == 'export_natural') _exportNaturalRules();
+              if (value == 'import_natural') _importNaturalRules();
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: 'migrate_legacy', child: Text('迁移旧规则')),
+              PopupMenuItem(value: 'import_natural', child: Text('导入新规则 JSON')),
+              PopupMenuItem(value: 'export_natural', child: Text('导出新规则 JSON')),
+            ],
+          ),
         ],
       ),
       body: loaded == null
@@ -425,7 +677,8 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
                         child: Row(
                           children: [
                             _TreeFilterPill(
-                              label: '全部 ${_rules.length}',
+                              label:
+                                  '全部 ${_rules.length + _naturalRules.length}',
                               selected: _filter == '全部',
                               onTap: () => setState(() => _filter = '全部'),
                             ),
@@ -457,6 +710,20 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
                   child: RuleFolderTree(
                     index: loaded.index,
                     rules: _filteredRules,
+                    naturalRules: _naturalRules
+                        .where(
+                          (rule) =>
+                              (_filter != '已启用' || rule.enabled) &&
+                              _filter != '导入规则' &&
+                              (_query.trim().isEmpty ||
+                                  rule.title.toLowerCase().contains(
+                                    _query.trim().toLowerCase(),
+                                  )),
+                        )
+                        .toList(),
+                    onNaturalTap: _editNatural,
+                    onNaturalToggle: _toggleNatural,
+                    onNaturalAction: _naturalAction,
                     onFolderToggle: _toggleFolder,
                     onRuleToggle: _toggleRule,
                     onFolderAction: _folderAction,
@@ -465,7 +732,7 @@ class _RuleFolderTreePageState extends State<RuleFolderTreePage> {
                     onRuleTap: (rule) => _editRule(rule),
                   ),
                 ),
-                if (_rules.isEmpty)
+                if (_rules.isEmpty && _naturalRules.isEmpty)
                   Expanded(
                     child: Center(
                       child: Padding(

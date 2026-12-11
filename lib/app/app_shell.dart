@@ -26,6 +26,7 @@ import '../services/calendar/casting_calendar_service.dart';
 import '../services/cases/case_repository.dart';
 import '../services/cases/json_case_repository.dart';
 import '../services/cases/formal_case_recompute_service.dart';
+import '../services/rules/natural_preset_seeder.dart';
 import '../services/relation_annotation_store.dart';
 import '../services/manual_relation_store.dart';
 import '../../domain/rules/core/rule_definition.dart';
@@ -41,6 +42,7 @@ import '../../domain/rules/natural_rules/natural_rule_runtime.dart';
 import '../../domain/rules/natural_rules/natural_rule_store.dart';
 import '../../domain/rules/natural_rules/natural_system_rules.dart';
 import '../../domain/rules/library/natural_rule_access.dart';
+import '../../domain/rules/library/rule_library_service.dart';
 import '../../domain/rules/library/rule_library_store.dart';
 
 /// 卦眼 2.0 应用壳。
@@ -386,7 +388,13 @@ class AppShellState extends State<AppShell> {
       await _customRuleService.load();
       await _globalRulePackRegistry.load();
       await _naturalRuleStore.load();
-      final naturalIndex = await RuleLibraryStore().load();
+      final libraryService = RuleLibraryService(RuleLibraryStore());
+      await libraryService.load();
+      await NaturalPresetSeeder.seedAll(
+        store: _naturalRuleStore,
+        library: libraryService,
+      );
+      final naturalIndex = libraryService.index;
       final assembler = RuntimeRuleSetAssembler(
         customRuleService: _customRuleService,
         availableTopics: const <RulePack>[],

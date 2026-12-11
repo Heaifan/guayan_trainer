@@ -1,0 +1,597 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_fumu",
+      "title": "六亲住宅风水·父母",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.parent",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_fumu_out_1",
+          "name": "小儿多病灾"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_fumu__branch_1",
+      "title": "六亲住宅风水·父母（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.parent",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_fumu_out_2",
+          "name": "无祖屋，住房之人不是经商之人"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_fumu__branch_2",
+      "title": "六亲住宅风水·父母（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.parent",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "shi_ying",
+            "value": "shi",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_fumu_out_3",
+          "name": "得祖宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_fumu__branch_3",
+      "title": "六亲住宅风水·父母（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_fumu_out_4",
+          "name": "楼层低"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_fumu__branch_4",
+      "title": "六亲住宅风水·父母（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_fumu_out_5",
+          "name": "楼层中等"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_fumu__branch_5",
+      "title": "六亲住宅风水·父母（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_fumu_out_6",
+          "name": "楼层偏高"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_qicai",
+      "title": "六亲住宅风水·妻财",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.wife",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_qicai_out_1",
+          "name": "仓灶厨房"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_qicai__branch_1",
+      "title": "六亲住宅风水·妻财（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.wife",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_qicai_out_2",
+          "name": "父母有灾，损耗，妻子多灾，克长辈"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_qicai__branch_2",
+      "title": "六亲住宅风水·妻财（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.wife",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.child",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_qicai_out_3",
+          "name": "妻财福都上卦，财福两全"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_qicai__branch_3",
+      "title": "六亲住宅风水·妻财（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.wife",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_qicai_out_4",
+          "name": "事不得成"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_qicai__branch_4",
+      "title": "六亲住宅风水·妻财（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.wife",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "wang",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.wife",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xiang",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_qicai_out_5",
+          "name": "豪门之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_qicai__branch_5",
+      "title": "六亲住宅风水·妻财（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.wife",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.brother",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_qicai_out_6",
+          "name": "破财之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun",
+      "title": "六亲住宅风水·子孙",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.child",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_1",
+          "name": "走廊、厢房"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun__branch_1",
+      "title": "六亲住宅风水·子孙（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.child",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_2",
+          "name": "克官，不利做官利经商"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun__branch_2",
+      "title": "六亲住宅风水·子孙（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.child",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_3",
+          "name": "无子或子迟，后代不旺"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun__branch_3",
+      "title": "六亲住宅风水·子孙（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "5",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "relative",
+              "value": "relative.child",
+              "negated": false
+            }
+          ]
+        },
+        "action": "合",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.parent",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_4",
+          "name": "子孙继承祖产"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun__branch_4",
+      "title": "六亲住宅风水·子孙（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "刑",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.parent",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_5",
+          "name": "子孙不肖，或无祖产继承"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun__branch_5",
+      "title": "六亲住宅风水·子孙（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_6",
+          "name": "宅中小房间多"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_03_zisun__branch_6",
+      "title": "六亲住宅风水·子孙（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.brother",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_03_zisun_out_7",
+          "name": "住宅不安"
+        }
+      ]
+    }
+  ]
+}

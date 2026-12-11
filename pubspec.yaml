@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 3.0.0+38
+version: 3.0.0+53
 
 environment:
   sdk: ^3.11.5
@@ -69,6 +69,16 @@ flutter:
     - assets/calendar/
     - assets/shensha/standard.v1.json
     - assets/shensha/bazi.v1.json
+    - assets/relations/bazi.v1.json
+    - assets/relations/liuyao.v1.json
+    - assets/rules/wenwang_fengshui.v1.json
+    - assets/rules/fengshui_miji_01_shiying.v1.json
+    - assets/rules/fengshui_miji_02_guashen.v1.json
+    - assets/rules/fengshui_miji_03_liuqin.v1.json
+    - assets/rules/fengshui_miji_04_liushen.v1.json
+    - assets/rules/fengshui_miji_05_yaowei.v1.json
+    - assets/rules/health_miji_01_rules.v1.json
+    - assets/rules/health_miji_02_organs.v1.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

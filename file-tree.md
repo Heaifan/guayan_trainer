@@ -1,20 +1,34 @@
 # GUAYAN Trainer file tree
 
+## GUAYAN-LIUYAO-WENWANG-FENGSHUI — 2026-12-11
+
+| 文件/目录 | 职责 |
+| --- | --- |
+| `assets/rules/wenwang_fengshui.v1.json` | 内置「文王卦风水秘法」自然规则包（桥梁 5、河流 9、道路 10、石头 4、花草树木 11、地基 9、神位 5、水井 5、窑或锻造厂 2、厕所 3、门 20、屋顶 3、床 7、墙壁 5、电线杆/变压器 1、坟/墓碑 3，共 102 条） |
+| `assets/rules/fengshui_miji_01_shiying.v1.json` .. `05_yaowei.v1.json` | 内置「文王卦风水技法秘籍」5 个分章 JSON（世应 10、卦身 8、六亲 19、六神 27、爻位 53，共 117 条） |
+| `assets/rules/health_miji_01_rules.v1.json`、`02_organs.v1.json` | 内置「文王卦健康秘籍」2 个 JSON（断病八大法则 8 条、病例病位取象 18 条，共 26 条） |
+| `lib/domain/rules/facts/strength_hexagram_facts.dart`、`lib/domain/rules/objects/rule_object_candidates.dart` | 补充 `hexagram_type`（八纯/游魂/归魂/游魂变归魂/六合/安静）并开放 `missing_element`、`guashen_palace`、`hexagram_type` 积木查询 |
+| `lib/domain/rules/facts/sanhe_facts.dart`、`state_completeness_facts.dart`、`lib/domain/rules/natural_rules/natural_editor_options.dart`、`natural_system_rules.dart` | 补齐三合四局（`san_he_mu/shui/huo/jin`）与五六亲库（`fu_ku/xiong_ku/zi_ku/cai_ku/gui_ku`）派生事实与积木选项 |
+| `lib/services/rules/natural_preset_seeder.dart` | 首次加载时幂等创建「文王卦风水秘法」文件夹并导入内置自然规则，后续尊重用户删改 |
+| `lib/presentation/rules/rule_folder_tree_page.dart`、`lib/app/app_shell.dart` | 在规则树加载与六爻规则重算路径接入 `NaturalPresetSeeder.seedAll` |
+| `test/services/rules/natural_preset_seeder_test.dart` | 验证 24 条规则解码、`NaturalEditorDraft.fromRule` 可编辑性及幂等预置 |
+| `pubspec.yaml` | 注册 `assets/rules/wenwang_fengshui.v1.json` |
+
 ## GUAYAN-BAZI-V1 — 2026-12-10
 
 | 文件/目录 | 职责 |
 | --- | --- |
 | `docs/bazi_input_ui_design.svg`、`bazi_chart_ui_design.svg`、`bazi_pro_chart_ui_design.svg`、`bazi_detail_ui_design.svg`、`bazi_cases_ui_design.svg`、`bazi_rule_editor_ui_design.svg` | 四柱八字板块（排盘输入、基本命盘、问真专业细盘、旺衰详析、命例台账及二期规则编辑器）XYUI 430×932 SVG 设计稿 |
 | `lib/domain/calendar/lunar_calendar.dart` | 补充 `isLeapMonth`、`leapMonthOf`、`daysInMonth` 与 `solarFor`（公历 ↔ 农历双向往返） |
-| `lib/data/bazi_city_longitudes.dart` | 常用城市东经度表（供真太阳时校正） |
+| `lib/data/bazi_city_longitudes.dart`、`bazi_life_model_tables.dart`、`bazi_energy_luck_tables.dart`、`bazi_tengod_quick_tables.dart` | 常用城市东经度表与明易古法八字结构模型、阴阳五行 15 象、增运五维及十神组合数据表 |
 | `lib/domain/bazi/bazi_input_models.dart`、`bazi_models.dart`、`bazi_luck_models.dart` | 八字输入参数、命盘柱位与大运流年流月纯 Dart 模型 |
 | `lib/domain/bazi/bazi_ten_gods.dart`、`bazi_hidden_stems.dart`、`bazi_twelve_stages.dart`、`bazi_true_solar_time.dart`、`bazi_auxiliary.dart` | 十神、问真正宗地支藏干、十干十二长生（火土同宫）、离线均时差真太阳时及胎命身/人元司令 |
 | `lib/domain/bazi/bazi_chart_engine.dart`、`bazi_luck_engine.dart`、`bazi_reverse_lookup.dart` | 立春换年、十二节换月、区分早晚子时、精准起运推演及 1900–2100 四柱反查引擎 |
-| `lib/domain/bazi/bazi_relations.dart`、`bazi_relation_tables.dart`、`bazi_relations_engine.dart`、`bazi_strength_analyzer.dart`、`bazi_pro_analysis.dart`、`bazi_liuqin_analysis.dart` | 原局/岁运干支合冲刑害破（含暗合与方向箭头）、五行旺衰透视及专业细盘流通/宫位/六亲与盖头截脚/旺相休囚死分析 |
+| `lib/domain/bazi/bazi_relations.dart`、`bazi_relation_tables.dart`、`bazi_relations_engine.dart`、`bazi_strength_analyzer.dart`、`bazi_pro_analysis.dart`、`bazi_liuqin_analysis.dart`、`bazi_tiyong_analysis.dart`、`bazi_life_model_analysis.dart`、`bazi_energy_luck_analysis.dart`、`bazi_custom_rules.dart`、`bazi_custom_combo_matcher.dart` | 原局/岁运干支合冲刑害破（含子巳/卯巳暗合、严格拱局、方向箭头）、五行旺衰透视、专业细盘生克路线/宫位/六亲、体用工具、我宫它宫/八大人生模型、阴阳增运/岁运应期及自定义组合规则求值引擎 |
 | `assets/shensha/bazi.v1.json`、`lib/domain/bazi/bazi_shensha_engine.dart` | 30 项问真口径八字神煞 JSON 资产与逐柱匹配引擎 |
 | `lib/services/bazi/bazi_case_record.dart`、`bazi_case_repository.dart` | 独立于六爻的本地 JSON 命例档案模型与持久化仓库 |
 | `lib/app/navigation/divination_mode.dart`、`lib/app/app_shell.dart`、`lib/presentation/casting/casting_page.dart`、`widgets/casting_app_bar.dart`、`lib/presentation/review/review_page.dart`、`widgets/review_app_bar.dart` | 顶部「六爻 \| 八字」模式切换胶囊与八字 3 Tab 工作台壳层接入（默认六爻路径零破坏） |
-| `lib/presentation/bazi/bazi_input_page.dart`、`bazi_chart_page.dart`、`bazi_cases_page.dart`、`widgets/` | 八字排盘输入（滚轮+年份直输、城市真太阳、四柱反查、最近排盘）、基本命盘/专业详析双子页（6 列岁运联动、Solo 关系弧线走廊、大运流年流月、五行旺衰、胎命身、神煞总览）及命例台账页 |
+| `lib/presentation/bazi/bazi_input_page.dart`、`bazi_chart_page.dart`、`bazi_cases_page.dart`、`widgets/`（含 `bazi_life_model_card.dart`、`bazi_decision_cards.dart`、`bazi_notes_rule_sections.dart`） | 八字排盘输入（滚轮+年份直输、城市真太阳、1986–1991 夏令时提示、四柱反查、最近排盘）、基本命盘/专业详析/断事笔记三子页（专业细盘仅留十神组合与格局；其余自定义规则命中按板块折叠移入断事笔记；六爻关系页同步接入 `relation_rule_hits_section.dart` 规则命中折叠区）及命例台账页 |
 | `test/domain/bazi/`、`test/services/bazi/`、`test/presentation/bazi/`、`test/domain/calendar/lunar_calendar_test.dart` | 立春/清明/早晚子时/真太阳时/四柱反查/起运大运/干支关系/神煞 JSON/命例仓库及端到端 Widget 流测试 |
 | `pubspec.yaml` | 注册 `assets/shensha/bazi.v1.json`；FEATURE Counter `3.0.0+37 → 3.0.0+38` |
 

@@ -1,0 +1,2096 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1",
+      "title": "爻位住宅风水·初爻",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "土",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "土",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "ri_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_1",
+          "name": "旧宅，地基破缺"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_1",
+      "title": "爻位住宅风水·初爻（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "1",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "element",
+              "value": "土",
+              "negated": false
+            }
+          ]
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "element",
+          "value": "土",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_2",
+          "name": "宅基下有坟"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_2",
+      "title": "爻位住宅风水·初爻（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "土",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "1",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "element",
+                  "value": "土",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "state",
+              "value": "xun_kong",
+              "scope": "changed",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_3",
+          "name": "下面有洞或者车库"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_3",
+      "title": "爻位住宅风水·初爻（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_4",
+          "name": "伤子孙或者保姆"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_4",
+      "title": "爻位住宅风水·初爻（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "gui_ku",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_5",
+          "name": "宅基下面原来有古墓"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_5",
+      "title": "爻位住宅风水·初爻（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "亥",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_6",
+          "name": "附近有桥梁"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_6",
+      "title": "爻位住宅风水·初爻（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "水",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_7",
+          "name": "旁边有桥"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_7",
+      "title": "爻位住宅风水·初爻（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_8",
+          "name": "旁边有沟壑"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_8",
+      "title": "爻位住宅风水·初爻（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.teng_she",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_9",
+          "name": "有树穿破宅基"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_9",
+      "title": "爻位住宅风水·初爻（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_10",
+          "name": "水质清香"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao1__branch_10",
+      "title": "爻位住宅风水·初爻（分支11）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao1_out_11",
+          "name": "填了沟壑而造之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2",
+      "title": "爻位住宅风水·二爻",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xiu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "qiu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "si",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "stage.jue",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_1",
+          "name": "破旧之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_1",
+      "title": "爻位住宅风水·二爻（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "wang",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xiang",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_2",
+          "name": "新居"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_2",
+      "title": "爻位住宅风水·二爻（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "2",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "state",
+              "value": "stage.chang_sheng",
+              "scope": "changed",
+              "filters": []
+            }
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "2",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "state",
+              "value": "wang",
+              "scope": "changed",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_3",
+          "name": "拆旧返新之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_3",
+      "title": "爻位住宅风水·二爻（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.officer",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "巳",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.zhu_que",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.officer",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "午",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.zhu_que",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_4",
+          "name": "火灾或者官非"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_4",
+      "title": "爻位住宅风水·二爻（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "2",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "shi_ying",
+            "value": "shi",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_5",
+          "name": "不是祖宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_5",
+      "title": "爻位住宅风水·二爻（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "2",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "element",
+                  "value": "土",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "element",
+              "value": "金",
+              "scope": "changed",
+              "filters": []
+            }
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "2",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "element",
+                  "value": "金",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "element",
+              "value": "土",
+              "scope": "changed",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_6",
+          "name": "新造之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_6",
+      "title": "爻位住宅风水·二爻（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "2",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_7",
+          "name": "凶宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_7",
+      "title": "爻位住宅风水·二爻（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "2",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_8",
+          "name": "血光，生病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_8",
+      "title": "爻位住宅风水·二爻（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "2",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "movement",
+                  "value": "moving",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "克",
+            "target": {
+              "type": "object",
+              "field": "shi_ying",
+              "value": "shi",
+              "scope": "default",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_9",
+          "name": "灾难不断，破家业"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao2__branch_9",
+      "title": "爻位住宅风水·二爻（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "lin_ri",
+                "negated": false
+              },
+              {
+                "field": "shi_ying",
+                "value": "shi",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao2_out_10",
+          "name": "他人之屋或者租借之屋"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3",
+      "title": "爻位住宅风水·三爻",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_1",
+          "name": "如有神龛"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_1",
+      "title": "爻位住宅风水·三爻（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "element",
+            "value": "金",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_2",
+          "name": "香炉破损"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_2",
+      "title": "爻位住宅风水·三爻（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "element",
+            "value": "水",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_3",
+          "name": "神位是新的"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_3",
+      "title": "爻位住宅风水·三爻（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.brother",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.brother",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_4",
+          "name": "屋少门多，耗财"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_4",
+      "title": "爻位住宅风水·三爻（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_5",
+          "name": "家人常腰疼"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_5",
+      "title": "爻位住宅风水·三爻（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "4",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "克",
+        "target": {
+          "type": "object",
+          "field": "position",
+          "value": "3",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_6",
+          "name": "宅中门相对，有穿心煞气"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_6",
+      "title": "爻位住宅风水·三爻（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.child",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_7",
+          "name": "门庭干净，人口安康"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_7",
+      "title": "爻位住宅风水·三爻（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          },
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_8",
+          "name": "口舌是非不顺"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_8",
+      "title": "爻位住宅风水·三爻（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.brother",
+            "negated": false
+          },
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_9",
+          "name": "耗财"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao3__branch_9",
+      "title": "爻位住宅风水·三爻（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "ri_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao3_out_10",
+          "name": "大门破损"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4",
+      "title": "爻位住宅风水·四爻",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.xuan_wu",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_1",
+          "name": "房中之门破损"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4__branch_1",
+      "title": "爻位住宅风水·四爻（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_2",
+          "name": "家中口舌是非"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4__branch_2",
+      "title": "爻位住宅风水·四爻（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.teng_she",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_3",
+          "name": "常遭邻居坑厕煞气之冲"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4__branch_3",
+      "title": "爻位住宅风水·四爻（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_4",
+          "name": "破门"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4__branch_4",
+      "title": "爻位住宅风水·四爻（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "wang",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_5",
+          "name": "新宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4__branch_5",
+      "title": "爻位住宅风水·四爻（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.qing_long",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "xiu",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.qing_long",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "qiu",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_6",
+          "name": "旧门新修"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao4__branch_6",
+      "title": "爻位住宅风水·四爻（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.brother",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.brother",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao4_out_7",
+          "name": "盗贼堵门，房少门多，不聚财克女主"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5",
+      "title": "爻位住宅风水·五爻",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_1",
+          "name": "人口、道路"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_1",
+      "title": "爻位住宅风水·五爻（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.child",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.wife",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_2",
+          "name": "吉"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_2",
+      "title": "爻位住宅风水·五爻（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_3",
+          "name": "有难医治的病人"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_3",
+      "title": "爻位住宅风水·五爻（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "5",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "relative",
+              "value": "relative.child",
+              "negated": false
+            }
+          ]
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.parent",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_4",
+          "name": "子孙不肖，叛逆心强"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_4",
+      "title": "爻位住宅风水·五爻（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "亥",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_5",
+          "name": "房子附近有水或者河流"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_5",
+      "title": "爻位住宅风水·五爻（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "5",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "element",
+              "value": "水",
+              "negated": false
+            }
+          ]
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "state",
+          "value": "hua_jin",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_6",
+          "name": "池塘"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_6",
+      "title": "爻位住宅风水·五爻（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "5",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "合",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_7",
+          "name": "路弯曲有情"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao5__branch_7",
+      "title": "爻位住宅风水·五爻（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "5",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "冲",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao5_out_8",
+          "name": "路直而长，有路煞"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6",
+      "title": "爻位住宅风水·六爻",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_1",
+          "name": "栋梁，祖坟"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6__branch_1",
+      "title": "爻位住宅风水·六爻（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "酉",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "branch",
+                "value": "酉",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "ri_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_2",
+          "name": "家宅不宁"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6__branch_2",
+      "title": "爻位住宅风水·六爻（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_3",
+          "name": "妻子无能"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6__branch_3",
+      "title": "爻位住宅风水·六爻（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.wife",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.wife",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "xun_kong",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "ri_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_4",
+          "name": "妻早亡"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6__branch_4",
+      "title": "爻位住宅风水·六爻（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              },
+              {
+                "field": "branch",
+                "value": "亥",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.parent",
+                "negated": false
+              },
+              {
+                "field": "branch",
+                "value": "子",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_5",
+          "name": "阳爻为桥，阴爻为庭柱"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6__branch_5",
+      "title": "爻位住宅风水·六爻（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "lin_yue",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.bai_hu",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "lin_ri",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_6",
+          "name": "新建之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_05_yao6__branch_6",
+      "title": "爻位住宅风水·六爻（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.child",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_05_yao6_out_7",
+          "name": "家中喜事多"
+        }
+      ]
+    }
+  ]
+}

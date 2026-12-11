@@ -1,0 +1,281 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules",
+      "title": "健康断病八大法则",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "shi_ying",
+            "value": "shi",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "shi_ying",
+            "value": "shi",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "ri_po",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_1",
+          "name": "用神受伤，以用神（世爻）为病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_1",
+      "title": "健康断病八大法则（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "movement",
+          "value": "moving",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "克",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_2",
+          "name": "忌神动来克用，以忌神为病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_2",
+      "title": "健康断病八大法则（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "state",
+              "value": "yue_po",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "生",
+            "target": {
+              "type": "object",
+              "field": "shi_ying",
+              "value": "shi",
+              "scope": "default",
+              "filters": []
+            }
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "state",
+              "value": "ri_po",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "生",
+            "target": {
+              "type": "object",
+              "field": "shi_ying",
+              "value": "shi",
+              "scope": "default",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_3",
+          "name": "元神受伤，以元神为病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_3",
+      "title": "健康断病八大法则（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "shi_ying",
+        "value": "shi",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_4",
+          "name": "用神空，以用神（世爻）为病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_4",
+      "title": "健康断病八大法则（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "state",
+          "value": "xun_kong",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "生",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_5",
+          "name": "元神空，以元神为病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_5",
+      "title": "健康断病八大法则（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.officer",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_6",
+          "name": "白虎为病，官鬼为病神"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_6",
+      "title": "健康断病八大法则（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "shi_ying",
+        "value": "shi",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "yue_po",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_7",
+          "name": "用神月破，以用神或月建为病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_01_rules__branch_7",
+      "title": "健康断病八大法则（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "state",
+          "value": "yue_po",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "生",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "jkmj_01_rules_out_8",
+          "name": "元神月破，以元神或月建为病"
+        }
+      ]
+    }
+  ]
+}

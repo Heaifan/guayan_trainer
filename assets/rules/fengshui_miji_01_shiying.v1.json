@@ -1,0 +1,247 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying",
+      "title": "世应论住宅风水",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "shi_ying",
+        "value": "shi",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.parent",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_1",
+          "name": "继承屋"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_1",
+      "title": "世应论住宅风水（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "2",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "shi_ying",
+            "value": "shi",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_2",
+          "name": "公家之屋或租借他人之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_2",
+      "title": "世应论住宅风水（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "missing_element",
+        "value": "水",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_3",
+          "name": "房屋四周沟流不通"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_3",
+      "title": "世应论住宅风水（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "missing_element",
+        "value": "火",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_4",
+          "name": "家中无香火，受人冷落，六亲无靠，厨灶破败难得烧饭"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_4",
+      "title": "世应论住宅风水（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "missing_element",
+        "value": "金",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_5",
+          "name": "家资贫苦或长久无人居住"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_5",
+      "title": "世应论住宅风水（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "missing_element",
+        "value": "木",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_6",
+          "name": "床桌椅等早已破损"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_6",
+      "title": "世应论住宅风水（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "hexagram_type",
+            "value": "quiet",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "hexagram_type",
+            "value": "liu_he",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_7",
+          "name": "人宅平安"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_7",
+      "title": "世应论住宅风水（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "hexagram_type",
+            "value": "ba_chun",
+            "scope": "default",
+            "filters": []
+          },
+          {
+            "type": "object",
+            "field": "hexagram_type",
+            "value": "you_hun",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_8",
+          "name": "主祸事连连"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_8",
+      "title": "世应论住宅风水（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "hexagram_type",
+        "value": "you_hun",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_9",
+          "name": "住处不安，住的不舒服，老是搬家"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_01_shiying__branch_9",
+      "title": "世应论住宅风水（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "hexagram_type",
+        "value": "you_hun_to_gui_hun",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_01_shiying_out_10",
+          "name": "搬出又搬回"
+        }
+      ]
+    }
+  ]
+}

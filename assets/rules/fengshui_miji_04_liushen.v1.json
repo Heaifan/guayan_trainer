@@ -1,0 +1,944 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_qinglong",
+      "title": "六神住宅风水·青龙",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "shi_ying",
+                "value": "shi",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.qing_long",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_qinglong_out_1",
+          "name": "宅中居官职之人"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_qinglong__branch_1",
+      "title": "六神住宅风水·青龙（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.qing_long",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "水",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_qinglong_out_2",
+          "name": "聚财之宅"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_qinglong__branch_2",
+      "title": "六神住宅风水·青龙（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.qing_long",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "lin_yue",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_qinglong_out_3",
+          "name": "宅中有怀孕之喜"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_qinglong__branch_3",
+      "title": "六神住宅风水·青龙（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.qing_long",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_qinglong_out_4",
+          "name": "宜搬迁"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_zhuque",
+      "title": "六神住宅风水·朱雀",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "relative",
+              "value": "relative.officer",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "克",
+            "target": {
+              "type": "object",
+              "field": "shi_ying",
+              "value": "shi",
+              "scope": "default",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_zhuque_out_1",
+          "name": "火形煞，火灾"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_zhuque__branch_1",
+      "title": "六神住宅风水·朱雀（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.zhu_que",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_zhuque_out_2",
+          "name": "有官非口舌"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_zhuque__branch_2",
+      "title": "六神住宅风水·朱雀（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.zhu_que",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_zhuque_out_3",
+          "name": "靠口挣钱，或家中女主能说会道"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_zhuque__branch_3",
+      "title": "六神住宅风水·朱雀（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.zhu_que",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.child",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_zhuque_out_4",
+          "name": "宅内有念佛、唱戏、算命等九流之人"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_gouchen",
+      "title": "六神住宅风水·勾陈",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.wife",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.xuan_wu",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_gouchen_out_1",
+          "name": "宅女主多灾"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_gouchen__branch_1",
+      "title": "六神住宅风水·勾陈（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "1",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "lin_yue",
+                "negated": false
+              },
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "2",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "lin_yue",
+                "negated": false
+              },
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "3",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "lin_yue",
+                "negated": false
+              },
+              {
+                "field": "relative",
+                "value": "relative.officer",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_gouchen_out_2",
+          "name": "住宅不安"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_gouchen__branch_2",
+      "title": "六神住宅风水·勾陈（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "6",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "movement",
+                "value": "moving",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_gouchen_out_3",
+          "name": "宅中主人事业多折"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_gouchen__branch_3",
+      "title": "六神住宅风水·勾陈（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "lin_yue",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "lin_ri",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_gouchen_out_4",
+          "name": "宅中之人田宅多"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_gouchen__branch_4",
+      "title": "六神住宅风水·勾陈（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.gou_chen",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_gouchen_out_5",
+          "name": "因地产赚钱"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_gouchen__branch_5",
+      "title": "六神住宅风水·勾陈（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.gou_chen",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.child",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_gouchen_out_6",
+          "name": "靠技术手艺挣钱"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_tengshe",
+      "title": "六神住宅风水·螣蛇",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.teng_she",
+            "negated": false
+          },
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_tengshe_out_1",
+          "name": "多出怪事"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_tengshe__branch_1",
+      "title": "六神住宅风水·螣蛇（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.teng_she",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_tengshe_out_2",
+          "name": "多做怪梦"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_tengshe__branch_2",
+      "title": "六神住宅风水·螣蛇（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.teng_she",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_tengshe_out_3",
+          "name": "宅中之人靠投机取财"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_tengshe__branch_3",
+      "title": "六神住宅风水·螣蛇（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.teng_she",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.child",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_tengshe_out_4",
+          "name": "宅中之人心眼多，虚夸其谈"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_baihu",
+      "title": "六神住宅风水·白虎",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.bai_hu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_baihu_out_1",
+          "name": "血光等凶事"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_baihu__branch_1",
+      "title": "六神住宅风水·白虎（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.bai_hu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.parent",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_baihu_out_2",
+          "name": "孝服"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_baihu__branch_2",
+      "title": "六神住宅风水·白虎（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_baihu_out_3",
+          "name": "宅中人多灾"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_baihu__branch_3",
+      "title": "六神住宅风水·白虎（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.bai_hu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.wife",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_baihu_out_4",
+          "name": "暴发户，得横财或继承长辈财产"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_baihu__branch_4",
+      "title": "六神住宅风水·白虎（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.bai_hu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.child",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_baihu_out_5",
+          "name": "孩子不听话或身体多病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_baihu__branch_5",
+      "title": "六神住宅风水·白虎（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.bai_hu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.brother",
+            "negated": false
+          },
+          {
+            "field": "movement",
+            "value": "moving",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_baihu_out_6",
+          "name": "女主病"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_xuanwu",
+      "title": "六神住宅风水·玄武",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.xuan_wu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.parent",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_xuanwu_out_1",
+          "name": "出生贫贱"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_xuanwu__branch_1",
+      "title": "六神住宅风水·玄武（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "spirit",
+        "value": "spirit.xuan_wu",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.brother",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_xuanwu_out_2",
+          "name": "宅中人会遇到欺骗，蒙蔽之事"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_04_xuanwu__branch_2",
+      "title": "六神住宅风水·玄武（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "spirit",
+            "value": "spirit.xuan_wu",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "relative",
+                "value": "relative.brother",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "position",
+            "value": "4",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "spirit",
+                "value": "spirit.xuan_wu",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "fsmj_04_xuanwu_out_3",
+          "name": "有池塘侵宅"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen",
+      "title": "卦身论住宅环境",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "乾",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_1",
+          "name": "处高亢之处"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_1",
+      "title": "卦身论住宅环境（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "坎",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_2",
+          "name": "近湖沼池塘"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_2",
+      "title": "卦身论住宅环境（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "艮",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_3",
+          "name": "近山林坟墓"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_3",
+      "title": "卦身论住宅环境（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "震",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_4",
+          "name": "近闹市林木"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_4",
+      "title": "卦身论住宅环境（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "离",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_5",
+          "name": "近窑厂学校"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_5",
+      "title": "卦身论住宅环境（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "兑",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_6",
+          "name": "近池塘沼泽"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_6",
+      "title": "卦身论住宅环境（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "坤",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_7",
+          "name": "近平郊坟墓"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "fsmj_02_guashen__branch_7",
+      "title": "卦身论住宅环境（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "guashen_palace",
+        "value": "巽",
+        "scope": "default",
+        "filters": []
+      },
+      "outputs": [
+        {
+          "id": "fsmj_02_guashen_out_8",
+          "name": "临树木菜园"
+        }
+      ]
+    }
+  ]
+}

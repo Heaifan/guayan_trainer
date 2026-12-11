@@ -1,0 +1,645 @@
+{
+  "format": "guayan_natural_rules",
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs",
+      "title": "健康病例病位取象",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "1",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_1",
+          "name": "脚上有病（初爻为脚，白虎为病）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_1",
+      "title": "健康病例病位取象（分支2）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "2",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.qing_long",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_2",
+          "name": "生殖器方面之病（二爻为生殖器）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_2",
+      "title": "健康病例病位取象（分支3）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "6",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_3",
+          "name": "脑部或精神方面不适（六爻为头，空亡主脑空）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_3",
+      "title": "健康病例病位取象（分支4）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "土",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_4",
+          "name": "鼻子闻不到气味（五爻土为鼻子）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_4",
+      "title": "健康病例病位取象（分支5）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          },
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "element",
+            "value": "火",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_5",
+          "name": "心脏方面之病（四爻心脏位置，火为心）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_5",
+      "title": "健康病例病位取象（分支6）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "relative",
+        "value": "relative.parent",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "branch",
+            "value": "申",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.zhu_que",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "an_dong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_6",
+          "name": "说话或语言方面问题（金为声音，朱雀说话）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_6",
+      "title": "健康病例病位取象（分支7）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "element",
+              "value": "水",
+              "scope": "default",
+              "filters": []
+            },
+            "action": "被克",
+            "target": {
+              "type": "object",
+              "field": "element",
+              "value": "土",
+              "scope": "default",
+              "filters": []
+            }
+          },
+          {
+            "type": "object",
+            "field": "element",
+            "value": "水",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "state",
+                "value": "he_ban",
+                "negated": false
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_7",
+          "name": "泌尿或排尿不畅（水主尿）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_7",
+      "title": "健康病例病位取象（分支8）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "all",
+        "items": [
+          {
+            "type": "object",
+            "field": "relative",
+            "value": "relative.officer",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "火",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "field": "trigram",
+            "value": "离",
+            "scope": "default",
+            "filters": []
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_8",
+          "name": "血液方面之病（火在离卦为血）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_8",
+      "title": "健康病例病位取象（分支9）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "5",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "金",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_9",
+          "name": "肺部相关（五爻金为肺）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_9",
+      "title": "健康病例病位取象（分支10）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "any",
+        "items": [
+          {
+            "type": "object",
+            "field": "position",
+            "value": "5",
+            "scope": "default",
+            "filters": [
+              {
+                "field": "element",
+                "value": "金",
+                "negated": false
+              },
+              {
+                "field": "spirit",
+                "value": "spirit.gou_chen",
+                "negated": false
+              },
+              {
+                "field": "state",
+                "value": "yue_po",
+                "negated": false
+              }
+            ]
+          },
+          {
+            "type": "relation",
+            "source": {
+              "type": "object",
+              "field": "position",
+              "value": "5",
+              "scope": "default",
+              "filters": [
+                {
+                  "field": "element",
+                  "value": "金",
+                  "negated": false
+                },
+                {
+                  "field": "spirit",
+                  "value": "spirit.gou_chen",
+                  "negated": false
+                }
+              ]
+            },
+            "action": "动",
+            "target": {
+              "type": "object",
+              "field": "state",
+              "value": "hua_tui",
+              "scope": "changed",
+              "filters": []
+            }
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_10",
+          "name": "肺部病变或肿瘤风险（勾陈主癌症）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_10",
+      "title": "健康病例病位取象（分支11）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "shi_ying",
+            "value": "shi",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.bai_hu",
+            "negated": false
+          },
+          {
+            "field": "branch",
+            "value": "戌",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_11",
+          "name": "心包、心脏问题"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_11",
+      "title": "健康病例病位取象（分支12）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "4",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "shi_ying",
+            "value": "shi",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "ri_po",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_12",
+          "name": "心脏功能不稳"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_12",
+      "title": "健康病例病位取象（分支13）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "shi_ying",
+        "value": "shi",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "土",
+            "negated": false
+          },
+          {
+            "field": "spirit",
+            "value": "spirit.gou_chen",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "xun_kong",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_13",
+          "name": "胃部严重病变风险（土主胃，勾陈主癌症）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_13",
+      "title": "健康病例病位取象（分支14）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "element",
+            "value": "水",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_14",
+          "name": "肾脏或泌尿系统问题（三爻水为尿）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_14",
+      "title": "健康病例病位取象（分支15）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "5",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "spirit",
+              "value": "spirit.zhu_que",
+              "negated": false
+            }
+          ]
+        },
+        "action": "克",
+        "target": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_15",
+          "name": "咽喉炎、发烧炎症（五爻为喉咙，朱雀主发烧）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_15",
+      "title": "健康病例病位取象（分支16）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "object",
+        "field": "position",
+        "value": "3",
+        "scope": "default",
+        "filters": [
+          {
+            "field": "relative",
+            "value": "relative.officer",
+            "negated": false
+          },
+          {
+            "field": "branch",
+            "value": "亥",
+            "negated": false
+          },
+          {
+            "field": "state",
+            "value": "in_tomb",
+            "negated": false
+          }
+        ]
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_16",
+          "name": "糖尿病风险（三爻官鬼亥水入库）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_16",
+      "title": "健康病例病位取象（分支17）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "position",
+          "value": "6",
+          "scope": "default",
+          "filters": [
+            {
+              "field": "relative",
+              "value": "relative.child",
+              "negated": false
+            }
+          ]
+        },
+        "action": "动",
+        "target": {
+          "type": "object",
+          "field": "state",
+          "value": "hua_tui",
+          "scope": "changed",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_17",
+          "name": "药效不佳或病情反复（六爻子孙化退）"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "jkmj_02_organs__branch_17",
+      "title": "健康病例病位取象（分支18）",
+      "enabled": true,
+      "version": "1.0.0",
+      "condition": {
+        "type": "relation",
+        "source": {
+          "type": "object",
+          "field": "relative",
+          "value": "relative.child",
+          "scope": "default",
+          "filters": []
+        },
+        "action": "克",
+        "target": {
+          "type": "object",
+          "field": "shi_ying",
+          "value": "shi",
+          "scope": "default",
+          "filters": []
+        }
+      },
+      "outputs": [
+        {
+          "id": "jkmj_02_organs_out_18",
+          "name": "乳腺病变风险（子孙代表乳房克世）"
+        }
+      ]
+    }
+  ]
+}
