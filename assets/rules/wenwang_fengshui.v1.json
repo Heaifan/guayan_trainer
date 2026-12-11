@@ -1794,14 +1794,14 @@
             "items": [
               {
                 "type": "object",
-                "field": "trigram",
+                "field": "palace",
                 "value": "乾",
                 "scope": "default",
                 "filters": []
               },
               {
                 "type": "object",
-                "field": "trigram",
+                "field": "palace",
                 "value": "兑",
                 "scope": "default",
                 "filters": []

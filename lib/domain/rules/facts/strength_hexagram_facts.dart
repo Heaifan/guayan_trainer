@@ -67,6 +67,15 @@ void addStrengthAndHexagramFacts(
   final palaceName = chart.original.palace.name;
   facts.add(
     FactRecord(
+      factId: 'palace-base',
+      subject: SemanticRef.hexagramBase,
+      predicateId: 'palace',
+      value: RuleValue.string(chart.original.palace.label),
+      origin: FactOrigin.original,
+    ),
+  );
+  facts.add(
+    FactRecord(
       factId: 'guashen_palace-base',
       subject: SemanticRef.hexagramBase,
       predicateId: 'guashen_palace',

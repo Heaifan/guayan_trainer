@@ -23,6 +23,7 @@ List<SemanticRef> ruleObjectCandidates(
     'missing_element',
     'guashen_palace',
     'hexagram_type',
+    'palace',
   }.contains(field)) {
     throw ArgumentError.value(field, 'field');
   }
@@ -36,10 +37,21 @@ List<SemanticRef> ruleObjectCandidates(
   }.contains(scope)) {
     throw ArgumentError.value(scope, 'scope');
   }
+  bool inHalf(SemanticRef ref, bool inner) {
+    if (ref.kind != 'line' &&
+        ref.kind != 'changed_line' &&
+        ref.kind != 'hidden_spirit') {
+      return false;
+    }
+    final pos = int.tryParse(ref.key);
+    return pos != null && (inner ? pos >= 1 && pos <= 3 : pos >= 4 && pos <= 6);
+  }
+
   bool allows(SemanticRef ref) {
     if (field == 'missing_element' ||
         field == 'guashen_palace' ||
-        field == 'hexagram_type') {
+        field == 'hexagram_type' ||
+        field == 'palace') {
       return ref.kind == 'hexagram' && ref.key == 'base';
     }
     if (field == 'trigram') {
@@ -53,6 +65,8 @@ List<SemanticRef> ruleObjectCandidates(
       'base' => ref.kind == 'line',
       'changed' => ref.kind == 'changed_line',
       'hidden' => ref.kind == 'hidden_spirit',
+      'inner' => inHalf(ref, true),
+      'outer' => inHalf(ref, false),
       _ =>
         ref.kind == 'line' ||
             ref.kind == 'changed_line' ||

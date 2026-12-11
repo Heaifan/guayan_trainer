@@ -83,6 +83,8 @@ final naturalObjectOptions = <(String, String, String)>[
     ('missing_element', element, '主卦无$element'),
   for (final trigram in const ['乾', '坎', '艮', '震', '离', '兑', '坤', '巽'])
     ('guashen_palace', trigram, '卦身临$trigram宫'),
+  for (final trigram in const ['乾', '坎', '艮', '震', '离', '兑', '坤', '巽'])
+    ('palace', trigram, '本卦$trigram宫'),
   ('hexagram_type', 'ba_chun', '八纯卦'),
   ('hexagram_type', 'you_hun', '游魂卦'),
   ('hexagram_type', 'gui_hun', '归魂卦'),

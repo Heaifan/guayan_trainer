@@ -7,7 +7,11 @@
 | `assets/rules/wenwang_fengshui.v1.json` | 内置「文王卦风水秘法」自然规则包（桥梁 5、河流 9、道路 10、石头 4、花草树木 11、地基 9、神位 5、水井 5、窑或锻造厂 2、厕所 3、门 20、屋顶 3、床 7、墙壁 5、电线杆/变压器 1、坟/墓碑 3，共 102 条） |
 | `assets/rules/fengshui_miji_01_shiying.v1.json` .. `05_yaowei.v1.json` | 内置「文王卦风水技法秘籍」5 个分章 JSON（世应 10、卦身 8、六亲 19、六神 27、爻位 53，共 117 条） |
 | `assets/rules/health_miji_01_rules.v1.json`、`02_organs.v1.json` | 内置「文王卦健康秘籍」2 个 JSON（断病八大法则 8 条、病例病位取象 18 条，共 26 条） |
-| `lib/domain/rules/facts/strength_hexagram_facts.dart`、`lib/domain/rules/objects/rule_object_candidates.dart` | 补充 `hexagram_type`（八纯/游魂/归魂/游魂变归魂/六合/安静）并开放 `missing_element`、`guashen_palace`、`hexagram_type` 积木查询 |
+| `lib/domain/rules/facts/strength_hexagram_facts.dart`、`lib/domain/rules/objects/rule_object_candidates.dart`、`natural_query_codec.dart` | 补充 `palace`（本卦八宫）与 `hexagram_type`，打通 `inner`/`outer` 内外卦范围查询 |
+| `lib/presentation/rules/natural_rule_editor_page.dart`、`widgets/natural_rule_palette.dart` | 六爻积木编辑器新增 Undo/Redo、`常用` 快捷骨架积木与当前测试卦实时命中提示条 |
+| `lib/presentation/review/widgets/review_rule_runs_card.dart` | 审卦规则运行卡按文件夹/专题分组折叠展示 |
+| `lib/presentation/bazi/bazi_rule_editor_page.dart`、`bazi_custom_rules_page.dart` | 八字规则编辑器升级真·积木胶囊拼接与命例库实盘试跑；八字规则库增加搜索、分类筛选与文件导入导出 |
+| `test/presentation/rules/upgrade_features_test.dart` | 覆盖 `palace`/`inner`/`outer`、六爻编辑器 Undo/Redo/实时试跑、审卦分组、八字积木拼接与规则库筛选 |
 | `lib/domain/rules/facts/sanhe_facts.dart`、`state_completeness_facts.dart`、`lib/domain/rules/natural_rules/natural_editor_options.dart`、`natural_system_rules.dart` | 补齐三合四局（`san_he_mu/shui/huo/jin`）与五六亲库（`fu_ku/xiong_ku/zi_ku/cai_ku/gui_ku`）派生事实与积木选项 |
 | `lib/services/rules/natural_preset_seeder.dart` | 首次加载时幂等创建「文王卦风水秘法」文件夹并导入内置自然规则，后续尊重用户删改 |
 | `lib/presentation/rules/rule_folder_tree_page.dart`、`lib/app/app_shell.dart` | 在规则树加载与六爻规则重算路径接入 `NaturalPresetSeeder.seedAll` |
